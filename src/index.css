@@ -1,0 +1,57 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --background: 0 0% 100%;
+    --foreground: 0 0% 9%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 9%;
+    --primary: 175.5 100% 23.529412%; /* #00786F */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 166.2 76.5% 96.7%;
+    --secondary-foreground: 175 64% 18%;
+    --accent: 166.2 76.5% 96.7%;
+    --accent-foreground: 175 64% 18%;
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 38%;
+    --destructive: 0 0% 24%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 88%;
+    --input: 0 0% 63%;
+    --ring: var(--primary);
+    --indicator: 174.8 100% 29.411765%; /* #009689 */
+    --radius: 0.625rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+  }
+
+  :where(a[href], button, input, textarea, select, [tabindex]:not([tabindex="-1"])):focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2;
+  }
+
+  .app-nav-link[aria-current="page"]::after {
+    @apply absolute inset-x-3 bottom-0 h-0.5 rounded-full;
+    content: "";
+    background-color: hsl(var(--indicator));
+  }
+
+  .text-link {
+    @apply font-medium text-primary underline underline-offset-4;
+  }
+}
+
+/* Keep white button text above 4.5:1 on hover while retaining the registry class. */
+.bg-primary.hover\:bg-primary\/90:hover {
+  background-color: hsl(var(--primary) / 0.95);
+}
