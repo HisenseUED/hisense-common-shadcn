@@ -1,8 +1,9 @@
 node_modules/
 dist/
-.npm-cache/
-*.local
-*.log
-*.tsbuildinfo
 .DS_Store
+.env
+.env.*
+!.env.example
+releases/
 .task/
+.npm-cache/
