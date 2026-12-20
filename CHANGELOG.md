@@ -17,6 +17,15 @@
 - 导入原仓库 `pangea-design-ai` 的 `a757dda`（v1.1.0）快照，并将仓库和 skill 更名为 `hisense-common-shadcn`。
 - 添加 `pangea-design-ai` 兼容入口，计划于 2.1.0 移除。
 - 旧发布包保存在原仓库，本仓库停止跟踪 `releases/`。
+### 新增（设计规则，模板将在后续提交中提供）
+- 选型新增“应用类型（传统 / AI / 混合）× 终端（桌面 / 移动）”一层，见 `design.md` 2.0；模板对应 `classic-starter`、`immersive-starter`、`copilot-starter`、`mobile-starter`。
+- 新增传统应用外壳与七类页型契约 `patterns/classic-shell.md`，移动端外壳契约 `patterns/mobile-shell.md`（含可选的飞书宿主预览）。
+- `design.md` 新增 5.4 演示边界、6.5 组件样式基线、6.6 图表；字号阶梯补充页面标题、卡片标题与指标数值。
+- 新增趋势语义色 `positive`（红，向好）与 `negative`（蓝，向差）。
+- 纯图标按钮规则细化：桌面端统一使用 `IconButton` 并由 `check:icon-buttons` 检查；移动端只要求 `aria-label`。
+- 质量门禁新增 GT（传统应用）与 GM（移动端）条件验收；需求文档模板新增应用类型、终端与页型字段。
+### 说明
+- 主色 `teal-600` 上的白字对比度约 3.67:1，作为已确认例外保留。
 
 ### 后续
 

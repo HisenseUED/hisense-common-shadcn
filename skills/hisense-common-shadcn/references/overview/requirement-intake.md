@@ -40,6 +40,9 @@ user-invocable: false
 一句话描述产品定位与核心场景。
 
 ## 2. 界面形态选型
+- 应用类型：传统应用 / AI 应用 / 混合形态（依据 design.md 2.0）
+- 终端：桌面 / 移动；对应模板：classic-starter / immersive-starter / copilot-starter / mobile-starter
+- 传统应用页型（传统或混合时填写）：仪表板 / 复杂列表 / 详情 / 基础表单 / 设置 / 登录 / 状态页，逐页列出
 - 产品模式：单一工作区 / 组合式智能工作台
 - 页面基础形态：沉浸式 Agent / 助手式 Copilot / 嵌入式 Embedded；Copilot 辅助区为 sidebar / floating / collapsed
 - 组合模式：填写下方页面形态矩阵与衔接契约；单一模式无需填写

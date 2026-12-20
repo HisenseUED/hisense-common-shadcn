@@ -47,6 +47,10 @@ user-invocable: false
 | `--success-foreground` | `var(--color-emerald-700)` | 成功色文字 |
 | `--warning` | `var(--color-amber-500)` | 警告色 |
 | `--warning-foreground` | `var(--color-amber-700)` | 警告色文字 |
+| `--positive`（2.0.0 新增） | `var(--color-red-600)` | 趋势“向好”的底色与描边（徽标用 10% 底、30% 描边） |
+| `--positive-foreground`（2.0.0 新增） | `var(--color-red-700)` | 趋势“向好”的文字 |
+| `--negative`（2.0.0 新增） | `var(--color-blue-600)` | 趋势“向差”的底色与描边 |
+| `--negative-foreground`（2.0.0 新增） | `var(--color-blue-700)` | 趋势“向差”的文字 |
 | `--border` | `--alpha(var(--color-black) / 8%)` | 边框色 |
 | `--input` | `--alpha(var(--color-black) / 10%)` | 输入框边框色 |
 | `--ring` | `var(--color-neutral-400)` | 聚焦环颜色 |
@@ -89,6 +93,10 @@ user-invocable: false
 | `--success-foreground` | `var(--color-emerald-400)` |
 | `--warning` | `var(--color-amber-500)` |
 | `--warning-foreground` | `var(--color-amber-400)` |
+| `--positive` | `var(--color-red-500)` |
+| `--positive-foreground` | `var(--color-red-400)` |
+| `--negative` | `var(--color-blue-500)` |
+| `--negative-foreground` | `var(--color-blue-400)` |
 | `--border` | `--alpha(var(--color-white) / 6%)` |
 | `--input` | `--alpha(var(--color-white) / 8%)` |
 | `--ring` | `var(--color-neutral-500)` |
@@ -107,6 +115,9 @@ user-invocable: false
 - `--info` / `--success` / `--warning` 三个语义色**没有 `-bg` 浅底变体**（不同于 destructive）——需要浅底时暂用该色 `-foreground` 或自行按同等透明度规则新增（需用户确认后补充到本文件，不要臆造）。
 - `--ring` 在亮/暗色下都是中性灰（`neutral-400`/`neutral-500`），**不是主色**——聚焦环颜色与品牌色解耦。
 - 暗色下 `--primary` 未变浅（与亮色同值 `teal-600`），这与很多设计系统"暗色主色调亮"的做法不同，**不要自行"修正"成更亮的值**。
+- **主色对比度是已确认例外**：`teal-600` 上的白字对比度约 3.67:1，低于正文 4.5:1。维护者确认保留该主色（2.0.0）；对比度检查将其列为“已确认例外”，不判失败。主按钮文字保持 14px 中等字重，不在主色底上放小号或细体长文本。
+- **趋势色 `positive` / `negative` 表示好坏，不表示升降**：红色 = 向好，蓝色 = 向差，见 [design.md 6.1](../design.md#61-颜色)。不要用 `success` / `destructive` 表达趋势。
+- **字体**：`--font-sans` 为 Geist Variable，中文回退到系统字体。
 
 ## 待补充（等待用户提供后回填）
 

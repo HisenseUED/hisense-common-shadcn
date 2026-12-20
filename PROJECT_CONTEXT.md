@@ -6,11 +6,11 @@
 
 - 仓库地址：https://github.com/HisenseUED/hisense-common-shadcn
 
-`hisense-common-shadcn` 是智能体产品交互设计的 React skill。它让 AI agent 基于《智能体产品交互设计指南 V1.4》和项目内设计契约，生成**可运行的智能体应用**，而不是规范站、组件图谱、落地页、配置编辑器或需求文档页。
+`hisense-common-shadcn` 是海信通用原型生成的 React skill（2.0.0 起由 pangea-design-ai 更名并扩展）。它让 AI agent 基于《智能体产品交互设计指南 V1.4》和项目内设计契约，生成**可运行的应用**：传统应用、AI 应用与混合形态，桌面与移动两类终端；不生成规范站、组件图谱、落地页、配置编辑器或需求文档页。HiMate 等产品在本 skill 之上只保留业务规则。
 
 - 技术栈：React 19、Vite 8、TypeScript、Tailwind CSS v4、shadcn v4（Base UI）、lucide-react。
 - 使用者：PM 用 mock 数据制作高保真 demo；开发者在同一底座上继续接入真实业务。
-- 形态：沉浸式 Agent 和助手式 Copilot 各有独立模板；嵌入式按场景设计，不固化模板。
+- 形态：沉浸式 Agent 和助手式 Copilot 各有独立模板；嵌入式按场景设计，不固化模板。2.0.0 新增传统应用 `classic-starter` 与移动端 `mobile-starter`（建设中，规则已在 `patterns/classic-shell.md`、`patterns/mobile-shell.md`）。
 - 设计规则事实源：`skills/hisense-common-shadcn/references/design.md`。
 - 当前稳定版本：**v1.1.0（2026-11-02）**。
 - 组合支持：组合式智能工作台是产品组织模式，页面／任务仍选择三种基础形态；已完成设计契约与公共 Section 的 input／onSend／sending；保留 legacy 默认行为。分析与采购两类前端样例直接消费公共组件，不新增第三套模板或整套任务迁移器；既有构建体积告警仍存在。
@@ -135,6 +135,7 @@ git diff --check
 5. 验证 ZIP 完整性与根级 gate；不自动提交或推送。
 
 ## 6. 当前待办
+- [ ] **2.0.0 统一基线**（阶段：P0 留存 v3 ✅ → P1 快照导入与更名 ✅ → P2 基准文档 ✅ → P3 classic-starter → P4 mobile-starter → P5 skill 规则（两维选型、放宽第三道门、内部包名）→ P6 下游迁移（HiMate 只留业务规则、SRM 改调用名、experience-designer 方向 B 改引用、发布 2.0.0）→ P7 删除 `pangea-design-ai` 别名、发布 2.1.0）。决策：Tailwind v4 + Base UI；primary teal-600 与 Geist 保持，白字 3.67:1 为已确认例外；趋势色红 = 向好、蓝 = 向差；移动端纳入通用基准；P1 只导入快照不导入历史（原历史含个人信息，保留在原仓库）。
 
 - [x] 组合模式第二阶段基线：在 `tests/composite-workbench/` 独立样例完成三类链路及故障／窄屏验证，当时 16 项浏览器测试通过，使用局部适配器，未改 AskHR 或 canonical／模板。此为历史基线，现已由第三阶段公共接口与 25 项验证接替；详见该目录 `REPORT.md`。
 - [x] 组合模式第三阶段：公共受控输入、宿主发送与资源边界已落地，验证工程删除局部 TaskSection，分析与采购两类场景直接复用公共 Section。最终 25 项浏览器测试、根 gate、41 份组件文档、零漂移和双模板仓库外独立 gate 均通过。按用户要求不做组合式 starter。
@@ -148,6 +149,7 @@ git diff --check
 
 ## 7. 变更日志（台账）
 
+- **2026-12-21 — P2 基准文档**：`design.md` 增加 2.0 应用类型与终端、5.4 演示边界、6.5 组件样式基线、6.6 图表与传统 / 移动契约标记；新增 `patterns/classic-shell.md`（来源：v0.2.0 的 v3 实现与 CRM 仪表板对齐结果）与 `patterns/mobile-shell.md`（来源：HiMate 移动端通用规则）；tokens 增加 `positive` / `negative` 与主色对比度例外；门禁增加 GT / GM；需求模板增加应用类型、终端、页型。模板与主题代码尚未落地（P3、P4）。
 - **2026-12-21 — P1 快照导入**：从原仓库导入 `a757dda`（v1.1.0），更名为 `hisense-common-shadcn`，添加旧名兼容入口。旧发布包保存在原仓库。
 
 - **2026-11-02 — v1.1.0 打包发布**：同步根、运行时包与双模板版本及锁文件；整理 CHANGELOG、README 和 skill 稳定状态，保留历史 ZIP。当前用户已明确授权提交并推送本轮变更；原有三区响应式文档改动留在工作区，不纳入本次发布提交。
