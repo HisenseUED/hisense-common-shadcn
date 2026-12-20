@@ -1,87 +1,82 @@
-import { Menu, X } from "lucide-react"
-import { useEffect, useRef, useState } from "react"
-import { Link, NavLink, Outlet, useLocation } from "react-router-dom"
-import { Button } from "@/components/ui/button"
-import { APP_NAME } from "@/config/app"
-import { cn } from "@/lib/utils"
-
-const navigation = [
-  { to: "/", label: "首页" },
-  { to: "/examples/list", label: "列表示例" },
-  { to: "/examples/form", label: "表单示例" },
-]
+import { Fragment, Suspense, useEffect, useRef } from "react"
+import { Link, Outlet, useLocation } from "react-router-dom"
+import { AppSidebar } from "@/components/layout/AppSidebar"
+import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb"
+import { Separator } from "@/components/ui/separator"
+import { SidebarInset, SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar"
+import { Skeleton } from "@/components/ui/skeleton"
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
+import { getBreadcrumbs } from "@/config/navigation"
 
 export function AppShell() {
-  const [menuOpen, setMenuOpen] = useState(false)
-  const menuButton = useRef<HTMLButtonElement>(null)
-  const content = useRef<HTMLElement>(null)
-  const path = useLocation().pathname
-  const previousPath = useRef(path)
+  const { pathname, search } = useLocation()
+  const content = useRef<HTMLDivElement>(null)
+  const previousPath = useRef(pathname)
+  const crumbs = getBreadcrumbs(pathname, search)
 
   useEffect(() => {
-    if (previousPath.current !== path) {
-      previousPath.current = path
-      setMenuOpen(false)
-      content.current?.focus()
+    if (previousPath.current !== pathname) {
+      previousPath.current = pathname
+      window.scrollTo(0, 0)
+      content.current?.focus({ preventScroll: true })
     }
-  }, [path])
+  }, [pathname])
 
   return (
-    <>
-      <header className="border-b bg-background">
-        <div className="mx-auto grid max-w-6xl grid-cols-[1fr_auto] items-center gap-x-4 px-4 md:grid-cols-3 md:px-8">
-          <Link to="/" onClick={() => setMenuOpen(false)} className="flex min-h-16 w-fit items-center gap-3 rounded-sm font-semibold">
-            <img src={`${import.meta.env.BASE_URL}hisense-logo.svg`} alt="Hisense" className="w-[76px]" />
-            <span className="border-l pl-3 text-sm">{APP_NAME}</span>
-          </Link>
-          <Button
-            ref={menuButton}
-            type="button"
-            variant="ghost"
-            size="icon"
-            className="md:hidden"
-            aria-label={menuOpen ? "收起导航" : "展开导航"}
-            aria-controls="main-navigation"
-            aria-expanded={menuOpen}
-            onClick={() => setMenuOpen(!menuOpen)}
-          >
-            {menuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
-          </Button>
-          <nav
-            id="main-navigation"
-            aria-label="主导航"
-            className={cn("col-span-2 gap-1 pb-3 md:col-span-1 md:flex md:justify-center md:pb-0", menuOpen ? "flex flex-col md:flex-row" : "hidden")}
-            onKeyDown={(event) => {
-              if (event.key === "Escape" && menuOpen) {
-                setMenuOpen(false)
-                menuButton.current?.focus()
-              }
-            }}
-          >
-            {navigation.map(({ to, label }) => (
-              <NavLink
-                key={to}
-                to={to}
-                end
-                onClick={() => {
-                  if (menuOpen && to === path) menuButton.current?.focus()
-                  setMenuOpen(false)
-                }}
-                className={({ isActive }) => cn(
-                  "app-nav-link relative whitespace-nowrap rounded-md px-3 py-2 text-sm font-medium hover:bg-accent",
-                  isActive ? "bg-accent text-accent-foreground" : "text-muted-foreground",
-                )}
-              >
-                {label}
-              </NavLink>
-            ))}
-          </nav>
-          <div aria-hidden="true" className="hidden md:block" />
+    <SidebarProvider>
+      <AppSidebar />
+      <SidebarInset className="min-w-0">
+        <header className="sticky top-0 z-10 flex h-12 shrink-0 items-center gap-2 border-b bg-background px-4">
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <SidebarTrigger className="-ml-1" aria-label="展开或收起侧边栏" />
+            </TooltipTrigger>
+            <TooltipContent side="bottom">展开或收起侧边栏</TooltipContent>
+          </Tooltip>
+          <Separator orientation="vertical" className="mr-2 h-4" />
+          <Breadcrumb>
+            <BreadcrumbList>
+              {crumbs.map((crumb, index) => {
+                const last = index === crumbs.length - 1
+                // On small screens only the current page is shown.
+                const hidden = last ? undefined : "hidden md:inline-flex"
+                return (
+                  <Fragment key={crumb.label}>
+                    <BreadcrumbItem className={hidden}>
+                      {last ? (
+                        <BreadcrumbPage>{crumb.label}</BreadcrumbPage>
+                      ) : crumb.to ? (
+                        <BreadcrumbLink asChild><Link to={crumb.to}>{crumb.label}</Link></BreadcrumbLink>
+                      ) : (
+                        crumb.label
+                      )}
+                    </BreadcrumbItem>
+                    {!last && <BreadcrumbSeparator className="hidden md:block" />}
+                  </Fragment>
+                )
+              })}
+            </BreadcrumbList>
+          </Breadcrumb>
+        </header>
+        <div ref={content} tabIndex={-1} className="mx-auto w-full max-w-7xl flex-1 px-4 py-4 outline-none md:p-6">
+          <Suspense fallback={<PageSkeleton />}>
+            <Outlet />
+          </Suspense>
         </div>
-      </header>
-      <main ref={content} tabIndex={-1} className="outline-none focus-visible:outline-none focus-visible:ring-0 mx-auto max-w-6xl px-4 py-8 md:px-8 md:py-12">
-        <Outlet />
-      </main>
-    </>
+      </SidebarInset>
+    </SidebarProvider>
+  )
+}
+
+function PageSkeleton() {
+  return (
+    <div role="status" className="space-y-6">
+      <span className="sr-only">正在加载页面…</span>
+      <Skeleton aria-hidden="true" className="h-9 w-48" />
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        {[1, 2, 3, 4].map((n) => <Skeleton key={n} aria-hidden="true" className="h-32" />)}
+      </div>
+      <Skeleton aria-hidden="true" className="h-72" />
+    </div>
   )
 }

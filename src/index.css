@@ -5,28 +5,49 @@
 @layer base {
   :root {
     color-scheme: light;
+    /* shadcn/ui v3 neutral defaults (registry colors/neutral.json); only primary is teal. */
     --background: 0 0% 100%;
-    --foreground: 0 0% 9%;
+    --foreground: 0 0% 3.9%;
     --card: 0 0% 100%;
-    --card-foreground: 0 0% 9%;
+    --card-foreground: 0 0% 3.9%;
     --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 9%;
-    --primary: 175.5 100% 23.529412%; /* #00786F */
+    --popover-foreground: 0 0% 3.9%;
+    --primary: 175.5 100% 23.529412%; /* #00786F teal-700, the only brand override */
     --primary-foreground: 0 0% 100%;
-    --secondary: 166.2 76.5% 96.7%;
-    --secondary-foreground: 175 64% 18%;
-    --accent: 166.2 76.5% 96.7%;
-    --accent-foreground: 175 64% 18%;
-    --muted: 0 0% 96%;
-    --muted-foreground: 0 0% 38%;
-    --destructive: 0 0% 24%;
-    --destructive-foreground: 0 0% 100%;
-    --border: 0 0% 88%;
-    --input: 0 0% 63%;
-    --ring: var(--primary);
-    --indicator: 174.8 100% 29.411765%; /* #009689 */
-    --radius: 0.625rem;
+    --secondary: 0 0% 96.1%;
+    --secondary-foreground: 0 0% 9%;
+    --muted: 0 0% 96.1%;
+    --muted-foreground: 0 0% 45.1%;
+    --accent: 0 0% 96.1%;
+    --accent-foreground: 0 0% 9%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --success: 142.1 70.6% 45.3%;
+    --positive: 0 72.2% 50.6%;
+    --positive-foreground: 0 73.7% 41.8%;
+    --negative: 221.2 83.2% 53.3%;
+    --negative-foreground: 224.3 76.3% 48%;
+    --border: 0 0% 89.8%;
+    --input: 0 0% 89.8%;
+    --ring: 0 0% 3.9%;
+    --radius: 0.5rem;
+    /* Chart series: project palette, see README. */
+    --chart-1: 174.8 100% 29.411765%; /* #009689 teal-600 */
+    --chart-2: 221.2 83.2% 53.3%; /* #2563EB blue-600 */
+    --chart-3: 32.1 94.6% 43.7%; /* #D97706 amber-600 */
+    --chart-4: 262.1 83.3% 57.8%; /* #7C3AED violet-600 */
+    --chart-5: 215.4 16.3% 46.9%; /* #64748B slate-500 */
+    /* shadcn/ui v3 sidebar defaults (registry sidebar.json). */
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
   }
+
 
   * {
     @apply border-border;
@@ -36,22 +57,10 @@
     @apply bg-background font-sans text-foreground antialiased;
   }
 
-  :where(a[href], button, input, textarea, select, [tabindex]:not([tabindex="-1"])):focus-visible {
+  /* Only for plain links and custom focusable elements; shadcn components keep their own focus styles. */
+  :where(a[href], [tabindex]:not([tabindex="-1"])):not([class*="focus-visible:"]):focus-visible {
     @apply outline-none ring-2 ring-ring ring-offset-2;
   }
 
-  .app-nav-link[aria-current="page"]::after {
-    @apply absolute inset-x-3 bottom-0 h-0.5 rounded-full;
-    content: "";
-    background-color: hsl(var(--indicator));
-  }
 
-  .text-link {
-    @apply font-medium text-primary underline underline-offset-4;
-  }
-}
-
-/* Keep white button text above 4.5:1 on hover while retaining the registry class. */
-.bg-primary.hover\:bg-primary\/90:hover {
-  background-color: hsl(var(--primary) / 0.95);
 }

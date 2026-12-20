@@ -9,7 +9,8 @@ import { Card, CardContent } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
-import { projects } from "./projects"
+import { PageHeader } from "@/components/layout/PageHeader"
+import { findProject, type Project } from "./projects"
 
 const schema = z.object({
   name: z.string().trim().min(1, "请输入项目名称").max(60, "项目名称最多 60 个字符"),
@@ -21,14 +22,14 @@ type FormValues = z.infer<typeof schema>
 
 export function FormPage() {
   const [params] = useSearchParams()
-  const project = projects.find(({ id }) => id === params.get("project"))
+  const project = findProject(params.get("project"))
   return <ProjectForm key={project?.id ?? "new"} project={project} />
 }
 
-function ProjectForm({ project }: { project?: (typeof projects)[number] }) {
+function ProjectForm({ project }: { project?: Project }) {
   const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm<FormValues>({
     resolver: zodResolver(schema),
-    defaultValues: { name: project?.name ?? "", email: "", description: "" },
+    defaultValues: { name: project?.name ?? "", email: project?.email ?? "", description: project?.description ?? "" },
   })
 
   async function submit() {
@@ -38,11 +39,8 @@ function ProjectForm({ project }: { project?: (typeof projects)[number] }) {
 
   return (
     <div className="max-w-2xl space-y-6">
-      <div>
-        <h1 className="text-3xl font-semibold tracking-tight">{project ? "编辑项目" : "新建项目"}</h1>
-        <p className="mt-2 text-sm text-muted-foreground">填写项目名称与联系人邮箱。提交使用模拟数据。</p>
-      </div>
-      <Card>
+      <PageHeader title={project ? "编辑项目" : "新建项目"} description="填写项目名称与联系人邮箱。提交使用模拟数据。" />
+      <Card className="shadow-none">
         <CardContent className="p-5 md:p-6">
           <form noValidate onSubmit={handleSubmit(submit)} aria-busy={isSubmitting} className="space-y-6">
             <div className="space-y-2">
@@ -65,7 +63,7 @@ function ProjectForm({ project }: { project?: (typeof projects)[number] }) {
                 {isSubmitting && <LoaderCircle aria-hidden="true" className="mr-2 motion-safe:animate-spin" />}
                 {isSubmitting ? "提交中…" : "提交项目"}
               </Button>
-              <Button asChild variant="outline"><Link to="/examples/list">取消</Link></Button>
+              <Button asChild variant="outline"><Link to={project ? `/examples/projects/${project.id}` : "/examples/list"}>取消</Link></Button>
             </div>
           </form>
         </CardContent>
