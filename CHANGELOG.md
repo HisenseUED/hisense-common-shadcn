@@ -12,6 +12,10 @@
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-21
+
+由 pangea-design-ai 1.1.0 更名为 hisense-common-shadcn，并从智能体产品扩展为海信通用原型基础：传统应用、AI 应用与混合形态，桌面与移动终端。**破坏性变化**：skill 名称、仓库地址、共享包名与目录（`packages/agent-ui` → `packages/ui`）改变；旧名 `pangea-design-ai` 保留兼容入口，计划在 2.1.0 删除。
+
 ### 变更
 
 - 导入原仓库 `pangea-design-ai` 的 `a757dda`（v1.1.0）快照，并将仓库和 skill 更名为 `hisense-common-shadcn`。

@@ -12,7 +12,7 @@
 - 使用者：PM 用 mock 数据制作高保真 demo；开发者在同一底座上继续接入真实业务。
 - 形态：沉浸式 Agent 和助手式 Copilot 各有独立模板；嵌入式按场景设计，不固化模板。2.0.0 新增传统应用 `classic-starter` 与移动端 `mobile-starter`（建设中，规则已在 `patterns/classic-shell.md`、`patterns/mobile-shell.md`）。
 - 设计规则事实源：`skills/hisense-common-shadcn/references/design.md`。
-- 当前稳定版本：**v1.1.0（2026-11-02）**。
+- 当前稳定版本：**v2.0.0（2026-12-21）**。
 - 组合支持：组合式智能工作台是产品组织模式，页面／任务仍选择三种基础形态；已完成设计契约与公共 Section 的 input／onSend／sending；保留 legacy 默认行为。分析与采购两类前端样例直接消费公共组件，不新增第三套模板或整套任务迁移器；既有构建体积告警仍存在。
 
 ## 2. 当前状态
@@ -135,7 +135,7 @@ git diff --check
 5. 验证 ZIP 完整性与根级 gate；不自动提交或推送。
 
 ## 6. 当前待办
-- [ ] **2.0.0 统一基线**（阶段：P0 留存 v3 ✅ → P1 快照导入与更名 ✅ → P2 基准文档 ✅ → P3 classic-starter ✅ → P4 mobile-starter ✅ → P5 skill 规则 ✅（两维选型、放宽第三道门、内部包名）→ P6 下游迁移（HiMate 只留业务规则、SRM 改调用名、experience-designer 方向 B 改引用、发布 2.0.0）→ P7 删除 `pangea-design-ai` 别名、发布 2.1.0）。决策：Tailwind v4 + Base UI；primary teal-600 与 Geist 保持，白字 3.67:1 为已确认例外；趋势色红 = 向好、蓝 = 向差；移动端纳入通用基准；P1 只导入快照不导入历史（原历史含个人信息，保留在原仓库）。
+- [ ] **2.0.0 统一基线**（v2.0.0 已发布 2026-12-21；阶段：P0 留存 v3 ✅ → P1 快照导入与更名 ✅ → P2 基准文档 ✅ → P3 classic-starter ✅ → P4 mobile-starter ✅ → P5 skill 规则 ✅（两维选型、放宽第三道门、内部包名）→ P6 下游迁移（HiMate 只留业务规则、SRM 改调用名、experience-designer 方向 B 改引用、发布 2.0.0）→ P7 删除 `pangea-design-ai` 别名、发布 2.1.0）。决策：Tailwind v4 + Base UI；primary teal-600 与 Geist 保持，白字 3.67:1 为已确认例外；趋势色红 = 向好、蓝 = 向差；移动端纳入通用基准；P1 只导入快照不导入历史（原历史含个人信息，保留在原仓库）。
 
 - [x] 组合模式第二阶段基线：在 `tests/composite-workbench/` 独立样例完成三类链路及故障／窄屏验证，当时 16 项浏览器测试通过，使用局部适配器，未改 AskHR 或 canonical／模板。此为历史基线，现已由第三阶段公共接口与 25 项验证接替；详见该目录 `REPORT.md`。
 - [x] 组合模式第三阶段：公共受控输入、宿主发送与资源边界已落地，验证工程删除局部 TaskSection，分析与采购两类场景直接复用公共 Section。最终 25 项浏览器测试、根 gate、41 份组件文档、零漂移和双模板仓库外独立 gate 均通过。按用户要求不做组合式 starter。
