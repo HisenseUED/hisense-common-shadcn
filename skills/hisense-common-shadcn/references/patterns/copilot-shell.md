@@ -15,13 +15,13 @@ meta:
   composeBoundary: [AI是配角不能压缩主工作区到不可用, 导航内容更新主画布, 对话产物使用专注模态或图片查看器]
   pitfalls: [不要复制第二套对话容器, 不要同时显示顶部与右下两个重开入口, 不要把形态容器状态放进共享conversation域, 不要在移动端隐藏AI入口]
   previewRoute: /
-  source: packages/agent-ui/src/copilot/copilot-app.tsx
+  source: packages/ui/src/copilot/copilot-app.tsx
   tags: [布局, 助手式, 侧边栏, 浮窗, 收起]
 ---
 
 # 助手式 Copilot 布局外壳
 
-对应 [design.md 2.1](../design.md#21-界面形态选型) 与 [2.3](../design.md#23-助手式布局子类型选择)。AI 是辅助角色，主工作画布和业务对象始终拥有更高空间优先级。
+对应 [design.md 2.1](../design.md#21-界面形态选型) 与 [2.3](../design.md#23-助手式布局子类型)。AI 是辅助角色，主工作画布和业务对象始终拥有更高空间优先级。
 
 ## 左侧工作区导航
 
@@ -72,7 +72,7 @@ Header 操作固定按「新对话、历史对话、切换对话模式、关闭�
 
 ## 状态 API
 
-事实源是 `packages/agent-ui/src/copilot/copilot-config.ts` 与 `copilot-app.tsx`：
+事实源是 `packages/ui/src/copilot/copilot-config.ts` 与 `copilot-app.tsx`：
 
 ```ts
 type CopilotAssistantView = 'sidebar' | 'floating' | 'collapsed'
@@ -99,7 +99,7 @@ type CopilotConfig = {
 
 ## 共享完整对话 Section
 
-Copilot 和沉浸式共同消费 `packages/agent-ui/src/immersive/agent-layout/conversation-section.tsx`。它直接组合 Agent 中间区域的 rich `ConversationFlow`、rich `Composer` 和 shared `ConversationSurface`，统一：
+Copilot 和沉浸式共同消费 `packages/ui/src/immersive/agent-layout/conversation-section.tsx`。它直接组合 Agent 中间区域的 rich `ConversationFlow`、rich `Composer` 和 shared `ConversationSurface`，统一：
 
 - Markdown、身份、L1/L2/L3、澄清、审批、附件和消息操作；
 - 文件/上下文/专家/连接器/录音能力的 rich Composer；

@@ -38,7 +38,7 @@ meta:
 `AgentShell.openArtifact()` 按 `type` 分发：图片设为 `imageView`，其他 adapter 进入 Tab。`panelViewKey` 使同一 search/browser/file 内容只切换已有 Tab；检索到网页的内部导航替换当前 Tab 内容而不新增 Tab。
 
 ## 组合边界
-shared `packages/agent-ui/src/conversation/types.ts` 的 `ArtifactTarget` 仅有 `id/type/title/description?/href?/payload?` 的中立语义，**没有** `PanelView`、`ImageView`、`PanelTab` 或 Canvas 字段。Copilot 将 shared target 路由到左侧画布，不使用沉浸式右侧 panel。两个同名 `ArtifactTarget` 不可互换。
+shared `packages/ui/src/conversation/types.ts` 的 `ArtifactTarget` 仅有 `id/type/title/description?/href?/payload?` 的中立语义，**没有** `PanelView`、`ImageView`、`PanelTab` 或 Canvas 字段。Copilot 将 shared target 路由到左侧画布，不使用沉浸式右侧 panel。两个同名 `ArtifactTarget` 不可互换。
 
 ## 扩展方式
 仅添加已有容器的数据，修改 `panel-data.ts`。新增容器类型必须依序扩展本 `PanelView`、实现 `panel-containers.tsx` 的 Toolbar/Body、注册 `panel-registry.ts`；不可在 `AgentShell` 或 `ArtifactPanel` 添加按类型分支。

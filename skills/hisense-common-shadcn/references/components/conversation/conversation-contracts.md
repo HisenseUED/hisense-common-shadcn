@@ -8,7 +8,7 @@ meta:
   layer: conversation
   title: 共享对话契约 Conversation Contracts
   exported: true
-  source: packages/agent-ui/src/conversation/types.ts
+  source: packages/ui/src/conversation/types.ts
   whenToUse: [跨形态传递中立对话场景、路由用户可查看的产物、注册产品专属对话块]
   whenNotToUse: [描述沉浸式 PanelView 或 PanelTab、描述 Copilot 左画布实现、声明富澄清或 L1/L2/L3 数据]
   composeWith: [Composer, ConversationFlow, 产品 renderProductBlock registry]
@@ -21,11 +21,11 @@ meta:
 
 ## 选型
 
-当沉浸式与 Copilot 都需要消费同一份对话语义时，使用 `@agent-ux/agent-ui` 或 `@agent-ux/agent-ui/conversation` 导出的本契约。它只定义轻量、与容器无关的对话数据与回调；需要右侧面板、图片蒙层、左画布、富澄清或 L1/L2/L3 时，转到对应形态的实现，不扩写共享类型。
+当沉浸式与 Copilot 都需要消费同一份对话语义时，使用 `@hisense-common-shadcn/ui` 或 `@hisense-common-shadcn/ui/conversation` 导出的本契约。它只定义轻量、与容器无关的对话数据与回调；需要右侧面板、图片蒙层、左画布、富澄清或 L1/L2/L3 时，转到对应形态的实现，不扩写共享类型。
 
 ## 事实源与 API
 
-事实源是 [`packages/agent-ui/src/conversation/types.ts`](../../../../../packages/agent-ui/src/conversation/types.ts)。`packages/agent-ui/src/conversation/index.ts` 导出 `types`、`Composer`、`ConversationFlow`、`ConfirmCard`、`ErrorState` 与 `FollowUpSuggestions`；包根入口也只重导出该共享域。因此 `@agent-ux/agent-ui` 与 `@agent-ux/agent-ui/conversation` 都可取得以下公共类型和卡片组件。
+事实源是 [`packages/ui/src/conversation/types.ts`](../../../../../packages/ui/src/conversation/types.ts)。`packages/ui/src/conversation/index.ts` 导出 `types`、`Composer`、`ConversationFlow`、`ConfirmCard`、`ErrorState` 与 `FollowUpSuggestions`；包根入口也只重导出该共享域。因此 `@hisense-common-shadcn/ui` 与 `@hisense-common-shadcn/ui/conversation` 都可取得以下公共类型和卡片组件。
 
 | 契约 | 成员与责任 |
 |---|---|

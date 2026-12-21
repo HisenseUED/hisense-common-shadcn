@@ -8,7 +8,7 @@ user-invocable: false
 
 ## 适用范围
 
-本清单**只描述** `skills/hisense-common-shadcn/templates/immersive-starter/src/components/ui/` 中沉浸式模板使用的 21 个 Base UI 基础件。它不是 `@agent-ux/agent-ui` 的 root public API，也不表示每个基础件可从包根入口导入。共享对话 API 的事实源是 `packages/agent-ui/src/conversation/`；Copilot 的基础件和装配边界应读取其自身模板或 `/copilot` 子路径。
+本清单**只描述** `skills/hisense-common-shadcn/templates/immersive-starter/src/components/ui/` 中沉浸式模板使用的 21 个 Base UI 基础件。它不是 `@hisense-common-shadcn/ui` 的 root public API，也不表示每个基础件可从包根入口导入。共享对话 API 的事实源是 `packages/ui/src/conversation/`；Copilot 的基础件和装配边界应读取其自身模板或 `/copilot` 子路径。
 
 ## 为什么这里不是 API 镜像
 
@@ -62,7 +62,7 @@ pangea-design-skill 为 arco 做了 60+ 份组件 API 零漂移镜像，因为 a
 npx shadcn@latest add <component>
 ```
 
-新增组件若不是共享 conversation 域的依赖，直接留在 immersive 模板的 `src/components/ui/`，不需要进 `packages/agent-ui`。是否应成为共享能力，先按 [extension-map](../overview/extension-map.md) 判断其是否为跨形态的中立需求。
+新增组件若不是共享 conversation 域的依赖，直接留在 immersive 模板的 `src/components/ui/`，不需要进 `packages/ui`。是否应成为共享能力，先按 [extension-map](../overview/extension-map.md) 判断其是否为跨形态的中立需求。
 
 > 实测坑：`npx shadcn@latest add` 在非 TTY 环境会静默挂起（卡在包安装的交互确认上）。解决办法是先 `npm install -D shadcn@latest` 装进项目本地依赖，再用 `npx shadcn add <components> --yes`（不带 `@latest`）调用本地版本。另外 CLI 会按 `components.json` 的 `@` alias **字面量**创建目录（生成 `@/components/ui/...`），需要手动 `mv` 到 `src/components/ui/` 并删掉 `@/` 目录。
 

@@ -23,4 +23,4 @@ npm run preview
 
 ## 与 HiMate 的关系
 
-模板提取了 HiMate 移动端的通用外壳，并使用仓库当前的共享对话组件、剧本引擎与主题。HiMate 移动端将改为基于本模板。模板中的示例上传、语音和媒体下载仅用于演示。仓库内要修改可同步的外壳代码，请改 `packages/agent-ui/src/mobile`，再执行 `npm run sync:agent-ui`。
+模板提取了 HiMate 移动端的通用外壳，并使用仓库当前的共享对话组件、剧本引擎与主题。HiMate 移动端将改为基于本模板。模板中的示例上传、语音和媒体下载仅用于演示。仓库内要修改可同步的外壳代码，请改 `packages/ui/src/mobile`，再执行 `npm run sync:agent-ui`。

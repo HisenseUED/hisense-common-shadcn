@@ -14,7 +14,7 @@ npm run gate --workspace=copilot-starter
 
 ### 作为独立脚手架使用
 
-复制此目录后不依赖 monorepo、根 `node_modules` 或 `packages/agent-ui`：
+复制此目录后不依赖 monorepo、根 `node_modules` 或 `packages/ui`：
 
 ```bash
 npm install
@@ -22,7 +22,7 @@ npm run gate
 npm run dev
 ```
 
-`src/agent-ui/` 与 `scripts/agent-ux/` 是从 skill 唯一源码物化的分发文件；在本仓库内维护时不要手改，先改 `packages/agent-ui/` 或 `skills/hisense-common-shadcn/scripts/`，再执行根目录的 `npm run sync:agent-ui`。
+`src/agent-ui/` 与 `scripts/agent-ux/` 是从 skill 唯一源码物化的分发文件；在本仓库内维护时不要手改，先改 `packages/ui/` 或 `skills/hisense-common-shadcn/scripts/`，再执行根目录的 `npm run sync:agent-ui`。
 
 ## 修改入口
 

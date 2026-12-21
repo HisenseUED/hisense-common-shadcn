@@ -28,4 +28,4 @@ npm run gate
 
 示例数据与演示操作均在前端。修改应用名称与导航时，查看 `src/config/app.ts` 和 `src/config/navigation.ts`。主题来自 `src/theme.css`，在根元素添加 `dark` 类可查看暗色主题。
 
-在 monorepo 中修改共享 UI 或主题时，编辑 `packages/agent-ui/src/immersive/` 的源文件，再从仓库根目录运行 `npm run sync:agent-ui`。传统模板的图表组件在 `src/components/ui/chart.tsx`。
+在 monorepo 中修改共享 UI 或主题时，编辑 `packages/ui/src/immersive/` 的源文件，再从仓库根目录运行 `npm run sync:agent-ui`。传统模板的图表组件在 `src/components/ui/chart.tsx`。

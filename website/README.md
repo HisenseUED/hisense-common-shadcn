@@ -6,6 +6,6 @@
 
 - 本目录仅作为未来网站工作的路径占位，不属于 npm workspace。
 - 不进入根级 `npm run gate`，也不随 `hisense-common-shadcn` skill 发布。
-- 后续如重启网站开发，应先重新确认产品目标、信息架构和与 `packages/agent-ui` 的消费边界，不直接恢复旧实现。
+- 后续如重启网站开发，应先重新确认产品目标、信息架构和与 `packages/ui` 的消费边界，不直接恢复旧实现。
 
 历史方案与实施记录保留在 `docs/proposals/` 和 `docs/plans/`，仅用于追溯，不代表当前工程状态。

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-02T04:33:34.016Z",
+  "generatedAt": "2026-12-21T10:45:19.552Z",
   "layoutShells": [
     {
       "id": "copilot-shell",
@@ -48,7 +48,7 @@
         "不要在移动端隐藏AI入口"
       ],
       "previewRoute": "/",
-      "source": "packages/agent-ui/src/copilot/copilot-app.tsx",
+      "source": "packages/ui/src/copilot/copilot-app.tsx",
       "tags": [
         "布局",
         "助手式",
@@ -568,7 +568,7 @@
       "layer": "conversation",
       "title": "确认卡 ConfirmCard",
       "exported": "true",
-      "source": "packages/agent-ui/src/conversation/confirm-card.tsx",
+      "source": "packages/ui/src/conversation/confirm-card.tsx",
       "whenToUse": [
         "需要用户对中风险或高风险动作作出明确 confirm/cancel/skip 决定"
       ],
@@ -609,7 +609,7 @@
       "layer": "conversation",
       "title": "共享对话契约 Conversation Contracts",
       "exported": "true",
-      "source": "packages/agent-ui/src/conversation/types.ts",
+      "source": "packages/ui/src/conversation/types.ts",
       "whenToUse": [
         "跨形态传递中立对话场景、路由用户可查看的产物、注册产品专属对话块"
       ],
@@ -641,7 +641,7 @@
       "layer": "conversation",
       "title": "对话流 ConversationFlow",
       "exported": "true",
-      "source": "packages/agent-ui/src/conversation/conversation-flow.tsx; skills/hisense-common-shadcn/templates/immersive-starter/src/components/agent-layout/conversation-flow.tsx",
+      "source": "packages/ui/src/conversation/conversation-flow.tsx; skills/hisense-common-shadcn/templates/immersive-starter/src/components/agent-layout/conversation-flow.tsx",
       "whenToUse": [
         "需要共享轻量场景渲染时使用 shared Flow",
         "需要身份开场 L1/L2/L3 附件澄清和消息操作时使用 immersive Flow"
@@ -677,7 +677,7 @@
       "layer": "conversation",
       "title": "完整对话区 ConversationSection",
       "exported": "true",
-      "source": "packages/agent-ui/src/immersive/agent-layout/conversation-section.tsx",
+      "source": "packages/ui/src/immersive/agent-layout/conversation-section.tsx",
       "whenToUse": [
         "Agent 与 Copilot 复用完整对话区",
         "组合宿主需要卸载恢复输入和接管发送"
@@ -748,7 +748,7 @@
       "layer": "conversation",
       "title": "异常状态 ErrorState",
       "exported": "true",
-      "source": "packages/agent-ui/src/conversation/error-state.tsx",
+      "source": "packages/ui/src/conversation/error-state.tsx",
       "whenToUse": [
         "向用户解释已发生的异常、影响和可选恢复路径"
       ],
@@ -785,7 +785,7 @@
       "layer": "conversation",
       "title": "后续建议 FollowUpSuggestions",
       "exported": "true",
-      "source": "packages/agent-ui/src/conversation/follow-up-suggestions.tsx",
+      "source": "packages/ui/src/conversation/follow-up-suggestions.tsx",
       "whenToUse": [
         "已完成回答末尾且仍有上下文相关的下一步可供选择"
       ],
@@ -965,7 +965,7 @@
       "layer": "conversation",
       "title": "推荐指令列表 RecommendationList",
       "exported": "true",
-      "source": "packages/agent-ui/src/conversation/recommendation-list.tsx",
+      "source": "packages/ui/src/conversation/recommendation-list.tsx",
       "whenToUse": [
         "需要在对话相关场景中展示一组可选的单行指令"
       ],
@@ -1032,7 +1032,7 @@
       "layer": "delegation",
       "title": "意图输入区 Composer",
       "exported": "true",
-      "source": "packages/agent-ui/src/conversation/composer.tsx; skills/hisense-common-shadcn/templates/immersive-starter/src/components/agent-layout/composer.tsx",
+      "source": "packages/ui/src/conversation/composer.tsx; skills/hisense-common-shadcn/templates/immersive-starter/src/components/agent-layout/composer.tsx",
       "whenToUse": [
         "需要轻量文本提交时使用 shared Composer",
         "需要上下文标签附件连接器或专家状态时使用 immersive Composer"

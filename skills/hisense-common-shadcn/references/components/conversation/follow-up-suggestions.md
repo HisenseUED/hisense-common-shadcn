@@ -8,7 +8,7 @@ meta:
   layer: conversation
   title: 后续建议 FollowUpSuggestions
   exported: true
-  source: packages/agent-ui/src/conversation/follow-up-suggestions.tsx
+  source: packages/ui/src/conversation/follow-up-suggestions.tsx
   whenToUse: [已完成回答末尾且仍有上下文相关的下一步可供选择]
   whenNotToUse: [等待澄清或用户回复, 执行中, 高风险确认待决, 错误恢复待处理, 新对话首屏推荐]
   composeWith: [共享 ConversationFlow, ProductBlockContext.onAction, RecommendationList, 产品 renderer]
@@ -25,7 +25,7 @@ meta:
 
 ## 事实源与 API
 
-事实源是 [`packages/agent-ui/src/conversation/follow-up-suggestions.tsx`](../../../../../packages/agent-ui/src/conversation/follow-up-suggestions.tsx)，由 `@agent-ux/agent-ui/conversation`（及包根共享入口）公开导出。
+事实源是 [`packages/ui/src/conversation/follow-up-suggestions.tsx`](../../../../../packages/ui/src/conversation/follow-up-suggestions.tsx)，由 `@hisense-common-shadcn/ui/conversation`（及包根共享入口）公开导出。
 
 ```ts
 type FollowUpSuggestionsProps = FollowUpSuggestionsPayload & {

@@ -5,7 +5,7 @@ import { dirname, join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
-const source = join(root, 'packages/agent-ui/src')
+const source = join(root, 'packages/ui/src')
 const skillScripts = join(root, 'skills/hisense-common-shadcn/scripts')
 const templates = [{ name: 'immersive-starter', shell: 'immersive' }, { name: 'copilot-starter', shell: 'copilot' }, { name: 'mobile-starter', shell: 'mobile' }, { name: 'classic-starter', shell: 'classic' }]
 const check = process.argv.includes('--check')

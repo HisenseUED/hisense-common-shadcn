@@ -60,4 +60,4 @@ user-invocable: false
 
 ## 8. 宽度检查
 
-每次改动至少检查 **402、375、320** 三个宽度，以及宽屏下的居中效果；有宿主预览时两种入口都检查。验收清单见 [quality-gates.md 的 GM](../overview/quality-gates.md#gm-移动端条件验收)。
+每次改动至少检查 **402、375、320** 三个宽度，以及宽屏下的居中效果；有宿主预览时两种入口都检查。验收清单见 [quality-gates.md 的 GM](../overview/quality-gates.md#gm--移动端条件验收)。

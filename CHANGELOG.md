@@ -30,6 +30,9 @@
 - 共享契约新增视频产物 `VideoView`、网页产物 `related` 字段、审批结果 `approvalDecision`；`ConversationSurface` 新增可选 `scrollButtonTitle`。均为可选扩展，桌面模板默认行为不变（视频产物在桌面端外开）。
 - 传统应用的移动端直接使用 `classic-starter` 的响应式布局，不单独提供移动模板；验收宽度增加 320。
 - 侧边栏文字色 `sidebar-foreground` 亮色由 neutral-500 加深为 neutral-600。
+- `SKILL.md` 改为覆盖三类应用：三步选型（应用类型 → 终端 → AI 形态）、第一道门适用全部应用类型、第三道门放宽为“可运行的应用”（规范站、组件画廊、落地页、模板配置编辑器、需求文档页仍禁止）、按任务读取表增加传统与移动入口；`project-structure.md`、`extension-map.md`、README 同步覆盖四套模板。
+- 共享包更名为 `@hisense-common-shadcn/ui`，目录 `packages/agent-ui` → `packages/ui`；模板内部目录 `src/agent-ui/`、`scripts/agent-ux/` 不变。
+- 触控 ≥ 44px 限定为移动独立应用；传统应用窄屏沿用 shadcn 默认控件尺寸。
 ### 说明
 - 主色 `teal-600` 上的白字对比度约 3.67:1，作为已确认例外保留。
 

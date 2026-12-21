@@ -1,4 +1,4 @@
-/* Canonical product tokens and Markdown typography are materialized from @agent-ux/agent-ui. */
+/* Canonical product tokens and Markdown typography are materialized from @hisense-common-shadcn/ui. */
 @import "./agent-ui/immersive/theme.css";
 
 @layer base {

@@ -1,6 +1,6 @@
 ---
 name: agent-ux-extension-map
-description: "共享 conversation、沉浸式 rich implementation 与 Copilot shell 的精确扩展点地图。"
+description: "共享层、沉浸式、Copilot、传统应用与移动端模板的精确扩展点地图。"
 user-invocable: false
 ---
 
@@ -11,10 +11,10 @@ user-invocable: false
 | 需求 | 改这里 | 不要碰 |
 |---|---|---|
 | 组合产品的任务、会话交接、来源返回及业务同步 | 产出工程的产品宿主与业务域；先按 [组合参考](../patterns/composite-workbench.md) 明确实际文件及状态拥有者。输入交接先用公共 Section 的 input／onSend／sending，见 [Section API](../components/conversation/conversation-section.md)；任务关联和业务路由仍是产品扩展，不视为单纯配置 | 共享 conversation 内加入宿主路由；复制两套完整应用；给 Copilot 三态新增“沉浸式”值 |
-| 跨形态完整对话 section（rich Flow、rich Composer、滚动/Footer、草稿） | `packages/agent-ui/src/immersive/agent-layout/conversation-section.tsx`；Agent `ConversationPage` 与 `CopilotApp` 共同消费 | 在 Copilot 新建轻量 Flow/Composer；把 Header、Panel 或 Canvas 状态放入 section |
-| 跨形态对话视口、滚动定位、Footer、AI 声明 | `packages/agent-ui/src/conversation/conversation-surface.tsx`，只由 `ConversationSection` 等组合器消费 | 在页面复制滚动容器；把 Panel/Canvas 状态放入 Surface |
-| 轻量消息、浅层执行、基础 Composer、中立 `ArtifactRouter`、产品块 renderer | `packages/agent-ui/src/conversation/` | `PanelView`、`PanelTab`、`ImageView`、Copilot canvas、富澄清与 L1/L2/L3 |
-| 共享产物语义 | `packages/agent-ui/src/conversation/types.ts` 的 `ArtifactTarget` | 任一形态专属 Panel、图片蒙层或 Canvas 字段 |
+| 跨形态完整对话 section（rich Flow、rich Composer、滚动/Footer、草稿） | `packages/ui/src/immersive/agent-layout/conversation-section.tsx`；Agent `ConversationPage` 与 `CopilotApp` 共同消费 | 在 Copilot 新建轻量 Flow/Composer；把 Header、Panel 或 Canvas 状态放入 section |
+| 跨形态对话视口、滚动定位、Footer、AI 声明 | `packages/ui/src/conversation/conversation-surface.tsx`，只由 `ConversationSection` 等组合器消费 | 在页面复制滚动容器；把 Panel/Canvas 状态放入 Surface |
+| 轻量消息、浅层执行、基础 Composer、中立 `ArtifactRouter`、产品块 renderer | `packages/ui/src/conversation/` | `PanelView`、`PanelTab`、`ImageView`、Copilot canvas、富澄清与 L1/L2/L3 |
+| 共享产物语义 | `packages/ui/src/conversation/types.ts` 的 `ArtifactTarget` | 任一形态专属 Panel、图片蒙层或 Canvas 字段 |
 | 共享产品专属对话块 | 产品 `renderProductBlock` registry；校验 payload 后用 `ProductBlockContext.onAction` 回写，renderer 缺失或返回空时安全跳过 | 将未知块降级为 Markdown；导入沉浸式私有回复组件；把 local `data` renderer 当作 shared `payload` renderer |
 | 富 Composer、内联标签、实体附件、连接器、专家或录音 | `templates/immersive-starter/src/components/agent-layout/composer.tsx` 与其 registry | 共享 `conversation/composer.tsx` 的 props |
 | 沉浸式身份开场、L1/L2/L3、澄清、富附件、消息操作与产品块结果 | `templates/immersive-starter/src/components/agent-layout/conversation-flow.tsx`；卡片适配在 `product-block-renderer.tsx`，由 rich Flow 本地拥有 action 结果 | shared `ConversationFlow` 的轻量 scene 与 props；把结果状态放回卡片 |
@@ -23,11 +23,26 @@ user-invocable: false
 | 已有沉浸式面板的内容 | `templates/immersive-starter/src/components/agent-layout/panel-data.ts` | panel 类型、container 或 registry；除非真的新增容器类型 |
 | 新沉浸式面板容器类型 | `panel-types.ts`、`panel-containers.tsx`、`panel-registry.ts` | 仅改 `panel-data.ts` 后假定 renderer 自动存在 |
 | 沉浸式产物展示 | `templates/immersive-starter/src/components/agent-layout/{agent-shell,panel-*,image-viewer}.tsx` | 共享对话域中的容器分支 |
-| Copilot 产物展示与产品块 action 回写 | 导航内容：产品页的 `routeArtifact(target)` 更新中央工作区；对话产物：`packages/agent-ui/src/copilot/copilot-app.tsx` 的 `openArtifact`、无 Tab `ArtifactPanel` 与 `ImageViewer`；产品 action 仍由产品 renderer 校验并回写 | 把容器状态放进 shared conversation；给 Copilot 增加右侧并排 Tab；让同一产物同时更新工作区又打开模态 |
-| Copilot 辅助区三态与收起入口 | `packages/agent-ui/src/copilot/copilot-app.tsx` 与 `CopilotConfig.assistantView/defaultAssistantView/onAssistantViewChange/collapsedMode`；顶部重开入口用 `renderTopNavigationAssistantTrigger`；Composer 收起入口复用 rich `Composer` | 业务页面复制壳层；继续新增旧 `assistantMode`；同时显示多个收起入口；把专注模态改成右侧并排 Tab |
-| Copilot 左侧工作区导航 | `packages/agent-ui/src/copilot/copilot-navigation.tsx` 与 `CopilotConfig.navigation`；对话维度复用 `ConversationHistoryList`，内容维度使用 `CopilotContentItem` | 在页面中复制第二套对话列表；把内容列表硬编码进 `copilot-app.tsx`；把导航切换做成右侧 Copilot 的模式菜单 |
-| Copilot 中央内容区 Header | `packages/agent-ui/src/copilot/copilot-workspace-header.tsx`、`packages/agent-ui/src/immersive/agent-layout/pill-button.tsx` 与 `CopilotConfig.workspace`；页面只提供面包屑和分享/置顶/导出回调 | 在业务页面复制 Header、面包屑或更多菜单；把内容区操作放进右侧对话 Header；另造非 PillButton 的 Header 操作 |
+| Copilot 产物展示与产品块 action 回写 | 导航内容：产品页的 `routeArtifact(target)` 更新中央工作区；对话产物：`packages/ui/src/copilot/copilot-app.tsx` 的 `openArtifact`、无 Tab `ArtifactPanel` 与 `ImageViewer`；产品 action 仍由产品 renderer 校验并回写 | 把容器状态放进 shared conversation；给 Copilot 增加右侧并排 Tab；让同一产物同时更新工作区又打开模态 |
+| Copilot 辅助区三态与收起入口 | `packages/ui/src/copilot/copilot-app.tsx` 与 `CopilotConfig.assistantView/defaultAssistantView/onAssistantViewChange/collapsedMode`；顶部重开入口用 `renderTopNavigationAssistantTrigger`；Composer 收起入口复用 rich `Composer` | 业务页面复制壳层；继续新增旧 `assistantMode`；同时显示多个收起入口；把专注模态改成右侧并排 Tab |
+| Copilot 左侧工作区导航 | `packages/ui/src/copilot/copilot-navigation.tsx` 与 `CopilotConfig.navigation`；对话维度复用 `ConversationHistoryList`，内容维度使用 `CopilotContentItem` | 在页面中复制第二套对话列表；把内容列表硬编码进 `copilot-app.tsx`；把导航切换做成右侧 Copilot 的模式菜单 |
+| Copilot 中央内容区 Header | `packages/ui/src/copilot/copilot-workspace-header.tsx`、`packages/ui/src/immersive/agent-layout/pill-button.tsx` 与 `CopilotConfig.workspace`；页面只提供面包屑和分享/置顶/导出回调 | 在业务页面复制 Header、面包屑或更多菜单；把内容区操作放进右侧对话 Header；另造非 PillButton 的 Header 操作 |
 | 产品身份、导航、欢迎专家/推荐 | `skills/hisense-common-shadcn/templates/immersive-starter/src/components/agent-layout/app-config.ts` 的 `AppConfig` | 用 AppConfig 代替业务场景、面板容器或产品块扩展 |
+
+### 传统应用（classic-starter）与移动端（mobile-starter）
+
+| 需求 | 改这里 | 不要碰 |
+|---|---|---|
+| 新增传统页面 | 复制最接近的页型到 `src/pages/`，`main.tsx` 以 `lazy` 注册，`src/config/navigation.ts` 加菜单 | 在页面里自拼面包屑或菜单高亮；把示例数据写进 JSX |
+| 菜单分组、高亮与面包屑 | `src/config/navigation.ts`（子页面在所属菜单项的 `match` 登记） | `AppSidebar` / `AppShell` 内硬编码路径 |
+| 纯图标按钮 | `src/components/icon-button.tsx` 的 `IconButton` | 直接写 `<Button size="icon">`（门禁会拦截） |
+| 指标卡、趋势徽标、图表 | `src/pages/dashboard/`：数据在 `data.ts`，趋势好坏用 `improved` 字段；图表经 `components/ui/chart.tsx` | 按数值正负推断颜色；用调色板类；绕过 chart 组件直接写 recharts 颜色 |
+| 新的语义色或主题值（所有模板） | `packages/ui/src/immersive/theme.css`，再 `npm run sync:agent-ui` | 在模板里另写一份颜色变量 |
+| 新的 Base UI 基础件（所有模板） | 从 base-nova registry 取源码放 `packages/ui/src/immersive/ui/`，再同步 | 直接改模板 `src/components/ui/` 的物化文件 |
+| 移动外壳：页面切换、抽屉、返回、Composer、产物 | `packages/ui/src/mobile/agent-layout/`，再同步 | 在 `mobile-starter` 里手改物化文件 |
+| 移动端专属的组件覆盖（如无 Tooltip） | `packages/ui/src/mobile/ui/` | 修改共享 `immersive/ui/` 影响桌面模板 |
+| 移动首页、产品身份、专家与推荐 | `mobile-starter` 的 `renderHome` 插槽与 `app-config.ts` | 把业务首页写进共享 `mobile/` |
+| 飞书宿主预览 | `app-config.ts` 的 `hostPreview.enabled`；宿主消息前缀 `host:` | 让宿主元素修改产品状态 |
 
 ## 必守边界
 

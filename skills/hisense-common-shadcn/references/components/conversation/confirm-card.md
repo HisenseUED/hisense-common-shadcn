@@ -8,7 +8,7 @@ meta:
   layer: conversation
   title: 确认卡 ConfirmCard
   exported: true
-  source: packages/agent-ui/src/conversation/confirm-card.tsx
+  source: packages/ui/src/conversation/confirm-card.tsx
   whenToUse: [需要用户对中风险或高风险动作作出明确 confirm/cancel/skip 决定]
   whenNotToUse: [只展示信息或可直接执行的低风险操作, 用自然语言替代高风险五字段确认, 挂在仅给建议或结论的回复上]
   composeWith: [共享 ConversationFlow, ProductBlockContext.onAction, 产品 renderer]
@@ -27,7 +27,7 @@ meta:
 
 ## 事实源与 API
 
-事实源是 [`packages/agent-ui/src/conversation/confirm-card.tsx`](../../../../../packages/agent-ui/src/conversation/confirm-card.tsx)，由 `@agent-ux/agent-ui/conversation`（及包根共享入口）公开导出。
+事实源是 [`packages/ui/src/conversation/confirm-card.tsx`](../../../../../packages/ui/src/conversation/confirm-card.tsx)，由 `@hisense-common-shadcn/ui/conversation`（及包根共享入口）公开导出。
 
 ```ts
 type ConfirmCardProps = ConfirmBlockPayload & {

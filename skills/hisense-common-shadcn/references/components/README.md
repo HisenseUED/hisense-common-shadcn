@@ -19,7 +19,7 @@ user-invocable: false
 | [shell/](shell/) | —（基础设施） | 布局壳层与导航 | — |
 | [registry/](registry/) | —（基础设施） | 注册表与视觉映射 | — |
 
-底层基础件（shadcn v4 / Base UI）不做逐组件 API 镜像，只有一份 [base-inventory.md](base-inventory.md)。它只盘点沉浸式模板的基础件，不是 `@agent-ux/agent-ui` 的 public API；理由见 [metadata schema](../overview/metadata-schema.md#与-pangea-design-skill-的两处刻意差异)。
+底层基础件（shadcn v4 / Base UI）不做逐组件 API 镜像，只有一份 [base-inventory.md](base-inventory.md)。它只盘点沉浸式模板的基础件，不是 `@hisense-common-shadcn/ui` 的 public API；理由见 [metadata schema](../overview/metadata-schema.md#与-pangea-design-skill-的两处刻意差异)。
 
 ## 实现层与事实源
 
@@ -27,10 +27,10 @@ user-invocable: false
 
 | 实现层 | 事实源 | 可承载的内容 | 不可承载的内容 |
 |---|---|---|---|
-| **shared rich section** | `packages/agent-ui/src/immersive/agent-layout/conversation-section.tsx` | Agent/Copilot 共用的 rich Flow、rich Composer、滚动/Footer、草稿与当前 section 消息 | Header、会话导航、Panel/ImageViewer、Copilot Canvas |
-| **shared lightweight（兼容）** | `packages/agent-ui/src/conversation/` | 轻量消息、浅层执行、基础 Composer、中立 `ArtifactTarget` / `ArtifactRouter`、产品块 renderer | 新 Copilot 默认对话 section、Panel/Image adapter、富澄清、L1/L2/L3 |
+| **shared rich section** | `packages/ui/src/immersive/agent-layout/conversation-section.tsx` | Agent/Copilot 共用的 rich Flow、rich Composer、滚动/Footer、草稿与当前 section 消息 | Header、会话导航、Panel/ImageViewer、Copilot Canvas |
+| **shared lightweight（兼容）** | `packages/ui/src/conversation/` | 轻量消息、浅层执行、基础 Composer、中立 `ArtifactTarget` / `ArtifactRouter`、产品块 renderer | 新 Copilot 默认对话 section、Panel/Image adapter、富澄清、L1/L2/L3 |
 | **immersive** | `templates/immersive-starter/src/components/agent-layout/` | 富 Composer、内联标签、附件、连接器、L1/L2/L3、澄清、右侧面板/图片 adapter | 强迫 Copilot 采用右侧产物容器 |
-| **copilot** | `packages/agent-ui/src/copilot/` 或 Copilot 产品装配页 | Copilot 壳层与 `routeArtifact(target)` 到左侧工作画布 | 沉浸式 Panel Tab 或 ImageViewer |
+| **copilot** | `packages/ui/src/copilot/` 或 Copilot 产品装配页 | Copilot 壳层与 `routeArtifact(target)` 到左侧工作画布 | 沉浸式 Panel Tab 或 ImageViewer |
 | **产品块 adapter** | immersive local renderer 或 Copilot 产品页 renderer | 在校验后将形态专属 block 数据适配为 shared 卡片，并消费 `ProductBlockContext.onAction` | 将 local `data` renderer 与 shared `payload` renderer 视为可互换 API |
 
 **同名不等于兼容。** shared 与 immersive 都有 `Composer` 和 `ConversationFlow`：共享版是轻量中立 API，沉浸式版是丰富模板实现；其 props、场景数据、artifact target 和 product-block context 都不能假定可互换。选择实现与扩展入口时先查 [extension-map](../overview/extension-map.md)。
@@ -94,21 +94,21 @@ meta:
 
 | 组件 | 实现层 / exported | 事实源 | 文档 |
 |---|---|---|---|
-| `Composer` 意图输入区 | shared + immersive / ✅ | `packages/agent-ui/src/conversation/composer.tsx`；`templates/immersive-starter/.../composer.tsx` | [已完成](delegation/composer.md) |
+| `Composer` 意图输入区 | shared + immersive / ✅ | `packages/ui/src/conversation/composer.tsx`；`templates/immersive-starter/.../composer.tsx` | [已完成](delegation/composer.md) |
 | `NewConversationPage` 新对话页与推荐区 | immersive / ✅ | `templates/immersive-starter/.../new-conversation-page.tsx` | [已完成](delegation/new-conversation-page.md) |
 
 ### conversation/ — 对话层
 
 | 组件或契约 | 实现层 / exported | 事实源 | 文档 |
 |---|---|---|---|
-| 共享对话契约 | shared / ✅ | `packages/agent-ui/src/conversation/types.ts` | [已完成](conversation/conversation-contracts.md) |
-| `ConversationSection` 跨形态完整对话区 | immersive runtime / ✅ | `packages/agent-ui/src/immersive/agent-layout/conversation-section.tsx` | [公共 API](conversation/conversation-section.md) · [ConversationFlow](conversation/conversation-flow.md) |
-| `ConversationSurface` 对话视口与 Footer 表面 | shared / ✅ | `packages/agent-ui/src/conversation/conversation-surface.tsx` | [ConversationFlow](conversation/conversation-flow.md)（共享表面章节） |
-| `ConversationFlow` 对话流 | shared + immersive / ✅ | `packages/agent-ui/src/conversation/conversation-flow.tsx`；`templates/immersive-starter/.../conversation-flow.tsx` | [已完成](conversation/conversation-flow.md) |
+| 共享对话契约 | shared / ✅ | `packages/ui/src/conversation/types.ts` | [已完成](conversation/conversation-contracts.md) |
+| `ConversationSection` 跨形态完整对话区 | immersive runtime / ✅ | `packages/ui/src/immersive/agent-layout/conversation-section.tsx` | [公共 API](conversation/conversation-section.md) · [ConversationFlow](conversation/conversation-flow.md) |
+| `ConversationSurface` 对话视口与 Footer 表面 | shared / ✅ | `packages/ui/src/conversation/conversation-surface.tsx` | [ConversationFlow](conversation/conversation-flow.md)（共享表面章节） |
+| `ConversationFlow` 对话流 | shared + immersive / ✅ | `packages/ui/src/conversation/conversation-flow.tsx`；`templates/immersive-starter/.../conversation-flow.tsx` | [已完成](conversation/conversation-flow.md) |
 | `UserMessage` / `AgentIdentity` / `AssistantMessage` | immersive / ✅ | `templates/immersive-starter/.../conversation-flow.tsx` | [UserMessage](conversation/user-message.md) · [AgentIdentity](conversation/agent-identity.md) · [AssistantMessage](conversation/assistant-message.md) |
 | `AgentResponseBlock` / `ConversationTurn` / `AssistantContinuation` | immersive / ❌ 私有 | `templates/immersive-starter/.../conversation-flow.tsx` | [AgentResponseBlock](conversation/agent-response-block.md) · [ConversationTurn](conversation/conversation-turn.md) · [AssistantContinuation](conversation/assistant-continuation.md) |
 | `ClarificationFormCard` / 消息操作 / Markdown / 内联标签 | immersive / ✅ | `templates/immersive-starter/src/components/agent-layout/` | [ClarificationFormCard](conversation/clarification-form-card.md) · [Message Actions](conversation/message-actions.md) · [MarkdownContent](conversation/markdown-content.md) · [Inline Tag](conversation/inline-tag.md) · [Message Context](conversation/message-context.md) |
-| `ConfirmCard` / `ErrorState` / `FollowUpSuggestions` / `RecommendationList` | shared / ✅ | `packages/agent-ui/src/conversation/{confirm-card,error-state,follow-up-suggestions,recommendation-list}.tsx` | [ConfirmCard](conversation/confirm-card.md) · [ErrorState](conversation/error-state.md) · [FollowUpSuggestions](conversation/follow-up-suggestions.md) · [RecommendationList](conversation/recommendation-list.md) |
+| `ConfirmCard` / `ErrorState` / `FollowUpSuggestions` / `RecommendationList` | shared / ✅ | `packages/ui/src/conversation/{confirm-card,error-state,follow-up-suggestions,recommendation-list}.tsx` | [ConfirmCard](conversation/confirm-card.md) · [ErrorState](conversation/error-state.md) · [FollowUpSuggestions](conversation/follow-up-suggestions.md) · [RecommendationList](conversation/recommendation-list.md) |
 
 ### process/ — 过程层
 
@@ -120,7 +120,7 @@ meta:
 
 | 组件或契约 | 实现层 / exported | 事实源 | 文档 |
 |---|---|---|---|
-| 中立 `ArtifactTarget` / `ArtifactRouter` | shared / ✅ | `packages/agent-ui/src/conversation/types.ts` | [共享契约](conversation/conversation-contracts.md) |
+| 中立 `ArtifactTarget` / `ArtifactRouter` | shared / ✅ | `packages/ui/src/conversation/types.ts` | [共享契约](conversation/conversation-contracts.md) |
 | `PanelView` / `ImageView` / `PanelTab` / `panelViewKey` | immersive / ✅ | `templates/immersive-starter/.../panel-types.ts` | [Panel Types](artifact/panel-types.md)（展示 adapter，不是共享契约） |
 | 容器 registry、文件元信息 | immersive / ✅ | `templates/immersive-starter/src/components/agent-layout/panel-registry.ts`；`file-meta.ts` | [Panel Registry](artifact/panel-registry.md) · [File Meta](artifact/file-meta.md) |
 | `ArtifactPanel`、检索/浏览器/文件预览容器、`ImageViewer` | immersive / ✅ | `templates/immersive-starter/src/components/agent-layout/` | [ArtifactPanel](artifact/artifact-panel.md) · [Search](artifact/container-search-results.md) · [Browser](artifact/container-browser.md) · [File Preview](artifact/container-file-preview.md) · [ImageViewer](artifact/image-viewer.md) |
@@ -131,7 +131,7 @@ meta:
 | 组件 | 实现层 / exported | 事实源 | 文档 |
 |---|---|---|---|
 | `AgentShell` / `ChatWorkspace` / `ConversationPage` / `AgentSidebar` | immersive / ✅ | `templates/immersive-starter/src/components/agent-layout/` | [AgentShell](shell/agent-shell.md) · [ChatWorkspace](shell/chat-workspace.md) · [ConversationPage](shell/conversation-page.md) · [AgentSidebar](shell/agent-sidebar.md) |
-| Copilot shell 与辅助区 | copilot + shared rich section / ✅ | `packages/agent-ui/src/copilot/copilot-app.tsx` + `packages/agent-ui/src/immersive/agent-layout/conversation-section.tsx` + 产品装配页 | [Copilot Shell](../patterns/copilot-shell.md) · [Extension Map](../overview/extension-map.md) |
+| Copilot shell 与辅助区 | copilot + shared rich section / ✅ | `packages/ui/src/copilot/copilot-app.tsx` + `packages/ui/src/immersive/agent-layout/conversation-section.tsx` + 产品装配页 | [Copilot Shell](../patterns/copilot-shell.md) · [Extension Map](../overview/extension-map.md) |
 
 ### registry/ — 注册表与视觉映射
 

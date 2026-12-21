@@ -45,4 +45,4 @@ meta:
 ## 常见坑
 - 从其他选择会话的入口直接 `setActiveConversation`，绕过旧产物清理。
 - 把容器类型判断写进 `AgentShell`，破坏 registry 边界。
-- 将本地 `ArtifactTarget` 当作 `packages/agent-ui/src/conversation/types.ts` 的共享类型。
+- 将本地 `ArtifactTarget` 当作 `packages/ui/src/conversation/types.ts` 的共享类型。

@@ -8,7 +8,7 @@ meta:
   layer: conversation
   title: 完整对话区 ConversationSection
   exported: true
-  source: packages/agent-ui/src/immersive/agent-layout/conversation-section.tsx
+  source: packages/ui/src/immersive/agent-layout/conversation-section.tsx
   whenToUse: [Agent 与 Copilot 复用完整对话区, 组合宿主需要卸载恢复输入和接管发送]
   whenNotToUse: [将业务路由或报告版本放入对话组件, 依赖内部状态实现跨卸载恢复]
   composeWith: [Composer, ConversationFlow, ConversationSurface, 产品壳层]
@@ -21,7 +21,7 @@ meta:
 
 ## 选型与导出
 
-Agent、Copilot 和组合宿主优先使用同一 rich Section。它组合 rich Flow、Composer 与中立 ConversationSurface，产品只提供场景、输入状态和事件回调。公共包从 `@agent-ux/agent-ui/immersive` 或 `/copilot` 导出 Section 及输入类型；根入口继续仅导出中立 conversation。独立模板可从本地 `src/components/agent-layout/conversation-section` 引入，不依赖 workspace 包。
+Agent、Copilot 和组合宿主优先使用同一 rich Section。它组合 rich Flow、Composer 与中立 ConversationSurface，产品只提供场景、输入状态和事件回调。公共包从 `@hisense-common-shadcn/ui/immersive` 或 `/copilot` 导出 Section 及输入类型；根入口继续仅导出中立 conversation。独立模板可从本地 `src/components/agent-layout/conversation-section` 引入，不依赖 workspace 包。
 
 ## 默认行为与兼容
 

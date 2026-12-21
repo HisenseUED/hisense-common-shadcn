@@ -8,7 +8,7 @@ meta:
   layer: conversation
   title: 异常状态 ErrorState
   exported: true
-  source: packages/agent-ui/src/conversation/error-state.tsx
+  source: packages/ui/src/conversation/error-state.tsx
   whenToUse: [向用户解释已发生的异常、影响和可选恢复路径]
   whenNotToUse: [任务成功完成, 只有技术日志且无用户可理解影响, 将失败伪装成成功]
   composeWith: [共享 ConversationFlow, ProductBlockContext.onAction, 产品 renderer]
@@ -25,7 +25,7 @@ meta:
 
 ## 事实源与 API
 
-事实源是 [`packages/agent-ui/src/conversation/error-state.tsx`](../../../../../packages/agent-ui/src/conversation/error-state.tsx)，由 `@agent-ux/agent-ui/conversation`（及包根共享入口）公开导出。
+事实源是 [`packages/ui/src/conversation/error-state.tsx`](../../../../../packages/ui/src/conversation/error-state.tsx)，由 `@hisense-common-shadcn/ui/conversation`（及包根共享入口）公开导出。
 
 ```ts
 type ErrorStateProps = ErrorBlockPayload & {

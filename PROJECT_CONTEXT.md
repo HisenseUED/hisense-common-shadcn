@@ -22,13 +22,13 @@
 - `skills/hisense-common-shadcn/SKILL.md` 已包含三道行为门：先在对话中确认界面架构需求、逐项判断配置能否覆盖、最终交付必须是可运行的智能体应用。
 - `references/` 已覆盖设计规则、质量门禁、需求规格化、组件六层目录、扩展点地图、设计 token 和两种界面形态。
 - `templates/immersive-starter/` 与 `templates/copilot-starter/` 均为可独立复制运行的 Vite 工程。
-- `packages/agent-ui/` 是共享对话域和双形态运行时的唯一源码；`scripts/sync-agent-ui.mjs` 单向物化 TypeScript 与 canonical theme/typeset 到两套模板，模板不依赖 monorepo 才能运行。
+- `packages/ui/` 是共享对话域和双形态运行时的唯一源码；`scripts/sync-agent-ui.mjs` 单向物化 TypeScript 与 canonical theme/typeset 到两套模板，模板不依赖 monorepo 才能运行。
 - Copilot 已从单一画布助手扩展为完整产品壳层：配置化主页、左侧全局入口与内容/对话双维度导航、中央 `CopilotWorkspaceHeader`、历史/新建/集中式对话均已落地。
 - Copilot 对话辅助区使用 `sidebar | floating | collapsed` 三态；`collapsedMode` 在产品级互斥选择 `top-navigation | floating-button | composer`，移动端打开后全屏。
 - 右侧对话 Header 固定为新对话、历史、模式切换、关闭；分享、置顶、导出归属中央工作区 Header，旧 `onShare`/`onOpenSettings` 仅保留类型兼容。
 - Copilot 产物按来源分流：导航内容项通过宿主 `routeArtifact(target)` 更新中央工作区；对话文件/网页/搜索结果进入无 Tab 专注模态，图片进入 `ImageViewer`，不增加右侧并排 Tab。
 - Agent 与 Copilot 共同消费 `ConversationSection` 的 rich Flow、rich Composer、Markdown、执行过程、卡片、滚动/Footer 和草稿；Composer 的连接器、专家选项与视觉映射可按产品配置。
-- 运行时包名保持 `@agent-ux/agent-ui`；skill 更名不扩展为破坏性的 package/import 重命名。
+- 共享包 2.0.0 起更名为 `@hisense-common-shadcn/ui`（目录 `packages/ui/`）；模板内部目录 `src/agent-ui/`、`scripts/agent-ux/` 保持不变，避免下游 import 大面积改动。
 
 ### 关键能力
 
@@ -44,7 +44,7 @@
 - 原 `website/` 文档站、模板演示、组件图谱和 JSON 剧本编辑器已于 **2026-09-06 退役**。
 - 目录仅保留 `website/README.md` 作为路径占位；不再属于 npm workspace、根级 gate、版本同步范围或 skill 发布物。
 - 历史方案和实施计划保留在 `docs/proposals/`、`docs/plans/`，只用于追溯，不代表当前工程状态。
-- 后续如重启网站开发，先重新确认目标、信息架构和与 `packages/agent-ui` 的消费边界，不直接恢复旧实现。
+- 后续如重启网站开发，先重新确认目标、信息架构和与 `packages/ui` 的消费边界，不直接恢复旧实现。
 
 ### 发布物
 
@@ -57,7 +57,7 @@
 
 1. **生成能力优先**：skill 生成应用是主用途；任何辅助工具不得让 agent 的表达能力退化。
 2. **两套模板独立，产品可组合**：沉浸式与 Copilot 的空间优先级和响应式方向不同，不提供整套模板切换器；组合式产品由宿主协调多个工作表面，统一任务、会话与业务状态，复用 rich Section。共享 conversation 仍不拥有宿主路由或容器状态。
-3. **共享源码、独立交付**：先改 `packages/agent-ui`，再同步到模板；不得直接手改物化文件。模板复制到仓库外仍须可安装、构建和运行。
+3. **共享源码、独立交付**：先改 `packages/ui`，再同步到模板；不得直接手改物化文件。模板复制到仓库外仍须可安装、构建和运行。
 4. **数据与呈现分层**：共享 conversation 域保持中立，不依赖沉浸式 Panel/Tab 或 Copilot Canvas。
 5. **产物路由按形态与来源分流**：共享域只描述中立 `ArtifactTarget`；沉浸式进入并排 Panel 或图片查看器；Copilot 导航内容更新中央工作区，对话产物进入无 Tab 专注模态或图片查看器。
 6. **共享完整对话 Section**：Agent 与 Copilot 默认直接复用同一个 `ConversationSection`（rich Flow、rich Composer、滚动/Footer、草稿）；Header、并排 Panel、宿主 Canvas 与专注模态 adapter 留在形态壳层。组合宿主使用公共 input／onSend／sending 接口管理跨卸载输入及发送生命周期；任务、业务状态、路由与容器仍在宿主。确有新缺口才说明扩展原因，不为各表面维护平行实现。
@@ -80,7 +80,7 @@ hisense-common-shadcn/
 │   ├── 智能体产品交互设计指南V1.4.md
 │   ├── proposals/                        # 历史方案与架构决策
 │   └── plans/                            # 历史实施计划
-├── packages/agent-ui/                    # 共享运行时唯一源码
+├── packages/ui/                    # 共享运行时唯一源码
 │   └── src/
 │       ├── conversation/                 # 中立共享对话域
 │       ├── immersive/                    # 沉浸式运行时
@@ -100,18 +100,18 @@ hisense-common-shadcn/
 
 重要实现入口：
 
-- 审批与场景契约：`packages/agent-ui/src/immersive/contracts.ts`
-- 新对话和审批派生：`packages/agent-ui/src/immersive/agent-layout/agent-shell.tsx`
-- 对话/审批续流程：`packages/agent-ui/src/immersive/agent-layout/conversation-flow.tsx`
-- 跨形态完整对话区：`packages/agent-ui/src/immersive/agent-layout/conversation-section.tsx`
-- 跨形态底层表面：`packages/agent-ui/src/conversation/conversation-surface.tsx`
-- Copilot 完整产品壳层：`packages/agent-ui/src/copilot/copilot-app.tsx`
-- Copilot 公共配置与数据契约：`packages/agent-ui/src/copilot/copilot-config.ts`
-- Copilot 左侧导航：`packages/agent-ui/src/copilot/copilot-navigation.tsx`
-- Copilot 主页：`packages/agent-ui/src/copilot/copilot-home-page.tsx`
-- Copilot 中央工作区 Header：`packages/agent-ui/src/copilot/copilot-workspace-header.tsx`
-- trigger 匹配：`packages/agent-ui/src/script-engine/match.ts`
-- 剧本类型：`packages/agent-ui/src/script-engine/types.ts`
+- 审批与场景契约：`packages/ui/src/immersive/contracts.ts`
+- 新对话和审批派生：`packages/ui/src/immersive/agent-layout/agent-shell.tsx`
+- 对话/审批续流程：`packages/ui/src/immersive/agent-layout/conversation-flow.tsx`
+- 跨形态完整对话区：`packages/ui/src/immersive/agent-layout/conversation-section.tsx`
+- 跨形态底层表面：`packages/ui/src/conversation/conversation-surface.tsx`
+- Copilot 完整产品壳层：`packages/ui/src/copilot/copilot-app.tsx`
+- Copilot 公共配置与数据契约：`packages/ui/src/copilot/copilot-config.ts`
+- Copilot 左侧导航：`packages/ui/src/copilot/copilot-navigation.tsx`
+- Copilot 主页：`packages/ui/src/copilot/copilot-home-page.tsx`
+- Copilot 中央工作区 Header：`packages/ui/src/copilot/copilot-workspace-header.tsx`
+- trigger 匹配：`packages/ui/src/script-engine/match.ts`
+- 剧本类型：`packages/ui/src/script-engine/types.ts`
 - 剧本机检：`skills/hisense-common-shadcn/scripts/check-scripts.mjs`
 - 组件事实校验：`skills/hisense-common-shadcn/scripts/check-component-docs.mjs`
 
@@ -128,14 +128,14 @@ git diff --check
 
 版本发布：
 
-1. 同步根、`packages/agent-ui` 和两套 active 模板的版本。
+1. 同步根、`packages/ui` 和两套 active 模板的版本。
 2. 用 `npm install --package-lock-only` 重算 lockfile。
 3. 整理 CHANGELOG、README、SKILL.md 和本台账。
 4. 从 `skills/hisense-common-shadcn/` 打包 ZIP，保留历史归档。
 5. 验证 ZIP 完整性与根级 gate；不自动提交或推送。
 
 ## 6. 当前待办
-- [ ] **2.0.0 统一基线**（阶段：P0 留存 v3 ✅ → P1 快照导入与更名 ✅ → P2 基准文档 ✅ → P3 classic-starter ✅ → P4 mobile-starter ✅ → P5 skill 规则（两维选型、放宽第三道门、内部包名）→ P6 下游迁移（HiMate 只留业务规则、SRM 改调用名、experience-designer 方向 B 改引用、发布 2.0.0）→ P7 删除 `pangea-design-ai` 别名、发布 2.1.0）。决策：Tailwind v4 + Base UI；primary teal-600 与 Geist 保持，白字 3.67:1 为已确认例外；趋势色红 = 向好、蓝 = 向差；移动端纳入通用基准；P1 只导入快照不导入历史（原历史含个人信息，保留在原仓库）。
+- [ ] **2.0.0 统一基线**（阶段：P0 留存 v3 ✅ → P1 快照导入与更名 ✅ → P2 基准文档 ✅ → P3 classic-starter ✅ → P4 mobile-starter ✅ → P5 skill 规则 ✅（两维选型、放宽第三道门、内部包名）→ P6 下游迁移（HiMate 只留业务规则、SRM 改调用名、experience-designer 方向 B 改引用、发布 2.0.0）→ P7 删除 `pangea-design-ai` 别名、发布 2.1.0）。决策：Tailwind v4 + Base UI；primary teal-600 与 Geist 保持，白字 3.67:1 为已确认例外；趋势色红 = 向好、蓝 = 向差；移动端纳入通用基准；P1 只导入快照不导入历史（原历史含个人信息，保留在原仓库）。
 
 - [x] 组合模式第二阶段基线：在 `tests/composite-workbench/` 独立样例完成三类链路及故障／窄屏验证，当时 16 项浏览器测试通过，使用局部适配器，未改 AskHR 或 canonical／模板。此为历史基线，现已由第三阶段公共接口与 25 项验证接替；详见该目录 `REPORT.md`。
 - [x] 组合模式第三阶段：公共受控输入、宿主发送与资源边界已落地，验证工程删除局部 TaskSection，分析与采购两类场景直接复用公共 Section。最终 25 项浏览器测试、根 gate、41 份组件文档、零漂移和双模板仓库外独立 gate 均通过。按用户要求不做组合式 starter。
@@ -149,7 +149,8 @@ git diff --check
 
 ## 7. 变更日志（台账）
 
-- **2026-12-21 — P4 mobile-starter**：新增共享层第三种外壳 `packages/agent-ui/src/mobile/`，从 HiMate 移动端（只读）提取通用部分，专家体系、首页业务、HiMateMark、飞书文档预览留在 HiMate；消息前缀改为 `host:`；宿主预览默认关闭。HiMate 改过的 3 个共享文件：confirm-card 仅导入路径差异、conversation-surface 并入可选参数、recommendation-list 的移动排版放移动层。审查后修正：对话页底色改为 `background`（与 HiMate 一致）。classic 移动检查 375/320 无溢出与浮层越界，<44px 控件只记录未改（shadcn 默认 28/32px）。HiMate Git 状态未变。
+- **2026-12-21 — P5 skill 规则**：SKILL.md 三步选型与三道门放宽，project-structure / extension-map / README 覆盖四套模板；共享包更名 `@hisense-common-shadcn/ui`（`packages/ui/`），锁文件清理旧条目；修复 10 处失效锚点（含 4 处 pangea 既有）；44px 规则限定移动独立应用。版本号仍为 1.1.0，发布时统一改为 2.0.0。
+- **2026-12-21 — P4 mobile-starter**：新增共享层第三种外壳 `packages/ui/src/mobile/`，从 HiMate 移动端（只读）提取通用部分，专家体系、首页业务、HiMateMark、飞书文档预览留在 HiMate；消息前缀改为 `host:`；宿主预览默认关闭。HiMate 改过的 3 个共享文件：confirm-card 仅导入路径差异、conversation-surface 并入可选参数、recommendation-list 的移动排版放移动层。审查后修正：对话页底色改为 `background`（与 HiMate 一致）。classic 移动检查 375/320 无溢出与浮层越界，<44px 控件只记录未改（shadcn 默认 28/32px）。HiMate Git 状态未变。
 - **2026-12-21 — P3 classic-starter**：Codex 迁移 v0.2.0 七类页面到 Tailwind v4 + Base UI，共享层新增 9 个 base-nova 组件；v3 回归 81/81 + 新增 14/14 通过，四宽度零溢出，仓库外独立安装通过。对比度：sidebar-foreground 加深为 neutral-600；健康度竖条改用 success-foreground；muted-on-muted 4.33 保留提示；primary 3.66 为已确认例外。Copilot 中被同步替换的 card/tabs/avatar 无页面使用。
 - **2026-12-21 — P2 基准文档**：`design.md` 增加 2.0 应用类型与终端、5.4 演示边界、6.5 组件样式基线、6.6 图表与传统 / 移动契约标记；新增 `patterns/classic-shell.md`（来源：v0.2.0 的 v3 实现与 CRM 仪表板对齐结果）与 `patterns/mobile-shell.md`（来源：HiMate 移动端通用规则）；tokens 增加 `positive` / `negative` 与主色对比度例外；门禁增加 GT / GM；需求模板增加应用类型、终端、页型。模板与主题代码尚未落地（P3、P4）。
 - **2026-12-21 — P1 快照导入**：从原仓库导入 `a757dda`（v1.1.0），更名为 `hisense-common-shadcn`，添加旧名兼容入口。旧发布包保存在原仓库。

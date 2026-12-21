@@ -718,7 +718,7 @@ user-invocable: false
 - AI 生成内容、工具调用状态、错误提示应能被屏幕阅读器感知。
 - **流式输出不应造成重复朗读或状态混乱**（用 `aria-live="polite"` 的 `role="log"` 容器承载）。
 - 图片、图表、文件类结果应提供文本摘要或替代说明。
-- 移动端触控区域应足够大（**≥ 44px**），核心操作不依赖 hover。
+- 〔移动契约〕移动独立应用（`mobile-starter`）的触控区域 **≥ 44px**，核心操作不依赖 hover。〔传统契约〕传统应用在窄屏沿用 shadcn 默认控件尺寸（28–32px），不为窄屏单独放大；核心操作仍不能只靠 hover 触发。
 - **键盘可完成核心操作**，焦点可见。
 - 纯图标按钮必须有**可访问名称**（`aria-label`）与 Tooltip。〔传统契约〕桌面端一律使用 `IconButton`（传入 `label`，同时生成 `aria-label` 与悬停 / 键盘聚焦时的 Tooltip），门禁 `check:icon-buttons` 拦截直接写 `size="icon"` 的按钮；不可用的图标按钮用 `aria-disabled` 而不是 `disabled`，以保证 Tooltip 可显示。〔移动契约〕触屏端关闭 Tooltip，只保留 `aria-label`。
 - **不靠颜色单独传达信息**：状态除颜色外必有图标/文字/形状。
@@ -742,7 +742,7 @@ user-invocable: false
 
 ```css
 :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; } /* 可见焦点 */
-.icon-btn { min-width: 44px; min-height: 44px; }                        /* 触控区 ≥44px */
+.icon-btn { min-width: 44px; min-height: 44px; }                        /* 移动独立应用触控区 ≥44px */
 ```
 
 > ⚠️ 沉浸式实测实现的无障碍覆盖偏薄（主要落实了"不靠颜色单独传达"与"纯图标按钮有可访问名"两条）。本节其余各项在整合时需要**逐组件补齐**，见 [quality-gates.md](overview/quality-gates.md) 的无障碍门禁。

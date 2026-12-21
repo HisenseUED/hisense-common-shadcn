@@ -8,7 +8,7 @@ meta:
   layer: conversation
   title: 对话流 ConversationFlow
   exported: true
-  source: packages/agent-ui/src/conversation/conversation-flow.tsx; skills/hisense-common-shadcn/templates/immersive-starter/src/components/agent-layout/conversation-flow.tsx
+  source: packages/ui/src/conversation/conversation-flow.tsx; skills/hisense-common-shadcn/templates/immersive-starter/src/components/agent-layout/conversation-flow.tsx
   whenToUse: [需要共享轻量场景渲染时使用 shared Flow, 需要身份开场 L1/L2/L3 附件澄清和消息操作时使用 immersive Flow]
   whenNotToUse: [将共享场景直接替换沉浸式 rich scene, 直接 import 沉浸式私有回复结构]
   composeWith: [Conversation Contracts, Composer, product block renderer, message-actions]
@@ -27,13 +27,13 @@ meta:
 
 ### Cross-shape：完整 ConversationSection
 
-事实源：`packages/agent-ui/src/immersive/agent-layout/conversation-section.tsx`。它由 Agent `ConversationPage` 与 `CopilotApp` 共同消费，直接组合本节的 rich `ConversationFlow`、rich `Composer` 与 shared `ConversationSurface`，并统一草稿、当前 section 补发消息、follow-up 回填和审批 action 分发。Copilot 不再使用 shared 轻量 Flow/Composer 近似 rich section；两种形态只通过各自 `onOpenArtifact` adapter 区分 Panel/ImageViewer 与主画布。
+事实源：`packages/ui/src/immersive/agent-layout/conversation-section.tsx`。它由 Agent `ConversationPage` 与 `CopilotApp` 共同消费，直接组合本节的 rich `ConversationFlow`、rich `Composer` 与 shared `ConversationSurface`，并统一草稿、当前 section 补发消息、follow-up 回填和审批 action 分发。Copilot 不再使用 shared 轻量 Flow/Composer 近似 rich section；两种形态只通过各自 `onOpenArtifact` adapter 区分 Panel/ImageViewer 与主画布。
 
 受控输入、宿主发送与卸载恢复使用 [ConversationSection 公共 API](conversation-section.md)。未传新接口时仍保留默认内部草稿与消息追加行为。
 
 ### Shared legacy：中立轻量对话流
 
-事实源：[`packages/agent-ui/src/conversation/conversation-flow.tsx`](../../../../../packages/agent-ui/src/conversation/conversation-flow.tsx)。该轻量实现仅为兼容既有独立消费方，不是 Copilot 新工程的默认 section。仅导出 `ConversationFlow`：
+事实源：[`packages/ui/src/conversation/conversation-flow.tsx`](../../../../../packages/ui/src/conversation/conversation-flow.tsx)。该轻量实现仅为兼容既有独立消费方，不是 Copilot 新工程的默认 section。仅导出 `ConversationFlow`：
 
 ```ts
 {
@@ -48,7 +48,7 @@ meta:
 
 ### Shared：跨形态 ConversationSurface
 
-事实源：[`packages/agent-ui/src/conversation/conversation-surface.tsx`](../../../../../packages/agent-ui/src/conversation/conversation-surface.tsx)。`ConversationSurface` 不解释 scene，也不拥有 Panel/Canvas；它只统一滚动视口、内容与 Footer 最大宽度、定位到底部按钮、切换 `scrollKey` 后定位最新消息，以及“以上内容由AI生成”。它由跨形态 `ConversationSection` 统一装配，避免 Agent 与 Copilot 维护两套滚动与 Footer 容器。
+事实源：[`packages/ui/src/conversation/conversation-surface.tsx`](../../../../../packages/ui/src/conversation/conversation-surface.tsx)。`ConversationSurface` 不解释 scene，也不拥有 Panel/Canvas；它只统一滚动视口、内容与 Footer 最大宽度、定位到底部按钮、切换 `scrollKey` 后定位最新消息，以及“以上内容由AI生成”。它由跨形态 `ConversationSection` 统一装配，避免 Agent 与 Copilot 维护两套滚动与 Footer 容器。
 
 ### Immersive：完整工作台对话流
 

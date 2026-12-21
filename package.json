@@ -10,7 +10,7 @@
   "scripts": {
     "sync:agent-ui": "node scripts/sync-agent-ui.mjs",
     "check:agent-ui-drift": "node scripts/sync-agent-ui.mjs --check",
-    "check:agent-ui-types": "npm run check --workspace=@agent-ux/agent-ui",
+    "check:agent-ui-types": "npm run check --workspace=@hisense-common-shadcn/ui",
     "check:component-docs": "node skills/hisense-common-shadcn/scripts/check-component-docs.mjs",
     "gate:immersive": "npm run gate --workspace=immersive-starter",
     "gate:copilot": "npm run gate --workspace=copilot-starter",

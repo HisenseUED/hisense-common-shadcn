@@ -8,7 +8,7 @@ meta:
   layer: conversation
   title: 推荐指令列表 RecommendationList
   exported: true
-  source: packages/agent-ui/src/conversation/recommendation-list.tsx
+  source: packages/ui/src/conversation/recommendation-list.tsx
   whenToUse: [需要在对话相关场景中展示一组可选的单行指令]
   whenNotToUse: [新对话首屏的多列推荐卡片, 需要多选或分组的复杂菜单]
   composeWith: [FollowUpSuggestions, NewConversationPage]
@@ -25,7 +25,7 @@ meta:
 
 ## 事实源与 API
 
-事实源是 [`packages/agent-ui/src/conversation/recommendation-list.tsx`](../../../../../packages/agent-ui/src/conversation/recommendation-list.tsx)，由 `@agent-ux/agent-ui/conversation` 公开导出。
+事实源是 [`packages/ui/src/conversation/recommendation-list.tsx`](../../../../../packages/ui/src/conversation/recommendation-list.tsx)，由 `@hisense-common-shadcn/ui/conversation` 公开导出。
 
 ```ts
 type RecommendationListProps = {
