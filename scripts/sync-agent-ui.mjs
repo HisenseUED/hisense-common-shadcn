@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url'
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const source = join(root, 'packages/agent-ui/src')
 const skillScripts = join(root, 'skills/hisense-common-shadcn/scripts')
-const templates = [{ name: 'immersive-starter', shell: 'immersive' }, { name: 'copilot-starter', shell: 'copilot' }]
+const templates = [{ name: 'immersive-starter', shell: 'immersive' }, { name: 'copilot-starter', shell: 'copilot' }, { name: 'classic-starter', shell: 'classic' }]
 const check = process.argv.includes('--check')
 const files = (dir, pattern) => readdirSync(dir).flatMap((entry) => { const item = join(dir, entry); return statSync(item).isDirectory() ? files(item, pattern) : [item] }).filter((item) => pattern.test(item))
 
@@ -72,33 +72,36 @@ let changes = 0
 for (const template of templates) {
   const templateRoot = join(root, 'skills/hisense-common-shadcn/templates', template.name)
   const targetRoot = join(templateRoot, 'src/agent-ui')
-  const sourceRoots = template.shell === 'immersive'
-    ? [join(source, 'conversation'), join(source, 'script-engine')]
-    : [join(source, 'conversation'), join(source, template.shell), join(source, 'script-engine')]
-  for (const sourceRoot of sourceRoots) {
-    for (const file of files(sourceRoot, /\.(ts|tsx)$/)) changes += materialize(template, file, join(targetRoot, relative(source, file)))
+  if (template.shell !== 'classic') {
+    for (const domain of ['conversation', 'script-engine']) {
+      const sourceRoot = join(source, domain)
+      for (const file of files(sourceRoot, /\.(ts|tsx)$/)) changes += materialize(template, file, join(targetRoot, relative(source, file)))
+    }
+    if (template.shell === 'copilot') {
+      for (const file of files(join(source, 'copilot'), /\.(ts|tsx)$/)) changes += materialize(template, file, join(targetRoot, relative(source, file)))
+    }
+    const immersiveEntries = template.shell === 'immersive' ? ['agent-app.tsx', 'contracts.ts', 'index.ts'] : ['contracts.ts']
+    for (const entry of immersiveEntries) changes += materialize(template, join(source, 'immersive', entry), join(targetRoot, 'immersive', entry))
   }
-  if (template.shell === 'immersive') {
-    for (const entry of ['agent-app.tsx', 'contracts.ts', 'index.ts']) changes += materialize(template, join(source, 'immersive', entry), join(targetRoot, 'immersive', entry))
-    for (const [from, to, pattern] of [
-      [join(source, 'immersive/agent-layout'), join(templateRoot, 'src/components/agent-layout'), /\.(ts|tsx)$/],
-      [join(source, 'immersive/ui'), join(templateRoot, 'src/components/ui'), /\.(ts|tsx)$/],
-      [join(source, 'immersive/hooks'), join(templateRoot, 'src/hooks'), /\.ts$/],
-      [join(source, 'immersive/lib'), join(templateRoot, 'src/lib'), /\.ts$/],
-    ]) for (const file of files(from, pattern)) changes += materialize(template, file, join(to, relative(from, file)))
-    for (const css of ['theme.css', 'typeset.css']) changes += materialize(template, join(source, 'immersive', css), join(targetRoot, 'immersive', css))
+  const sharedDirectories = [
+    ['ui', 'src/components/ui', /\.(ts|tsx)$/],
+    ['hooks', 'src/hooks', /\.ts$/],
+    ['lib', 'src/lib', /\.ts$/],
+  ]
+  if (template.shell !== 'classic') sharedDirectories.push(['agent-layout', 'src/components/agent-layout', /\.(ts|tsx)$/])
+  for (const [directory, destination, pattern] of sharedDirectories) {
+    const from = join(source, 'immersive', directory)
+    for (const file of files(from, pattern)) changes += materialize(template, file, join(templateRoot, destination, relative(from, file)))
   }
-  if (template.shell === 'copilot') {
-    changes += materialize(template, join(source, 'immersive/contracts.ts'), join(targetRoot, 'immersive/contracts.ts'))
-    for (const [from, to, pattern] of [
-      [join(source, 'immersive/agent-layout'), join(templateRoot, 'src/components/agent-layout'), /\.(ts|tsx)$/],
-      [join(source, 'immersive/ui'), join(templateRoot, 'src/components/ui'), /\.(ts|tsx)$/],
-      [join(source, 'immersive/hooks'), join(templateRoot, 'src/hooks'), /\.ts$/],
-      [join(source, 'immersive/lib'), join(templateRoot, 'src/lib'), /\.ts$/],
-    ]) for (const file of files(from, pattern)) changes += materialize(template, file, join(to, relative(from, file)))
-    for (const css of ['theme.css', 'typeset.css']) changes += materialize(template, join(source, 'immersive', css), join(targetRoot, css))
-  }
-  for (const gate of ['check-tokens.mjs', 'check-scripts.mjs']) changes += materialize(template, join(skillScripts, gate), join(templateRoot, 'scripts/agent-ux', gate))
+
+  const themeDirectory = template.shell === 'immersive' ? join(targetRoot, 'immersive')
+    : template.shell === 'copilot' ? targetRoot : join(templateRoot, 'src')
+  for (const css of ['theme.css', 'typeset.css']) changes += materialize(template, join(source, 'immersive', css), join(themeDirectory, css))
+
+  const gates = template.shell === 'classic'
+    ? ['check-tokens.mjs', 'check-icon-buttons.mjs', 'check-contrast.mjs']
+    : ['check-tokens.mjs', 'check-scripts.mjs']
+  for (const gate of gates) changes += materialize(template, join(skillScripts, gate), join(templateRoot, 'scripts/agent-ux', gate))
 }
 if (check && changes) process.exitCode = 1
 else console.log(`[sync-agent-ui] ${check ? 'passed' : 'complete'}: ${changes} file(s) ${check ? 'would change' : 'written'}.`)

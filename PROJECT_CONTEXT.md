@@ -135,7 +135,7 @@ git diff --check
 5. 验证 ZIP 完整性与根级 gate；不自动提交或推送。
 
 ## 6. 当前待办
-- [ ] **2.0.0 统一基线**（阶段：P0 留存 v3 ✅ → P1 快照导入与更名 ✅ → P2 基准文档 ✅ → P3 classic-starter → P4 mobile-starter → P5 skill 规则（两维选型、放宽第三道门、内部包名）→ P6 下游迁移（HiMate 只留业务规则、SRM 改调用名、experience-designer 方向 B 改引用、发布 2.0.0）→ P7 删除 `pangea-design-ai` 别名、发布 2.1.0）。决策：Tailwind v4 + Base UI；primary teal-600 与 Geist 保持，白字 3.67:1 为已确认例外；趋势色红 = 向好、蓝 = 向差；移动端纳入通用基准；P1 只导入快照不导入历史（原历史含个人信息，保留在原仓库）。
+- [ ] **2.0.0 统一基线**（阶段：P0 留存 v3 ✅ → P1 快照导入与更名 ✅ → P2 基准文档 ✅ → P3 classic-starter ✅ → P4 mobile-starter → P5 skill 规则（两维选型、放宽第三道门、内部包名）→ P6 下游迁移（HiMate 只留业务规则、SRM 改调用名、experience-designer 方向 B 改引用、发布 2.0.0）→ P7 删除 `pangea-design-ai` 别名、发布 2.1.0）。决策：Tailwind v4 + Base UI；primary teal-600 与 Geist 保持，白字 3.67:1 为已确认例外；趋势色红 = 向好、蓝 = 向差；移动端纳入通用基准；P1 只导入快照不导入历史（原历史含个人信息，保留在原仓库）。
 
 - [x] 组合模式第二阶段基线：在 `tests/composite-workbench/` 独立样例完成三类链路及故障／窄屏验证，当时 16 项浏览器测试通过，使用局部适配器，未改 AskHR 或 canonical／模板。此为历史基线，现已由第三阶段公共接口与 25 项验证接替；详见该目录 `REPORT.md`。
 - [x] 组合模式第三阶段：公共受控输入、宿主发送与资源边界已落地，验证工程删除局部 TaskSection，分析与采购两类场景直接复用公共 Section。最终 25 项浏览器测试、根 gate、41 份组件文档、零漂移和双模板仓库外独立 gate 均通过。按用户要求不做组合式 starter。
@@ -149,6 +149,7 @@ git diff --check
 
 ## 7. 变更日志（台账）
 
+- **2026-12-21 — P3 classic-starter**：Codex 迁移 v0.2.0 七类页面到 Tailwind v4 + Base UI，共享层新增 9 个 base-nova 组件；v3 回归 81/81 + 新增 14/14 通过，四宽度零溢出，仓库外独立安装通过。对比度：sidebar-foreground 加深为 neutral-600；健康度竖条改用 success-foreground；muted-on-muted 4.33 保留提示；primary 3.66 为已确认例外。Copilot 中被同步替换的 card/tabs/avatar 无页面使用。
 - **2026-12-21 — P2 基准文档**：`design.md` 增加 2.0 应用类型与终端、5.4 演示边界、6.5 组件样式基线、6.6 图表与传统 / 移动契约标记；新增 `patterns/classic-shell.md`（来源：v0.2.0 的 v3 实现与 CRM 仪表板对齐结果）与 `patterns/mobile-shell.md`（来源：HiMate 移动端通用规则）；tokens 增加 `positive` / `negative` 与主色对比度例外；门禁增加 GT / GM；需求模板增加应用类型、终端、页型。模板与主题代码尚未落地（P3、P4）。
 - **2026-12-21 — P1 快照导入**：从原仓库导入 `a757dda`（v1.1.0），更名为 `hisense-common-shadcn`，添加旧名兼容入口。旧发布包保存在原仓库。
 

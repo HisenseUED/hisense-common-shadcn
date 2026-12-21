@@ -24,6 +24,9 @@
 - 新增趋势语义色 `positive`（红，向好）与 `negative`（蓝，向差）。
 - 纯图标按钮规则细化：桌面端统一使用 `IconButton` 并由 `check:icon-buttons` 检查；移动端只要求 `aria-label`。
 - 质量门禁新增 GT（传统应用）与 GM（移动端）条件验收；需求文档模板新增应用类型、终端与页型字段。
+- 新增传统应用模板 `classic-starter`（Tailwind v4 + Base UI）：sidebar-01 外壳、仪表板、复杂列表、详情、基础表单、设置、登录、状态页，recharts 图表；门禁含色值、图标按钮、对比度检查。
+- 共享层新增 base-nova 组件 card、table、tabs、select、pagination、progress、breadcrumb、avatar、alert-dialog，同步到全部模板。
+- 侧边栏文字色 `sidebar-foreground` 亮色由 neutral-500 加深为 neutral-600。
 ### 说明
 - 主色 `teal-600` 上的白字对比度约 3.67:1，作为已确认例外保留。
 

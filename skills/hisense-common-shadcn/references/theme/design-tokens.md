@@ -55,7 +55,7 @@ user-invocable: false
 | `--input` | `--alpha(var(--color-black) / 10%)` | 输入框边框色 |
 | `--ring` | `var(--color-neutral-400)` | 聚焦环颜色 |
 | `--sidebar` | `var(--color-neutral-100)` | 侧边栏背景 |
-| `--sidebar-foreground` | `var(--color-neutral-500)` | 侧边栏文字色 |
+| `--sidebar-foreground` | `var(--color-neutral-600)`（2.0.0 由 neutral-500 加深，对比度 4.34 → 7.15:1） | 侧边栏文字色 |
 | `--sidebar-primary` | `var(--color-neutral-800)` | 侧边栏主色（选中项） |
 | `--sidebar-primary-foreground` | `var(--color-neutral-50)` | 侧边栏主色上文字 |
 | `--sidebar-accent` | `--alpha(var(--color-black) / 4%)` | 侧边栏强调背景（hover） |
@@ -117,6 +117,7 @@ user-invocable: false
 - 暗色下 `--primary` 未变浅（与亮色同值 `teal-600`），这与很多设计系统"暗色主色调亮"的做法不同，**不要自行"修正"成更亮的值**。
 - **主色对比度是已确认例外**：`teal-600` 上的白字对比度约 3.67:1，低于正文 4.5:1。维护者确认保留该主色（2.0.0）；对比度检查将其列为“已确认例外”，不判失败。主按钮文字保持 14px 中等字重，不在主色底上放小号或细体长文本。
 - **趋势色 `positive` / `negative` 表示好坏，不表示升降**：红色 = 向好，蓝色 = 向差，见 [design.md 6.1](../design.md#61-颜色)。不要用 `success` / `destructive` 表达趋势。
+- **已知不足**：亮色 `muted-foreground` 叠在 `muted` 上约 4.33:1，保留官方灰阶；`success`（emerald-500）在白底上约 2.46:1，图形需要 3:1 时改用 `success-foreground`（如健康度竖条）。
 - **字体**：`--font-sans` 为 Geist Variable，中文回退到系统字体。
 
 ## 待补充（等待用户提供后回填）

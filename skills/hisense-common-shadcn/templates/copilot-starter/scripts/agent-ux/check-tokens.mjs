@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // 零依赖机检：扫描模板 src/**/*.{tsx,ts,css} 中的裸颜色值（hex / rgb() / rgba()）。
 // 对应质量门禁 G2（见 references/overview/quality-gates.md）。
-// 用法：node check-tokens.mjs [--template immersive-starter|copilot-starter] [--template-dir <目录>]
+// 用法：node check-tokens.mjs [--template immersive-starter|copilot-starter|classic-starter] [--template-dir <目录>]
 
 import { readFileSync, readdirSync, statSync } from 'node:fs'
 import { dirname, join, relative, resolve } from 'node:path'
@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url'
 
 const SKILL_ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const TEMPLATES_DIR = join(SKILL_ROOT, 'templates')
-const KNOWN_TEMPLATES = new Set(['immersive-starter', 'copilot-starter'])
+const KNOWN_TEMPLATES = new Set(['immersive-starter', 'copilot-starter', 'classic-starter'])
 
 const HEX_RE = /#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})\b/g
 const RGB_RE = /\brgba?\(\s*\d+\s*,\s*\d+\s*,\s*\d+/g
@@ -36,7 +36,11 @@ function scanFile(filePath) {
   const violations = []
   raw.split('\n').forEach((line, index) => {
     if (filePath.endsWith('globals.css')) return
-    const codeOnly = line.split('//')[0]
+    // Registry chart classes match Recharts-generated SVG stroke attributes.
+    const code = line.split('//')[0]
+    const codeOnly = filePath.endsWith(join('src', 'components', 'ui', 'chart.tsx'))
+      ? code.replace(/\[stroke='#[\da-f]{3,8}'\]/gi, '')
+      : code
     const hexMatches = codeOnly.match(HEX_RE)
     const rgbMatches = codeOnly.match(RGB_RE)
     if (hexMatches) violations.push({ line: index + 1, match: hexMatches[0], type: 'hex' })
