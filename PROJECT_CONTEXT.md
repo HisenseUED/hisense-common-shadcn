@@ -12,7 +12,7 @@
 - 使用者：PM 用 mock 数据制作高保真 demo；开发者在同一底座上继续接入真实业务。
 - 形态：沉浸式 Agent 和助手式 Copilot 各有独立模板；嵌入式按场景设计，不固化模板。2.0.0 新增传统应用 `classic-starter` 与移动端 `mobile-starter`（建设中，规则已在 `patterns/classic-shell.md`、`patterns/mobile-shell.md`）。
 - 设计规则事实源：`skills/hisense-common-shadcn/references/design.md`。
-- 当前稳定版本：**v2.0.0（2026-12-21）**。
+- 当前稳定版本：**v2.0.1（2026-12-21）**。
 - 组合支持：组合式智能工作台是产品组织模式，页面／任务仍选择三种基础形态；已完成设计契约与公共 Section 的 input／onSend／sending；保留 legacy 默认行为。分析与采购两类前端样例直接消费公共组件，不新增第三套模板或整套任务迁移器；既有构建体积告警仍存在。
 
 ## 2. 当前状态
@@ -149,6 +149,7 @@ git diff --check
 
 ## 7. 变更日志（台账）
 
+- **2026-12-21 — v2.0.0 / v2.0.1 发布**：v2.0.0 打标签并本地打包（排除 .workbuddy），本机安装改为 hisense-common-shadcn，pangea-design-ai 改为别名（旧 1.1.0 备份在 ~/.agents/skills-backup/）；experience-designer 方向 B 改引用 v2.0.0，teal-600 白字登记为 P-C6b 例外。v2.0.1 并入 HiMate 的 selected 色与 Button variant、RecommendationList label、browser.provider / file-preview.asset、RecommendationCategories 组件；四模板截图逐像素无变化。待办：SRM 调用名（其工作区有他人未提交改动）、HiMate 对齐。
 - **2026-12-21 — P5 skill 规则**：SKILL.md 三步选型与三道门放宽，project-structure / extension-map / README 覆盖四套模板；共享包更名 `@hisense-common-shadcn/ui`（`packages/ui/`），锁文件清理旧条目；修复 10 处失效锚点（含 4 处 pangea 既有）；44px 规则限定移动独立应用。版本号仍为 1.1.0，发布时统一改为 2.0.0。
 - **2026-12-21 — P4 mobile-starter**：新增共享层第三种外壳 `packages/ui/src/mobile/`，从 HiMate 移动端（只读）提取通用部分，专家体系、首页业务、HiMateMark、飞书文档预览留在 HiMate；消息前缀改为 `host:`；宿主预览默认关闭。HiMate 改过的 3 个共享文件：confirm-card 仅导入路径差异、conversation-surface 并入可选参数、recommendation-list 的移动排版放移动层。审查后修正：对话页底色改为 `background`（与 HiMate 一致）。classic 移动检查 375/320 无溢出与浮层越界，<44px 控件只记录未改（shadcn 默认 28/32px）。HiMate Git 状态未变。
 - **2026-12-21 — P3 classic-starter**：Codex 迁移 v0.2.0 七类页面到 Tailwind v4 + Base UI，共享层新增 9 个 base-nova 组件；v3 回归 81/81 + 新增 14/14 通过，四宽度零溢出，仓库外独立安装通过。对比度：sidebar-foreground 加深为 neutral-600；健康度竖条改用 success-foreground；muted-on-muted 4.33 保留提示；primary 3.66 为已确认例外。Copilot 中被同步替换的 card/tabs/avatar 无页面使用。

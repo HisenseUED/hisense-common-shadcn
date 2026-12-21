@@ -23,7 +23,7 @@ meta:
 用于 `PanelView.type === 'browser'`，在右侧与对话并排预览网页的来源、标题、摘要和后续正文位置。
 
 ## 事实源与 API
-公开导出 `BrowserToolbar({ view })` 与 `BrowserBody({ view })`，均接收 browser 判别分支。Toolbar 显示 URL、禁用的返回入口和“在新窗口打开”的视觉入口；当前两者均未绑定浏览历史或外部打开回调。Body 使用 `source ?? new URL(url).hostname`，展示标题、描述及页面摘要占位区。
+公开导出 `BrowserToolbar({ view })` 与 `BrowserBody({ view })`，均接收 browser 判别分支。可选的 `provider?: string` 由产品标记来源平台，共享层不按它选择渲染方式，也不会用它替换 `source`。Toolbar 显示 URL、禁用的返回入口和“在新窗口打开”的视觉入口；当前两者均未绑定浏览历史或外部打开回调。Body 使用 `source ?? new URL(url).hostname`，展示标题、描述及页面摘要占位区。
 
 ## 结构、状态与无障碍
 滚动正文使用语义 `article`、标题层级和可截断 URL。当前返回控件明确为 disabled，不应伪称有浏览历史。来自检索结果的导航保留现有 Tab id，由 shell 替换当前 view。

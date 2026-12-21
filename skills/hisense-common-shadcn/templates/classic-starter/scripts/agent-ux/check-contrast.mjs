@@ -80,6 +80,7 @@ const pairs = [
   ["muted-foreground", "background", 4.5],
   ["muted-foreground", "muted", 4.5, { notice: "既有值，仅提示" }],
   ["primary-foreground", "primary", 4.5, { notice: "已确认例外" }],
+  ["selected-foreground", "selected", 4.5],
   ["destructive-foreground", "destructive-bg", 4.5],
   ["positive-foreground", "positive", 4.5, { opacity: 0.1 }],
   ["negative-foreground", "negative", 4.5, { opacity: 0.1 }],

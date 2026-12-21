@@ -11,7 +11,7 @@ meta:
   source: packages/ui/src/conversation/recommendation-list.tsx
   whenToUse: [需要在对话相关场景中展示一组可选的单行指令]
   whenNotToUse: [新对话首屏的多列推荐卡片, 需要多选或分组的复杂菜单]
-  composeWith: [FollowUpSuggestions, NewConversationPage]
+  composeWith: [FollowUpSuggestions, NewConversationPage, RecommendationCategories]
   composeBoundary: [仅负责 36px 行布局、单击事件和箭头方向，不决定建议内容、消息创建或业务执行]
   pitfalls: [为两个场景复制行样式, 使用错误的箭头方向, 把视觉高度改为44px]
   designRules: [design.md#37-后续引导, design.md#31-对话流的基本顺序]
@@ -21,17 +21,18 @@ meta:
 
 ## 选型
 
-用于复用首页“选中专家”后的推荐行与完成回复后的跟进建议行。两处统一使用 36px 高的单行布局，差别只有箭头所表达的目标方向。
+用于复用首页“选中专家”后的推荐行与完成回复后的跟进建议行。默认使用 36px 高的单行布局。按分类展示指令时可由 [RecommendationCategories](../delegation/recommendation-categories.md) 组合。
 
 ## 事实源与 API
 
 事实源是 [`packages/ui/src/conversation/recommendation-list.tsx`](../../../../../packages/ui/src/conversation/recommendation-list.tsx)，由 `@hisense-common-shadcn/ui/conversation` 公开导出。
 
 ```ts
+type RecommendationListItem = { id: string; label?: string; content: string }
 type RecommendationListProps = {
-  items: readonly { id: string; content: string }[]
+  items: readonly RecommendationListItem[]
   arrowDirection: 'up-left' | 'down-left'
-  onSelect: (item: { id: string; content: string }) => void
+  onSelect: (item: RecommendationListItem) => void
   className?: string
 }
 ```
@@ -41,6 +42,7 @@ type RecommendationListProps = {
 ## 结构、状态与无障碍
 
 - 每行是全宽、36px 的 Base UI button，内容单行截断，悬停和键盘焦点均使用语义 accent/ring。
+- 传入非空 `label` 时，行首用 `font-medium` 展示短标签，竖分隔线对读屏隐藏，正文使用 `text-muted-foreground`。省略时只显示原有正文。
 - 图标只表达空间目标，不能单独承载“已发送”或“已执行”等业务状态。
 - `FollowUpSuggestions` 负责 2–4 条数量约束与 polite 状态播报；列表本身不重复这些产品语义。
 

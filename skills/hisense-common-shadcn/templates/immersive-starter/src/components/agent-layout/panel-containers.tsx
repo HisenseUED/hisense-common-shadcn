@@ -6,6 +6,7 @@ import type { ReactNode } from "react"
 import { ArrowLeft, Download, ExternalLink, FileText, Globe2, MoreHorizontal } from "lucide-react"
 
 import { cn } from "@/lib/utils"
+import { downloadDocument } from "./artifact-download"
 import { IconButton } from "./icon-button"
 import { MarkdownContent } from "./markdown-content"
 import type { PanelView, SearchResult } from "./panel-types"
@@ -60,10 +61,11 @@ export function FilePreviewToolbar({ view, actions }: { view: Extract<PanelView,
     <FileText className="size-4 shrink-0 text-muted-foreground" />
     <span className="min-w-0 flex-1 truncate text-sm">{view.fileName}</span>
     <span className="shrink-0 text-xs text-ring">{view.fileType ?? "文档"}</span>
-    <ToolbarActions actions={actions}><IconButton aria-label="下载"><Download /></IconButton><IconButton aria-label="在新窗口打开"><ExternalLink /></IconButton></ToolbarActions>
+    <ToolbarActions actions={actions}><IconButton aria-label="下载" onClick={view.asset ? () => downloadDocument(view) : undefined}><Download /></IconButton><IconButton aria-label="在新窗口打开"><ExternalLink /></IconButton></ToolbarActions>
   </ToolbarRow>
 }
 
 export function FilePreviewBody({ view }: { view: Extract<PanelView, { type: "file-preview" }> }) {
+  if (view.asset) return <iframe title={view.fileName} src={view.asset.preview} className="min-h-0 w-full flex-1 border-0" />
   return <div className="min-h-0 flex-1 overflow-y-auto bg-secondary/30 p-4 sm:p-6"><article className="mx-auto min-h-full max-w-2xl rounded-sm border bg-card px-8 py-10 shadow-sm sm:px-12"><MarkdownContent>{view.content}</MarkdownContent></article></div>
 }

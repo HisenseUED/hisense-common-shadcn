@@ -12,6 +12,15 @@
 
 ## [Unreleased]
 
+## [2.0.1] - 2026-12-21
+
+把 HiMate 中验证过的四项通用能力并入基准，均为可选扩展，现有模板外观与行为不变。
+
+- 筛选标签和分类按钮可用 `Button variant="selected"` 表示当前选中，亮暗主题下悬停、展开均保持选中色。
+- `RecommendationList` 支持可选的 `label` 前缀，可在指令前展示短标签。
+- 网页产物可用 `provider` 标记来源平台，文件产物可用 `asset` 分别指定嵌入预览和原文件下载地址。
+- 新增可选的 `RecommendationCategories`，按可用宽度将多余分类收进“更多”，选择指令后由页面处理，不自动发送。
+
 ## [2.0.0] - 2026-12-21
 
 由 pangea-design-ai 1.1.0 更名为 hisense-common-shadcn，并从智能体产品扩展为海信通用原型基础：传统应用、AI 应用与混合形态，桌面与移动终端。**破坏性变化**：skill 名称、仓库地址、共享包名与目录（`packages/agent-ui` → `packages/ui`）改变；旧名 `pangea-design-ai` 保留兼容入口，计划在 2.1.0 删除。

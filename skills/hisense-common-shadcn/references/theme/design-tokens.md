@@ -34,6 +34,8 @@ user-invocable: false
 | `--primary-foreground` | `var(--color-white)` | 主色上的文字色 |
 | `--secondary` | `--alpha(var(--color-black) / 4%)` | 次要背景 |
 | `--secondary-foreground` | `var(--color-neutral-800)` | 次要背景文字色 |
+| `--selected` | `var(--color-neutral-800)` | 当前选中项背景 |
+| `--selected-foreground` | `var(--color-white)` | 当前选中项文字和图标 |
 | `--muted` | `--alpha(var(--color-black) / 4%)` | 弱化背景 |
 | `--muted-foreground` | `var(--color-neutral-500)` | 弱化文字色 |
 | `--accent` | `--alpha(var(--color-black) / 4%)` | 强调背景（hover/选中态常用） |
@@ -80,6 +82,8 @@ user-invocable: false
 | `--primary-foreground` | `var(--color-white)` |
 | `--secondary` | `--alpha(var(--color-white) / 4%)` |
 | `--secondary-foreground` | `var(--color-neutral-100)` |
+| `--selected` | `var(--color-neutral-100)` |
+| `--selected-foreground` | `var(--color-neutral-900)` |
 | `--muted` | `--alpha(var(--color-white) / 4%)` |
 | `--muted-foreground` | `var(--color-neutral-400)` |
 | `--accent` | `--alpha(var(--color-white) / 4%)` |
@@ -110,6 +114,7 @@ user-invocable: false
 | `--sidebar-ring` | `var(--color-neutral-400)` |
 
 **注意事项（写代码时必须遵守）**：
+- 筛选标签、分类按钮需要反白表示“当前选中”时，配对使用 `bg-selected` 和 `text-selected-foreground`。主操作继续使用 `primary`，不使用选中色。
 - 三个语义色带 `-bg` 后缀（`--primary-bg`、`--destructive-bg`）是**本项目自定义**、非 shadcn 默认变量，专门用作该语义色的**浅底色**（如选中态背景、危险提示的浅色底）——组件需要浅底时优先用它们，不要用 `--primary` 直接调透明度重造一份。
 - `--background-desktop` / `--background-mobile` 也是自定义，分别用于**桌面端页面级背景**与**移动端页面级背景**（区别于组件级 `--background`）——沉浸式/助手式布局外壳的最外层背景应使用这两个变量按断点切换，而不是统一用 `--background`。
 - `--info` / `--success` / `--warning` 三个语义色**没有 `-bg` 浅底变体**（不同于 destructive）——需要浅底时暂用该色 `-foreground` 或自行按同等透明度规则新增（需用户确认后补充到本文件，不要臆造）。

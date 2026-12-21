@@ -99,5 +99,6 @@ export function FilePreviewToolbar({ view, actions }: { view: Extract<PanelView,
 }
 
 export function FilePreviewBody({ view }: { view: Extract<PanelView, { type: "file-preview" }> }) {
+  if (view.asset) return <iframe title={view.fileName} src={view.asset.preview} className="min-h-0 w-full flex-1 border-0" />
   return <div className="min-h-0 flex-1 overflow-y-auto bg-background"><article className="min-h-full w-full px-4 py-6 sm:px-6"><MarkdownContent>{view.content}</MarkdownContent></article></div>
 }

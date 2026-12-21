@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T10:45:19.552Z",
+  "generatedAt": "2026-12-21T14:22:21.674Z",
   "layoutShells": [
     {
       "id": "copilot-shell",
@@ -200,11 +200,11 @@
       ],
       "composeBoundary": [
         "文件操作属于容器 Toolbar",
-        "内容经 MarkdownContent",
+        "有 asset 用 iframe 否则用 MarkdownContent",
         "元信息工具不负责视觉图标"
       ],
       "pitfalls": [
-        "绕过 MarkdownContent",
+        "将下载地址用作预览地址",
         "将下载/外部打开写到 Tab 全局控制"
       ],
       "designRules": [
@@ -975,7 +975,8 @@
       ],
       "composeWith": [
         "FollowUpSuggestions",
-        "NewConversationPage"
+        "NewConversationPage",
+        "RecommendationCategories"
       ],
       "composeBoundary": [
         "仅负责 36px 行布局、单击事件和箭头方向，不决定建议内容、消息创建或业务执行"
@@ -1096,6 +1097,41 @@
         "design.md#七扩展新能力的决策流程"
       ],
       "doc": "references/components/delegation/new-conversation-page.md"
+    },
+    {
+      "id": "recommendation-categories",
+      "kind": "component",
+      "layer": "delegation",
+      "title": "推荐分类 RecommendationCategories",
+      "exported": "true",
+      "source": "packages/ui/src/immersive/agent-layout/recommendation-categories.tsx",
+      "whenToUse": [
+        "需要按分类浏览推荐指令",
+        "可用宽度会随侧栏变化"
+      ],
+      "whenNotToUse": [
+        "无分类的跟进建议",
+        "多选筛选器"
+      ],
+      "composeWith": [
+        "RecommendationList",
+        "Button",
+        "DropdownMenu",
+        "Composer"
+      ],
+      "composeBoundary": [
+        "组件管理分类展开和折叠",
+        "宿主处理草稿与专家选择"
+      ],
+      "pitfalls": [
+        "选择指令后直接发送",
+        "用显示文案作为不稳定的 id"
+      ],
+      "designRules": [
+        "design.md#12-能力识别与低成本表达",
+        "design.md#31-意图输入"
+      ],
+      "doc": "references/components/delegation/recommendation-categories.md"
     },
     {
       "id": "execution-action-badge",

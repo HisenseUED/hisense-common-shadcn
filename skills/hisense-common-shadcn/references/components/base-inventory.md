@@ -36,7 +36,7 @@ pangea-design-skill 为 arco 做了 60+ 份组件 API 零漂移镜像，因为 a
 |---|---|---|
 | Attachment | `attachment.tsx` | 用户上传附件卡片、智能体交付物附件 |
 | Badge | `badge.tsx` | 状态标签 |
-| Button | `button.tsx` | 全局按钮 |
+| Button | `button.tsx` | 全局按钮。官方 variant 无法表达选中后悬停、展开时均保持同色的状态，因此仅扩展 `variant="selected"`，用于筛选标签和分类按钮。 |
 | Calendar | `calendar.tsx` | 澄清表单的日期范围选择（配合 Popover） |
 | Checkbox | `checkbox.tsx` | 澄清表单多选字段 |
 | Dialog | `dialog.tsx` | 重命名对话框、点踩反馈弹窗 |

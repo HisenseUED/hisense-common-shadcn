@@ -28,11 +28,16 @@ meta:
 | 类型/函数 | 当前成员与责任 |
 |---|---|
 | `SearchResult` | `id`、`title`、`description`、`url`、`source`。|
-| `PanelView` | `search-results { title, query, results }`、`browser { title, url, description?, source? }`、`file-preview { title, fileName, content, fileType? }` 的判别联合。|
+| `PanelView` | `search-results { title, query, results }`、`browser { title, url, description?, source?, provider?, related? }`、`file-preview { title, fileName, content, fileType?, asset? }` 的判别联合。|
 | `ImageView` | `type: image`、`title`、`fileName`、`src`，可选 `alt`、`fileType`；不进入 Tab。|
 | `ArtifactTarget` | `PanelView | ImageView`，只供沉浸式 router 使用。|
 | `PanelTab` | `{ id } & PanelView`，右侧打开实例。|
 | `panelViewKey(view)` | 按检索 query、网页 URL、文件名生成去重键。|
+
+字段定义见 `packages/ui/src/immersive/contracts.ts`。
+
+- `browser.provider?: string` 供产品标记来源平台，例如文档平台标识。共享容器不据此改变渲染，展示来源仍用 `source`。
+- `file-preview.asset?: { download: string; preview: string }` 同时提供原文件下载地址和可嵌入的预览地址。传入后用 iframe 展示预览，下载使用原文件名。仍需传 `content`，省略 `asset` 时按 Markdown 展示它。
 
 ## 结构、状态与无障碍
 `AgentShell.openArtifact()` 按 `type` 分发：图片设为 `imageView`，其他 adapter 进入 Tab。`panelViewKey` 使同一 search/browser/file 内容只切换已有 Tab；检索到网页的内部导航替换当前 Tab 内容而不新增 Tab。
