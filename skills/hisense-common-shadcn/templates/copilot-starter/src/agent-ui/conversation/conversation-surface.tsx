@@ -5,6 +5,7 @@ export type ConversationSurfaceProps = {
   children: ReactNode
   className?: string
   contentClassName?: string
+  scrollButtonTitle?: boolean
   disclaimer?: string | false
   footer: ReactNode
   footerClassName?: string
@@ -16,6 +17,7 @@ export type ConversationSurfaceProps = {
  * Product-specific headers, flows, composers, and artifact routing stay outside this neutral surface.
  */
 export function ConversationSurface({
+  scrollButtonTitle = true,
   children,
   className = '',
   contentClassName = 'max-w-3xl py-3',
@@ -49,7 +51,7 @@ export function ConversationSurface({
           <button
             type="button"
             aria-label="定位到底部"
-            title="定位到底部"
+            title={scrollButtonTitle ? "定位到底部" : undefined}
             className="absolute bottom-full left-1/2 z-10 mb-3 flex size-9 -translate-x-1/2 items-center justify-center rounded-full border border-border bg-card shadow-md hover:bg-accent"
             onClick={() => contentRef.current?.scrollTo({ top: contentRef.current.scrollHeight, behavior: 'smooth' })}
           >

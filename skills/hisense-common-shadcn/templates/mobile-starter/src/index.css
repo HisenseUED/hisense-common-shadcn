@@ -1,0 +1,86 @@
+@import "./theme.css";
+
+@custom-variant hover (&:not(*));
+
+@layer base {
+  :root {
+    --mobile-design-width: 402px;
+    --mobile-touch-target: 44px;
+    --mobile-composer-shadow: 0 4px 16px rgb(0 0 0 / 8%);
+    --mobile-glass-shadow: 0 4px 16px rgb(0 0 0 / 10%);
+    --mobile-glass-drop-shadow: 0 2px 6px rgb(0 0 0 / 10%);
+  }
+
+  * { @apply border-border outline-ring/50; }
+  body { @apply m-0 min-h-dvh antialiased bg-background text-foreground; }
+  html {
+    @apply min-h-full font-sans;
+    font-size: calc(100vw / 402 * 16);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  @media (min-width: 481px) {
+    html { font-size: 16px; }
+  }
+
+  html[data-host-keyboard] { --host-bottom-inset: 0px !important; }
+  #root { @apply min-h-dvh; }
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+
+@utility artifact-panel-title {
+  @apply truncate text-base font-medium;
+}
+
+[aria-label="后续建议"] button {
+  @apply min-h-11 text-[15px] leading-6 text-muted-foreground;
+}
+
+[aria-label="后续建议"] button > svg {
+  @apply size-[18px];
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0s !important;
+    transition-duration: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* The design scales in rem. Interactive targets retain a physical minimum. */
+button:not(.host-key),
+[role="menuitem"],
+[role="menuitemcheckbox"],
+[role="option"] {
+  min-height: var(--mobile-touch-target);
+}
+
+button[aria-label]:not(.host-key),
+.mobile-history-action {
+  min-width: var(--mobile-touch-target);
+  min-height: var(--mobile-touch-target);
+}
+
+.mobile-history-action {
+  inset-block: 0;
+}
+
+[data-slot="sheet-content"][data-side="bottom"] {
+  margin-inline: auto;
+  max-width: var(--mobile-design-width);
+}
+
+[data-slot="mobile-composer"] {
+  min-height: calc(var(--mobile-touch-target) + 2px);
+}
+
+/* Informational demo notices never block the controls behind them. */
+[data-sonner-toast][data-type="info"] {
+  pointer-events: none;
+}

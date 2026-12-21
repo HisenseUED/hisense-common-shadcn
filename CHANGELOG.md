@@ -26,6 +26,9 @@
 - 质量门禁新增 GT（传统应用）与 GM（移动端）条件验收；需求文档模板新增应用类型、终端与页型字段。
 - 新增传统应用模板 `classic-starter`（Tailwind v4 + Base UI）：sidebar-01 外壳、仪表板、复杂列表、详情、基础表单、设置、登录、状态页，recharts 图表；门禁含色值、图标按钮、对比度检查。
 - 共享层新增 base-nova 组件 card、table、tabs、select、pagination、progress、breadcrumb、avatar、alert-dialog，同步到全部模板。
+- 新增移动端模板 `mobile-starter`（AI 应用 Agent 模式）：402px 基准等比缩放、触屏无悬停与 Tooltip、单页切换与会话抽屉、逐层返回、移动 Composer、全屏产物与媒体查看器；飞书宿主预览为可选模块，默认关闭。移动外壳源码在 `packages/agent-ui/src/mobile/`。
+- 共享契约新增视频产物 `VideoView`、网页产物 `related` 字段、审批结果 `approvalDecision`；`ConversationSurface` 新增可选 `scrollButtonTitle`。均为可选扩展，桌面模板默认行为不变（视频产物在桌面端外开）。
+- 传统应用的移动端直接使用 `classic-starter` 的响应式布局，不单独提供移动模板；验收宽度增加 320。
 - 侧边栏文字色 `sidebar-foreground` 亮色由 neutral-500 加深为 neutral-600。
 ### 说明
 - 主色 `teal-600` 上的白字对比度约 3.67:1，作为已确认例外保留。

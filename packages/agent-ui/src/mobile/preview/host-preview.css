@@ -1,0 +1,327 @@
+.host-preview {
+  --background: rgb(255 255 255);
+  --foreground: rgb(38 38 38);
+  --muted: rgb(243 244 246);
+  --muted-foreground: rgb(115 115 115);
+  --primary: rgb(0 150 137);
+  --primary-foreground: rgb(255 255 255);
+  --border: rgb(229 231 235);
+  --destructive: rgb(251 44 54);
+  --success: rgb(0 122 85);
+  --secondary: rgb(243 244 246);
+  --secondary-foreground: rgb(38 38 38);
+  --input: rgb(229 231 235);
+  --ring: rgb(0 150 137);
+  --radius: 8px;
+  /* 飞书 Tab 栏（从宿主截图取色） */
+  --host-tab-bg: rgb(255 255 255);
+  --host-tab-border: rgb(212 214 213);
+  --host-tab-label: rgb(103 108 114);
+  --host-tab-active: rgb(45 87 185);
+  --host-indicator: rgb(189 189 189);
+  /* 宿主模拟键盘（iOS 浅色键盘取色） */
+  --host-keyboard-bg: rgb(209 212 217);
+  --host-keyboard-key: rgb(255 255 255);
+  --host-keyboard-fn: rgb(171 176 186);
+  --host-keyboard-label: rgb(0 0 0);
+  --host-keyboard-shadow: rgb(0 0 0 / 30%);
+  --host-keyboard-accent: rgb(0 122 255);
+  font-family:
+    -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft Yahei",
+    sans-serif;
+  color: var(--foreground);
+  font-synthesis: none;
+  color-scheme: light;
+  /* 模板 body 的 antialiased 只用于 Agent 模式，首页保持原有字体渲染 */
+  -webkit-font-smoothing: auto;
+  -moz-osx-font-smoothing: auto;
+}
+
+.dark .host-preview {
+  --background: var(--color-neutral-900);
+  --foreground: var(--color-neutral-100);
+  --muted: var(--color-neutral-800);
+  --muted-foreground: var(--color-neutral-400);
+  --border: rgb(255 255 255 / 8%);
+  --host-tab-bg: var(--color-neutral-900);
+  --host-tab-border: rgb(255 255 255 / 8%);
+  --host-tab-label: var(--color-neutral-400);
+  --host-tab-active: rgb(111 149 255);
+  --host-indicator: var(--color-neutral-500);
+  --host-keyboard-bg: rgb(43 43 45);
+  --host-keyboard-key: rgb(107 107 110);
+  --host-keyboard-fn: rgb(70 70 72);
+  --host-keyboard-label: rgb(255 255 255);
+  --host-keyboard-shadow: rgb(0 0 0 / 60%);
+  --host-keyboard-accent: rgb(10 132 255);
+  color-scheme: dark;
+}
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: var(--background);
+}
+.status-bar {
+  height: 44px;
+  padding: 12px 16px 12px 28px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+}
+.system-icons {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.system-icons svg {
+  flex-shrink: 0;
+}
+.titlebar {
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+.titlebar h1 {
+  font-size: 17px;
+  font-weight: 500;
+}
+.titlebar > button {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  color: var(--foreground);
+}
+.titlebar-back {
+  left: 4px;
+}
+.titlebar-theme {
+  right: 4px;
+}
+.titlebar svg {
+  width: 20px;
+  height: 20px;
+}
+.titlebar h1 {
+  color: var(--foreground);
+}
+/* 系统状态栏图标是深色素材，深色模式反相为浅色 */
+.dark .host-preview .system-icons svg {
+  filter: invert(1);
+}
+/* 飞书 Tab 栏：402:90 比例，底色 / 分隔线 / 文字 / 指示条走 Token，图标为透明 PNG */
+.host-nav {
+  position: relative;
+  aspect-ratio: 402/90;
+  overflow: hidden;
+  background: var(--host-tab-bg);
+  border-top: 1px solid var(--host-tab-border);
+}
+.host-tab {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--host-tab-label);
+  cursor: default;
+  -webkit-tap-highlight-color: transparent;
+}
+.host-tab[aria-current="page"] {
+  color: var(--host-tab-active);
+}
+.host-tab img {
+  position: absolute;
+  height: auto;
+  max-width: none;
+  pointer-events: none;
+}
+.host-tab span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 56.5%;
+  font-size: 13px;
+  line-height: 16px;
+  text-align: center;
+  white-space: nowrap;
+}
+.host-home-indicator {
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  width: 134px;
+  height: 5px;
+  border-radius: 100px;
+  transform: translateX(-50%);
+  background: var(--host-indicator);
+  pointer-events: none;
+}
+
+.host-preview {
+  position: relative;
+  width: 100%;
+  max-width: var(--mobile-design-width);
+  height: 100dvh;
+  margin: auto;
+  display: grid;
+  grid-template-rows: 88px minmax(0, 1fr) auto;
+  background: var(--background);
+  overflow: hidden;
+}
+.host-preview .topbar {
+  position: relative;
+  z-index: auto;
+}
+.host-webview {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  border: 0;
+  background: var(--muted);
+}
+.host-preview-footer {
+  padding-bottom: env(safe-area-inset-bottom);
+  background: var(--background);
+}
+/*
+ * 新对话 / 对话页：不显示飞书 Tab 栏，只把系统 Home Indicator 透明叠在网页底部 34px 区域（设计稿 ComposerMobile）。
+ * 网页延伸到屏幕底部，面板与页面背景连续，无分隔线；产品自身底部预留 34px（见 AgentShell --host-bottom-inset）。
+ */
+.host-home-only {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 34px;
+  background: transparent;
+  pointer-events: none;
+  z-index: 1;
+}
+.host-home-only .host-home-indicator {
+  background: var(--foreground);
+}
+
+/*
+ * 模拟系统键盘（iOS 拼音键盘外观，402 宽，总高 336px = 候选栏 44 + 四行按键 216 + 底栏 76）。
+ * 作为宿主网格的一行，高度 0 ↔ 336 过渡，网页视口随之缩短，Composer 停在键盘上方。
+ */
+.host-preview {
+  grid-template-rows: 88px minmax(0, 1fr) auto auto;
+}
+.host-keyboard {
+  height: 0;
+  overflow: hidden;
+  background: var(--host-keyboard-bg);
+  transition: height 250ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+.host-keyboard[data-open] {
+  height: 336px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .host-keyboard {
+    transition: none;
+  }
+}
+.host-keyboard-inner {
+  position: relative;
+  height: 336px;
+  display: flex;
+  flex-direction: column;
+  padding: 0 3px;
+  color: var(--host-keyboard-label);
+  user-select: none;
+  -webkit-user-select: none;
+}
+.host-keyboard-candidates {
+  height: 44px;
+  flex-shrink: 0;
+}
+.host-keyboard-row {
+  display: flex;
+  gap: 6px;
+  height: 42px;
+  margin-top: 12px;
+  flex-shrink: 0;
+}
+.host-keyboard-candidates + .host-keyboard-row {
+  margin-top: 8px;
+}
+.host-keyboard-row-indent {
+  padding: 0 calc((100% - 9 * 6px) / 10 / 2);
+}
+.host-keyboard-gap {
+  flex: 0 0 8px;
+  margin: 0 -3px;
+}
+.host-key {
+  flex: 1 1 0;
+  min-width: 0;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: var(--host-keyboard-key);
+  box-shadow: 0 1px 0 var(--host-keyboard-shadow);
+  color: inherit;
+  font-size: 22px;
+  line-height: 1;
+  cursor: default;
+  -webkit-tap-highlight-color: transparent;
+}
+.host-key:active {
+  background: var(--host-keyboard-fn);
+}
+.host-key svg {
+  width: 22px;
+  height: 22px;
+}
+.host-key-fn {
+  background: var(--host-keyboard-fn);
+}
+.host-key-fn:active,
+.host-key-fn[aria-pressed="true"] {
+  background: var(--host-keyboard-key);
+}
+.host-key-wide {
+  flex: 0 0 42px;
+}
+.host-key-123 {
+  flex: 0 0 87px;
+  font-size: 16px;
+}
+.host-key-space {
+  flex: 1 1 auto;
+  font-size: 16px;
+}
+.host-key-return {
+  flex: 0 0 87px;
+  font-size: 16px;
+}
+.host-key-accent {
+  background: var(--host-keyboard-accent);
+  color: var(--primary-foreground);
+}
+.host-keyboard-bottom {
+  position: relative;
+  flex: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 14px 22px 0;
+  color: var(--host-keyboard-label);
+}
+.host-keyboard-bottom svg {
+  width: 26px;
+  height: 26px;
+}
+.host-keyboard-bottom .host-home-indicator {
+  background: var(--host-keyboard-label);
+}

@@ -4,10 +4,11 @@ import type { ProductBlockAction } from '../conversation'
 export type SearchResult = { id: string; title: string; description: string; url: string; source: string }
 export type PanelView =
   | { type: 'search-results'; title: string; query: string; results: SearchResult[] }
-  | { type: 'browser'; title: string; url: string; description?: string; source?: string }
+  | { type: 'browser'; title: string; url: string; description?: string; source?: string; related?: readonly Extract<PanelView, { type: 'browser' }>[] }
   | { type: 'file-preview'; title: string; fileName: string; content: string; fileType?: string }
 export type ImageView = { type: 'image'; title: string; fileName: string; src: string; alt?: string; fileType?: string }
-export type ImmersiveArtifactTarget = PanelView | ImageView
+export type VideoView = { type: 'video'; title: string; fileName: string; src: string; alt?: string; poster?: string; fileType?: string }
+export type ImmersiveArtifactTarget = PanelView | ImageView | VideoView
 export type PanelTab = { id: string } & PanelView
 
 export type ExecutionActionData = { label: string; type: 'skill' | 'api' | 'query' | 'script' | 'file' | 'connector' | 'knowledge' | 'web'; target?: ImmersiveArtifactTarget }
@@ -28,7 +29,7 @@ export type AssistantMessageData = { attachments?: AssistantAttachment[]; clarif
 export type ClarificationFollowUpData = { assistant: AssistantMessageData & { kind: 'question' }; execution: ExecutionData; id: string }
 export type ClarificationFormData = { defaultOpen?: boolean; description?: string; fields: ClarificationField[]; followUp?: ClarificationFollowUpData; id: string; initialValues?: Record<string, ClarificationFieldValue>; submitLabel?: string; title: string }
 export type ApprovalOutcomeData = { execution: ExecutionData; assistant: AssistantMessageData; productBlock?: ProductConversationBlock }
-export type ImmersiveConversationTurn = { id: string; awaitingApproval?: boolean; approvalOutcomes?: { approved: ApprovalOutcomeData; rejected: ApprovalOutcomeData }; expert?: string; user: { content: string; attachments?: MessageAttachment[]; timestamp?: string }; execution: ExecutionData; assistant?: AssistantMessageData; productBlock?: ProductConversationBlock }
+export type ImmersiveConversationTurn = { id: string; awaitingApproval?: boolean; approvalDecision?: "approved" | "rejected"; approvalOutcomes?: { approved: ApprovalOutcomeData; rejected: ApprovalOutcomeData }; expert?: string; user: { content: string; attachments?: MessageAttachment[]; timestamp?: string }; execution: ExecutionData; assistant?: AssistantMessageData; productBlock?: ProductConversationBlock }
 /** keyword 为子串匹配、最长命中优先；regex 仅在关键词全未命中时按声明顺序兜底。 */
 export type SceneTrigger = { type: 'keyword' | 'regex'; patterns: string[] }
 export type ImmersiveConversationScene = { id: string; title?: string; trigger?: SceneTrigger; turns: ImmersiveConversationTurn[] }

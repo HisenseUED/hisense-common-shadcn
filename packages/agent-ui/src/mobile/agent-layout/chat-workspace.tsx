@@ -1,0 +1,71 @@
+import type { MobileAppConfig } from "./mobile-config"
+import { ConversationPage } from "./conversation-page"
+import { NewConversationPage } from "./new-conversation-page"
+import type { Conversation } from "./sidebar"
+import type { ContextItem } from "./composer"
+import type { ArtifactTarget } from "@/agent-ui/immersive/contracts"
+
+type ChatWorkspaceProps = {
+  initialDraft: string
+  config: MobileAppConfig
+  createDraftScene: import("@/agent-ui/immersive/contracts").ImmersiveDraftSceneFactory
+  onSceneChange: (conversation: Conversation, scene: NonNullable<Conversation["scene"]>) => void
+  onDelete: (conversation: Conversation) => void
+  activeConversation: Conversation | null
+  activeConversationPinned: boolean
+  isSidebarDocked: boolean
+  onNewChat: () => void
+  onPinnedChange: (conversation: Conversation, pinned: boolean) => void
+  onRename: (conversation: Conversation) => void
+  onOpenArtifact: (target: ArtifactTarget) => void
+  onApprovalStatusChange: (conversation: Conversation, status: "approved" | "rejected") => void
+  onOpenSidebar: () => void
+  onStartConversation: (message: string, context: ContextItem[]) => void
+}
+
+export function ChatWorkspace({
+  config,
+  initialDraft,
+  createDraftScene,
+  onSceneChange,
+  onDelete,
+  activeConversation,
+  activeConversationPinned,
+  isSidebarDocked,
+  onNewChat,
+  onPinnedChange,
+  onRename,
+  onOpenArtifact,
+  onApprovalStatusChange,
+  onOpenSidebar,
+  onStartConversation,
+}: ChatWorkspaceProps) {
+  return (
+    <section className="flex min-w-0 flex-1 flex-col bg-background pb-[max(var(--host-bottom-inset,0px),env(safe-area-inset-bottom))]">
+      {activeConversation ? (
+        <ConversationPage
+          config={config}
+          createDraftScene={createDraftScene}
+          onSceneChange={onSceneChange}
+          onDelete={onDelete}
+          conversation={activeConversation}
+          pinned={activeConversationPinned}
+          isSidebarDocked={isSidebarDocked}
+          onNewChat={onNewChat}
+          onOpenSidebar={onOpenSidebar}
+          onOpenArtifact={onOpenArtifact}
+          onApprovalStatusChange={onApprovalStatusChange}
+          onPinnedChange={onPinnedChange}
+          onRename={onRename}
+        />
+      ) : (
+        <NewConversationPage initialDraft={initialDraft}
+          config={config}
+          isSidebarDocked={isSidebarDocked}
+          onOpenSidebar={onOpenSidebar}
+          onStartConversation={onStartConversation}
+        />
+      )}
+    </section>
+  )
+}

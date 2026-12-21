@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 /** Materialize package-owned Base UI and immersive runtime into standalone templates. */
-import { mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 import { dirname, join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const source = join(root, 'packages/agent-ui/src')
 const skillScripts = join(root, 'skills/hisense-common-shadcn/scripts')
-const templates = [{ name: 'immersive-starter', shell: 'immersive' }, { name: 'copilot-starter', shell: 'copilot' }, { name: 'classic-starter', shell: 'classic' }]
+const templates = [{ name: 'immersive-starter', shell: 'immersive' }, { name: 'copilot-starter', shell: 'copilot' }, { name: 'mobile-starter', shell: 'mobile' }, { name: 'classic-starter', shell: 'classic' }]
 const check = process.argv.includes('--check')
 const files = (dir, pattern) => readdirSync(dir).flatMap((entry) => { const item = join(dir, entry); return statSync(item).isDirectory() ? files(item, pattern) : [item] }).filter((item) => pattern.test(item))
 
@@ -91,16 +91,37 @@ for (const template of templates) {
   if (template.shell !== 'classic') sharedDirectories.push(['agent-layout', 'src/components/agent-layout', /\.(ts|tsx)$/])
   for (const [directory, destination, pattern] of sharedDirectories) {
     const from = join(source, 'immersive', directory)
-    for (const file of files(from, pattern)) changes += materialize(template, file, join(templateRoot, destination, relative(from, file)))
+    for (const file of files(from, pattern)) {
+      const localPath = relative(from, file)
+      const override = join(source, 'mobile', directory, localPath)
+      const selected = template.shell === 'mobile' && existsSync(override) ? override : file
+      changes += materialize(template, selected, join(templateRoot, destination, localPath))
+    }
   }
 
   const themeDirectory = template.shell === 'immersive' ? join(targetRoot, 'immersive')
     : template.shell === 'copilot' ? targetRoot : join(templateRoot, 'src')
   for (const css of ['theme.css', 'typeset.css']) changes += materialize(template, join(source, 'immersive', css), join(themeDirectory, css))
 
+  if (template.shell === 'mobile') {
+    const mobileRoot = join(source, 'mobile')
+    for (const [directory, destination] of [
+      ...sharedDirectories.map(([name, target]) => [name, target]),
+      ['preview', 'src/preview'],
+      ['styles', 'src'],
+    ]) {
+      const from = join(mobileRoot, directory)
+      if (!existsSync(from)) continue
+      for (const file of files(from, /\.(ts|tsx|css)$/)) {
+        const localPath = relative(from, file)
+        if (existsSync(join(source, 'immersive', directory, localPath))) continue
+        changes += materialize(template, file, join(templateRoot, destination, localPath))
+      }
+    }
+  }
   const gates = template.shell === 'classic'
     ? ['check-tokens.mjs', 'check-icon-buttons.mjs', 'check-contrast.mjs']
-    : ['check-tokens.mjs', 'check-scripts.mjs']
+    : ['check-tokens.mjs', 'check-scripts.mjs', ...(template.shell === 'mobile' ? ['check-contrast.mjs'] : [])]
   for (const gate of gates) changes += materialize(template, join(skillScripts, gate), join(templateRoot, 'scripts/agent-ux', gate))
 }
 if (check && changes) process.exitCode = 1

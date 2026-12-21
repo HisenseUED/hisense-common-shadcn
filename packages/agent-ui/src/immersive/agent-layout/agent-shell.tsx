@@ -13,10 +13,10 @@ import { ArtifactPanel } from "./artifact-panel"
 import { ChatWorkspace } from "./chat-workspace"
 import { AgentSidebar, type Conversation } from "./sidebar"
 import { matchTrigger } from "../../script-engine/match"
-import type { ImmersiveAgentAppProps, ImmersiveConversationMeta, ImmersiveConversationScene, MessageAttachment } from "../contracts"
+import type { ArtifactTarget, ImmersiveAgentAppProps, ImmersiveConversationMeta, ImmersiveConversationScene, MessageAttachment } from "../contracts"
 import { splitSentContext } from "./message-context"
 import { ImageViewer } from "./image-viewer"
-import { panelViewKey, type ArtifactTarget, type ImageView, type PanelTab, type PanelView } from "./panel-types"
+import { panelViewKey, type ImageView, type PanelTab, type PanelView } from "./panel-types"
 
 const SIDEBAR_WIDTH = 240
 const PANEL_MIN_WIDTH = 320
@@ -141,6 +141,7 @@ export function AgentShell({ config, scenes, initialPinnedConversations = [], in
   /** 执行 Badge 的统一入口：图片走蒙层查看器，其余产物进独立面板容器 */
   const openArtifact = (target: ArtifactTarget) => {
     if (target.type === "image") setImageView(target)
+    else if (target.type === "video") window.open(target.src, "_blank", "noopener,noreferrer")
     else openPanel(target)
   }
 

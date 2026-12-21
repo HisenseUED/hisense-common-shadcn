@@ -120,6 +120,10 @@ export function CopilotApp({ config, scene, resourcePanel, navigationPanel, work
       setImageArtifact(target)
       return
     }
+    if (target.type === 'video') {
+      window.open(target.src, '_blank', 'noopener,noreferrer')
+      return
+    }
     const tab: PanelTab = { ...target, id: nextGeneratedId('copilot-panel') }
     // Copilot 不提供 Tab 切换：新制品直接替换当前模态容器内容。
     setArtifactTabs([tab])

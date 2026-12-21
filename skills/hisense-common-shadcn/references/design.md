@@ -168,12 +168,12 @@ user-invocable: false
    - **传统应用**：以页面、表单、表格、图表等 GUI 完成任务，没有对话式 AI，或 AI 只是页面内的局部功能。
    - **AI 应用**：以委托与对话为主，按 [2.1](#21-界面形态选型) 选沉浸式 / Copilot / 嵌入式。
    - **混合形态**：同一任务需要业务 GUI 与完整对话协作，按 [2.1.1](#211-产品组合模式) 的组合式智能工作台组织；其中的业务页面按传统应用页型实现。
-2. **终端**——**桌面**网页（含窄屏适配）或**移动**独立应用。桌面网页的窄屏适配仍属桌面，按各形态的响应式规则；只有独立的移动应用才按[移动端外壳](patterns/mobile-shell.md)。
+2. **终端**——**桌面**网页（含窄屏适配）或**移动**独立应用。桌面网页的窄屏适配仍属桌面，按各形态的响应式规则；只有独立的移动应用才按[移动端外壳](patterns/mobile-shell.md)。传统应用在移动端直接使用 `classic-starter` 的响应式布局，固化或新增页型时必须验证 375 与 320 宽度下的可用性。
 3. **AI 界面形态**——仅 AI 应用与混合形态需要，见 [2.1](#21-界面形态选型)。
 
 | 应用类型 | 桌面 | 移动 |
 | --- | --- | --- |
-| 传统应用 | `templates/classic-starter/`，规则见 [classic-shell.md](patterns/classic-shell.md) | `templates/mobile-starter/` + 传统页型的移动改写 |
+| 传统应用 | `templates/classic-starter/`，规则见 [classic-shell.md](patterns/classic-shell.md) | 同 `classic-starter`，依靠响应式适配窄屏（侧边栏转抽屉、次要列隐藏、表格卡片内横滚），不单独提供移动模板 |
 | AI 应用 | 沉浸式 `templates/immersive-starter/`；Copilot `templates/copilot-starter/` | `templates/mobile-starter/`（Agent 模式） |
 | 混合形态 | 以 Copilot 或沉浸式为宿主，业务页面复用传统页型，见 [composite-workbench.md](patterns/composite-workbench.md) | `templates/mobile-starter/`，一次只显示一个主要页面 |
 

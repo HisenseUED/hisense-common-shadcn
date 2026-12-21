@@ -14,7 +14,8 @@
     "check:component-docs": "node skills/hisense-common-shadcn/scripts/check-component-docs.mjs",
     "gate:immersive": "npm run gate --workspace=immersive-starter",
     "gate:copilot": "npm run gate --workspace=copilot-starter",
-    "gate": "npm run check:agent-ui-types && npm run check:agent-ui-drift && npm run check:component-docs && npm run gate:immersive && npm run gate:copilot && npm run gate:classic",
-    "gate:classic": "npm run gate --workspace=classic-starter"
+    "gate": "npm run check:agent-ui-types && npm run check:agent-ui-drift && npm run check:component-docs && npm run gate:immersive && npm run gate:copilot && npm run gate:classic && npm run gate:mobile",
+    "gate:classic": "npm run gate --workspace=classic-starter",
+    "gate:mobile": "npm run gate --workspace=mobile-starter"
   }
 }
