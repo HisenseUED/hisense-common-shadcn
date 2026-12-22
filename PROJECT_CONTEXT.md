@@ -149,6 +149,7 @@ git diff --check
 
 ## 7. 变更日志（台账）
 
+- **2026-12-22 — HiMate 对齐 v2.0.1**：HiMate 新增 `scripts/sync-base.mjs` + `base-version.json`（锁 v2.0.1），两端 143 个共享文件改为同步、零漂移并纳入其根 gate；唯一产品覆盖为移动 `host-preview-layout.tsx`；`himate:` 前缀改 `host:`；危险按钮、推荐箭头、侧栏文字沿用基准。92 组前后截图 81 组逐像素一致，其余 11 组只差侧栏文字与危险按钮。HiMate skill 升 0.2.0，`pangea-relation.md` → `base-relation.md`。改动留在 HiMate 工作区，待用户授权提交。SRM 调用名待其工作区未提交改动提交后再改；experience-designer 的 teal-600 P-C6b 例外已获用户同意。
 - **2026-12-21 — v2.0.0 / v2.0.1 发布**：v2.0.0 打标签并本地打包（排除 .workbuddy），本机安装改为 hisense-common-shadcn，pangea-design-ai 改为别名（旧 1.1.0 备份在 ~/.agents/skills-backup/）；experience-designer 方向 B 改引用 v2.0.0，teal-600 白字登记为 P-C6b 例外。v2.0.1 并入 HiMate 的 selected 色与 Button variant、RecommendationList label、browser.provider / file-preview.asset、RecommendationCategories 组件；四模板截图逐像素无变化。待办：SRM 调用名（其工作区有他人未提交改动）、HiMate 对齐。
 - **2026-12-21 — P5 skill 规则**：SKILL.md 三步选型与三道门放宽，project-structure / extension-map / README 覆盖四套模板；共享包更名 `@hisense-common-shadcn/ui`（`packages/ui/`），锁文件清理旧条目；修复 10 处失效锚点（含 4 处 pangea 既有）；44px 规则限定移动独立应用。版本号仍为 1.1.0，发布时统一改为 2.0.0。
 - **2026-12-21 — P4 mobile-starter**：新增共享层第三种外壳 `packages/ui/src/mobile/`，从 HiMate 移动端（只读）提取通用部分，专家体系、首页业务、HiMateMark、飞书文档预览留在 HiMate；消息前缀改为 `host:`；宿主预览默认关闭。HiMate 改过的 3 个共享文件：confirm-card 仅导入路径差异、conversation-surface 并入可选参数、recommendation-list 的移动排版放移动层。审查后修正：对话页底色改为 `background`（与 HiMate 一致）。classic 移动检查 375/320 无溢出与浮层越界，<44px 控件只记录未改（shadcn 默认 28/32px）。HiMate Git 状态未变。
