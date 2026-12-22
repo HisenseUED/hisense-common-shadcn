@@ -149,6 +149,7 @@ git diff --check
 
 ## 7. 变更日志（台账）
 
+- **2026-12-22 — HiMate 升级 v2.0.2**：HiMate 已推送 e1f7492（对齐 v2.0.1，sync-base 改为读锁定提交，基准工作区不必停在标签上）；v2.0.2 升级改动在 HiMate 工作区待授权提交：153 个共享文件零漂移，入口桌面 901→376 kB、移动 917→346 kB；119 张前后截图在稳定条件下仅欢迎头像动画帧不同。Codex 本轮中途用量耗尽，文档与验证由主会话补完。
 - **2026-12-22 — v2.0.2 包体积**：Markdown（含空闲预加载）、日期选择、对话消息区、产物面板与查看器改为 React.lazy；入口 immersive 405 / copilot 384 / mobile 292 kB，首屏同步 gzip −32%～−47%；23 组截图 21 组逐像素一致，2 组为边缘阴影像素；顺带修复 Copilot 专注模态长文档溢出。飞书“产品原型生成 Skills 清单”中“智能体通用”地址已改为新仓库（record reczz28XTfWpn4Z7），简介仍是旧描述。
 - **2026-12-22 — HiMate 对齐 v2.0.1**：HiMate 新增 `scripts/sync-base.mjs` + `base-version.json`（锁 v2.0.1），两端 143 个共享文件改为同步、零漂移并纳入其根 gate；唯一产品覆盖为移动 `host-preview-layout.tsx`；`himate:` 前缀改 `host:`；危险按钮、推荐箭头、侧栏文字沿用基准。92 组前后截图 81 组逐像素一致，其余 11 组只差侧栏文字与危险按钮。HiMate skill 升 0.2.0，`pangea-relation.md` → `base-relation.md`。改动留在 HiMate 工作区，待用户授权提交。SRM 调用名待其工作区未提交改动提交后再改；experience-designer 的 teal-600 P-C6b 例外已获用户同意。
 - **2026-12-21 — v2.0.0 / v2.0.1 发布**：v2.0.0 打标签并本地打包（排除 .workbuddy），本机安装改为 hisense-common-shadcn，pangea-design-ai 改为别名（旧 1.1.0 备份在 ~/.agents/skills-backup/）；experience-designer 方向 B 改引用 v2.0.0，teal-600 白字登记为 P-C6b 例外。v2.0.1 并入 HiMate 的 selected 色与 Button variant、RecommendationList label、browser.provider / file-preview.asset、RecommendationCategories 组件；四模板截图逐像素无变化。待办：SRM 调用名（其工作区有他人未提交改动）、HiMate 对齐。
