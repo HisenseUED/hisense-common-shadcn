@@ -1,11 +1,8 @@
-import { useState } from "react"
+import { lazy, Suspense, useState } from "react"
 import { CalendarIcon, ChevronDown } from "lucide-react"
-import { format } from "date-fns"
-import { zhCN } from "date-fns/locale"
 import type { DateRange } from "react-day-picker"
 
 import { Button } from "@/components/ui/button"
-import { Calendar } from "@/components/ui/calendar"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Field, FieldLabel, FieldLegend, FieldSet } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
@@ -14,6 +11,8 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Textarea } from "@/components/ui/textarea"
 import { cn } from "@/lib/utils"
 import type { ClarificationField, ClarificationFieldValue, ClarificationFormData } from "@/agent-ui/immersive/contracts"
+
+const DateRangeCalendar = lazy(() => import("./date-range-calendar"))
 
 type OptionField = Extract<ClarificationField, { type: "single-select" | "multi-select" }>
 type DateRangeValue = Extract<ClarificationFieldValue, { start: string; end: string }>
@@ -51,10 +50,6 @@ function parseDateInput(value: string) {
 
   const date = new Date(year, month - 1, day)
   return Number.isNaN(date.getTime()) ? undefined : date
-}
-
-function formatDateInput(value: Date) {
-  return format(value, "yyyy-MM-dd")
 }
 
 function toCalendarRange(value: ClarificationFieldValue | undefined): DateRange | undefined {
@@ -219,10 +214,8 @@ function DateRangePicker({
   onChange: (value: DateRangeValue) => void
 }) {
   const range = toCalendarRange(value)
-  const rangeLabel = range?.from
-    ? range.to
-      ? `${format(range.from, "PPP", { locale: zhCN })} 至 ${format(range.to, "PPP", { locale: zhCN })}`
-      : format(range.from, "PPP", { locale: zhCN })
+  const rangeLabel = range?.from && isDateRange(value)
+    ? range.to ? getDateRangeLabel(value) : formatDate(value.start)
     : "选择出发与返程日期"
 
   return (
@@ -243,19 +236,14 @@ function DateRangePicker({
           }
         />
         <PopoverContent align="start" className="w-auto p-0">
-          <Calendar
-            mode="range"
-            defaultMonth={range?.from}
-            selected={range}
-            onSelect={(nextRange) => {
-              onChange({
-                start: nextRange?.from ? formatDateInput(nextRange.from) : "",
-                end: nextRange?.to ? formatDateInput(nextRange.to) : "",
-              })
-            }}
-            locale={zhCN}
-            numberOfMonths={2}
-          />
+          {/* 按常见的双月各五周预留空间，移动端日期按钮遵循触控最小尺寸。 */}
+          <Suspense fallback={
+            <div role="status" className="grid h-[calc(14.785rem+10*var(--mobile-touch-target,1.75rem))] w-[calc(1rem+7*var(--mobile-touch-target,1.75rem))] place-items-center text-sm text-muted-foreground md:h-[16.14rem] md:w-[26.5rem]">
+              正在加载日历…
+            </div>
+          }>
+            <DateRangeCalendar range={range} onChange={onChange} />
+          </Suspense>
         </PopoverContent>
       </Popover>
     </Field>

@@ -6,7 +6,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "../ui/tooltip"
 import { useMediaQuery } from "../hooks/use-media-query"
 import { IconButton } from "./icon-button"
 import type { Conversation } from "./sidebar"
-import { ConversationSection } from "./conversation-section"
+import { LazyConversationSection } from "./lazy-conversation-section"
 import type { AppConfig, ArtifactTarget, MessageAttachment } from "../contracts"
 
 type ConversationPageProps = {
@@ -57,7 +57,7 @@ export function ConversationPage({ config, conversation, createDraftScene, isSid
         ) : <ConversationMoreMenu conversation={conversation} pinned={pinned} onPinnedChange={onPinnedChange} onRename={onRename} />}
       </header>
 
-      <ConversationSection
+      <LazyConversationSection
         approvalStatus={conversation.approvalStatus}
         composerExpertOptions={config.composerExpertOptions}
         composerExpertVisualKeys={config.composerExpertVisualKeys}

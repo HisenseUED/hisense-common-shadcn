@@ -9,13 +9,13 @@ import { useMediaQuery } from "@/hooks/use-media-query"
 import { SidebarProvider } from "@/components/ui/sidebar"
 import { Toaster } from "@/components/ui/sonner"
 import { TooltipProvider } from "@/components/ui/tooltip"
-import { ArtifactPanel } from "./artifact-panel"
+import { ArtifactPanel, ImageViewer } from "./lazy-artifacts"
 import { ChatWorkspace } from "./chat-workspace"
 import { AgentSidebar, type Conversation } from "./sidebar"
 import { matchTrigger } from "@/agent-ui/script-engine/match"
 import type { ArtifactTarget, ImmersiveAgentAppProps, ImmersiveConversationMeta, ImmersiveConversationScene, MessageAttachment } from "@/agent-ui/immersive/contracts"
 import { splitSentContext } from "./message-context"
-import { ImageViewer } from "./image-viewer"
+import { usePreloadMarkdown } from "./use-preload-markdown"
 import { panelViewKey, type ImageView, type PanelTab, type PanelView } from "./panel-types"
 
 const SIDEBAR_WIDTH = 240
@@ -50,6 +50,7 @@ function resolveSceneForInput(content: string, scenes: readonly ImmersiveConvers
 }
 
 export function AgentShell({ config, scenes, initialPinnedConversations = [], initialConversations = [], createDraftScene }: ImmersiveAgentAppProps) {
+  usePreloadMarkdown()
   const scenesById = Object.fromEntries(scenes.map((scene) => [scene.id, scene]))
   const withDerivedApproval = (item: ImmersiveConversationMeta): Conversation => {
     const scene = scenesById[item.id]

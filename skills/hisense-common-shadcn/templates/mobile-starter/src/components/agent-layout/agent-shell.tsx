@@ -1,6 +1,6 @@
 import type { MobileAppConfig } from "./mobile-config"
 import { NavAttentionContext } from "./mobile-header"
-import { useEffect, useRef, useState, type ReactNode } from "react"
+import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from "react"
 import { toast } from "sonner"
 
 import { Button } from "@/components/ui/button"
@@ -10,17 +10,19 @@ import { cn } from "@/lib/utils"
 import { SidebarProvider } from "@/components/ui/sidebar"
 import { Toaster } from "@/components/ui/sonner"
 import { TooltipProvider } from "@/components/ui/tooltip"
-import { ArtifactPanel } from "./artifact-panel"
+import { ArtifactPanel, ImageViewer, MediaFallback } from "./lazy-artifacts"
 import { ChatWorkspace } from "./chat-workspace"
-import { AgentSidebar, type Conversation } from "./sidebar"
+import type { Conversation } from "./sidebar"
 import { matchTrigger } from "@/agent-ui/script-engine/match"
 import type { ImmersiveAgentAppProps, ImmersiveConversationMeta, ImmersiveConversationScene, MessageAttachment } from "@/agent-ui/immersive/contracts"
 import { splitSentContext } from "./message-context"
-import { ImageViewer } from "./image-viewer"
-import { VideoPlayer } from "./video-player"
+import { usePreloadMarkdown } from "./use-preload-markdown"
 import { embeddedInHost, HOST_BACK, isHostBridgeMessage, readStoredDarkMode, reportBackState, reportTabBar, THEME } from "@/preview/host-bridge"
 import { type ArtifactTarget, type MediaView, type PanelView } from "./panel-types"
 import { rem } from "@/lib/design-scale"
+
+const AgentSidebar = lazy(() => import("./sidebar").then(({ AgentSidebar }) => ({ default: AgentSidebar })))
+const VideoPlayer = lazy(() => import("./video-player").then(({ VideoPlayer }) => ({ default: VideoPlayer })))
 
 /**
  * 审批态由场景末轮派生：末轮 `awaitingApproval` 即为「待批准」。
@@ -67,6 +69,7 @@ type AgentShellProps = Omit<ImmersiveAgentAppProps, "config"> & {
 }
 
 export function AgentShell({ config, scenes, initialPinnedConversations = [], initialConversations = [], createDraftScene, renderHome }: AgentShellProps) {
+  usePreloadMarkdown()
   const createNextScene: typeof createDraftScene = (content, expert, attachments) => {
     const matched = resolveSceneForInput(content, scenes, attachments)
     if (!matched) return createDraftScene(content, expert, attachments)
@@ -327,32 +330,34 @@ export function AgentShell({ config, scenes, initialPinnedConversations = [], in
               drawerTouchStart.current = null
             }}
           >
-            <AgentSidebar
-              config={config}
-              activeConversationId={sidebarConversationId}
-              darkMode={darkMode}
-              drawer
-              onClose={() => setSidebarDrawerOpen(false)}
-              onCollapse={() => setSidebarDrawerOpen(false)}
-              onDarkModeChange={setDarkMode}
-              showThemeToggle={!hostControlsTheme}
-              newChatActive={!homeVisible && !activeConversation}
-              onNewChat={() => {
-                openConversation(null)
-                setSidebarDrawerOpen(false)
-              }}
-              onPinnedChange={changePinnedState}
-              onDelete={setDeletingConversation}
-              onRename={startRenaming}
-              onSelectConversation={(conversation) => {
-                openConversation(conversation)
-                setSidebarDrawerOpen(false)
-              }}
-              readConversationIds={readConversationIds}
-              pinnedConversations={pinnedConversations}
-              conversations={conversations}
-              className="w-80 [--sidebar-width:320px]"
-            />
+            <Suspense fallback={<div role="status" className="grid h-full w-80 place-items-center bg-sidebar text-sm text-muted-foreground">正在加载会话列表…</div>}>
+              <AgentSidebar
+                config={config}
+                activeConversationId={sidebarConversationId}
+                darkMode={darkMode}
+                drawer
+                onClose={() => setSidebarDrawerOpen(false)}
+                onCollapse={() => setSidebarDrawerOpen(false)}
+                onDarkModeChange={setDarkMode}
+                showThemeToggle={!hostControlsTheme}
+                newChatActive={!homeVisible && !activeConversation}
+                onNewChat={() => {
+                  openConversation(null)
+                  setSidebarDrawerOpen(false)
+                }}
+                onPinnedChange={changePinnedState}
+                onDelete={setDeletingConversation}
+                onRename={startRenaming}
+                onSelectConversation={(conversation) => {
+                  openConversation(conversation)
+                  setSidebarDrawerOpen(false)
+                }}
+                readConversationIds={readConversationIds}
+                pinnedConversations={pinnedConversations}
+                conversations={conversations}
+                className="w-80 [--sidebar-width:320px]"
+              />
+            </Suspense>
             <button
               aria-label="关闭导航遮罩"
               className="flex-1 bg-black/40 backdrop-blur-[1px]"
@@ -399,7 +404,11 @@ export function AgentShell({ config, scenes, initialPinnedConversations = [], in
         </Dialog>
         {/* 用 src 作为挂载 key，切换图片时自然回到默认缩放 */}
         {mediaView?.type === "image" && <ImageViewer key={mediaView.src} view={mediaView} onClose={() => setMediaView(null)} />}
-        {mediaView?.type === "video" && <VideoPlayer key={mediaView.src} view={mediaView} onClose={() => setMediaView(null)} />}
+        {mediaView?.type === "video" && (
+          <Suspense fallback={<MediaFallback onClose={() => setMediaView(null)} />}>
+            <VideoPlayer key={mediaView.src} view={mediaView} onClose={() => setMediaView(null)} />
+          </Suspense>
+        )}
         </main>
       </SidebarProvider>
     </TooltipProvider>

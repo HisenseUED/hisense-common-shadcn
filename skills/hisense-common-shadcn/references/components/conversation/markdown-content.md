@@ -26,6 +26,8 @@ meta:
 `MarkdownContent({ children, className? })` 为公共导出，`children` 是 Markdown 字符串。它以 `react-markdown` 渲染并启用 `remark-gfm`，外层固定拥有 `typeset` class，额外 className 用 `cn` 合并。
 
 ## 结构、状态与无障碍
+三套 AI 模板在启动后的空闲时段预加载渲染器。若用户提前打开对话，原文会在同一个 `typeset` 容器内保留换行，渲染器就绪后再显示 GFM 排版。
+
 正文排版由 typeset 统一处理，沉浸式消息正文目标为 15px/1.6；推理面板通过 className 覆盖为 14px 密度。内容语义由 Markdown AST 生成，不在每个业务消息组件重设标题、列表、引用和代码块样式。
 
 ## 组合边界

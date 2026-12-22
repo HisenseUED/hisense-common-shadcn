@@ -6,7 +6,7 @@
 
 事实源 = [《智能体产品交互设计指南 V1.4》](docs/智能体产品交互设计指南V1.4.md)（海信集团）。技术栈 = **React 19 + Vite + TypeScript + Tailwind CSS v4 + shadcn/ui（base-nova，Base UI）+ recharts + lucide-react**。Tailwind v4 需要 Chrome 111、Safari 16.4、Firefox 128 及以上浏览器。
 
-> **当前稳定基线：v2.0.1（2026-12-21）**：由 pangea-design-ai 1.1.0 更名并扩展，新增传统应用与移动端模板、应用类型 × 终端选型、组件样式基线与趋势色。旧名 `pangea-design-ai` 保留兼容入口，计划在 2.1.0 删除。
+> **当前稳定基线：v2.0.2（2026-12-22）**：由 pangea-design-ai 1.1.0 更名并扩展，新增传统应用与移动端模板、应用类型 × 终端选型、组件样式基线与趋势色。旧名 `pangea-design-ai` 保留兼容入口，计划在 2.1.0 删除。
 
 ## 核心目的与受众
 

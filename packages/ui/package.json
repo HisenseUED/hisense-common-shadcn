@@ -1,7 +1,7 @@
 {
   "name": "@hisense-common-shadcn/ui",
   "private": true,
-  "version": "2.0.1",
+  "version": "2.0.2",
   "type": "module",
   "description": "Base UI agent conversation source, materialized into independent templates.",
   "main": "src/index.ts",

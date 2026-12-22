@@ -3,12 +3,12 @@ import { useId, useRef, useState, type ReactNode } from 'react'
 
 import type { ProductBlockAction } from '../conversation'
 import type { AppConfig, ArtifactTarget, ConversationScene, ImmersiveProductBlockRenderer } from '@/agent-ui/immersive/contracts'
-import { ConversationSection } from '@/components/agent-layout/conversation-section'
+import { LazyConversationSection } from '@/components/agent-layout/lazy-conversation-section'
 import { ConversationPage } from '@/components/agent-layout/conversation-page'
 import { Composer, type ContextItem } from '@/components/agent-layout/composer'
-import { ArtifactPanel } from '@/components/agent-layout/artifact-panel'
+import { ArtifactPanel, ImageViewer } from '@/components/agent-layout/lazy-artifacts'
 import { IconButton } from '@/components/agent-layout/icon-button'
-import { ImageViewer } from '@/components/agent-layout/image-viewer'
+import { usePreloadMarkdown } from '@/components/agent-layout/use-preload-markdown'
 import { splitSentContext } from '@/components/agent-layout/message-context'
 import type { ImageView, PanelTab, PanelView } from '@/components/agent-layout/panel-types'
 import { ConversationHistoryList, type Conversation } from '@/components/agent-layout/sidebar'
@@ -39,6 +39,7 @@ export type CopilotAppProps = {
 }
 
 export function CopilotApp({ config, scene, resourcePanel, navigationPanel, workspace, onContentSelect, routeArtifact, renderProductBlock, onProductBlockAction, renderTopNavigationAssistantTrigger }: CopilotAppProps) {
+  usePreloadMarkdown()
   // 保留旧版路由参数以兼容已有 Copilot 页面；制品现在统一由本组件的模态容器承载。
   void routeArtifact
   const [uncontrolledView, setUncontrolledView] = useState<CopilotAssistantView>(() => config.defaultAssistantView ?? normalizeAssistantView(config.assistantMode))
@@ -230,7 +231,7 @@ export function CopilotApp({ config, scene, resourcePanel, navigationPanel, work
           onStartConversation={(message) => { setConversationDraft(message); setIsNewConversation(false) }}
         />
       ) : (
-        <ConversationSection
+        <LazyConversationSection
           scene={scene}
           initialDraft={conversationDraft}
           identity={{ name: config.identity.name, avatar: 'bot' }}
@@ -338,9 +339,9 @@ export function CopilotApp({ config, scene, resourcePanel, navigationPanel, work
         <DialogContent
           showCloseButton={false}
           aria-label="独立面板"
-            className={artifactFullscreen
-            ? '!h-dvh !w-screen !max-w-none rounded-none p-0'
-            : 'h-[min(88dvh,900px)] !w-[92vw] !max-w-[1280px] overflow-hidden rounded-2xl p-0 shadow-2xl'}
+          className={artifactFullscreen
+            ? 'grid-rows-[minmax(0,1fr)] !h-dvh !w-screen !max-w-none rounded-none p-0'
+            : 'grid-rows-[minmax(0,1fr)] h-[min(88dvh,900px)] !w-[92vw] !max-w-[1280px] overflow-hidden rounded-2xl p-0 shadow-2xl'}
         >
           <ArtifactPanel fullscreen={artifactFullscreen} hideTabs {...artifactPanelProps} />
         </DialogContent>

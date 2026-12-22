@@ -30,10 +30,12 @@ meta:
 ## 结构、状态与无障碍
 桌面 header 提供侧栏/新对话入口和会话操作；移动端换为可触达的浮层控制。图标按钮均带 `aria-label` 并由 Tooltip 解释；截断标题在实际溢出时显示 Tooltip。滚动按钮只在内容距底部超过阈值时出现，并滚到同一滚动容器底部。
 
+沉浸式和 Copilot 在进入对话后加载 `ConversationSection`，移动工作台分别按需加载历史抽屉、新对话页和会话页。
+
 页面正文复用 [ConversationFlow](../conversation/conversation-flow.md) 和 rich Composer，不复制消息、执行过程或面板结构。发送时解析内联上下文并将用户消息附到本地显示队列；产物可点击性仍取决于是否有可查看 target。
 
 ## 组合边界
-页面只把 `onOpenArtifact` 向消息和过程入口透传；`AgentShell` 决定图片进蒙层、其他本地 adapter 进独立面板。容器分支存在于 panel registry，不在此页。它也不等于 Copilot 的 `workspace`：后者由产品页展示，并用 `routeArtifact(target)` 更新左画布。
+页面只把 `onOpenArtifact` 向消息和过程入口透传；`AgentShell` 决定图片进蒙层、其他本地 adapter 进独立面板。容器分支存在于 panel registry，不在此页。Copilot 的 `workspace` 由产品页展示，对话中的文件和网页预览由外壳在模态面板中打开。
 
 ## 扩展方式
 - 修改 rich 消息、L1/L2/L3、澄清或附件，进入 `conversation-flow.tsx` 与职责组件。

@@ -26,7 +26,7 @@ meta:
 `ClarificationFormCard({ form, onSubmit?, submitted? })` 使用 `ClarificationFormData`：`id`、`title`、`fields`，以及可选 description/defaultOpen/initialValues/submitLabel/followUp。支持 text、textarea、date-range、single-select、multi-select。`onSubmit` 只回传 `form.id`；字段值留在组件本地状态。
 
 ## 结构、状态与无障碍
-卡片可折叠，关闭内容使用 `aria-hidden` 与 `inert`。所有 required 字段完成前提交禁用；提交后按钮消失、标题显示“已提交”、字段以只读摘要展示。日期范围使用 `Popover + Calendar`、中文 locale 和本地 `yyyy-MM-dd` 格式，绝不退回原生日期输入。字段通过 `Field`、label、RadioGroup/Checkbox 等 Base UI 基础件获得关联语义。
+卡片可折叠，关闭内容使用 `aria-hidden` 与 `inert`。所有 required 字段完成前提交禁用；提交后按钮消失、标题显示“已提交”、字段以只读摘要展示。首次打开日期字段时才加载日历，等待期间可关闭弹层。日期范围使用 `Popover + Calendar`、中文 locale 和本地 `yyyy-MM-dd` 格式，绝不退回原生日期输入。字段通过 `Field`、label、RadioGroup/Checkbox 等 Base UI 基础件获得关联语义。
 
 ## 组合边界
 表单由 `AssistantMessage` 嵌入并由 `ConversationFlow` 持有提交后的轮次时序。高风险操作确认不应假装是澄清表单：它属于尚未实现的 ConfirmCard 设计缺口。

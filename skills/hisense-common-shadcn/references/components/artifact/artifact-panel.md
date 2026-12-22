@@ -26,10 +26,12 @@ meta:
 公开导出：`ArtifactPanel({ fullscreen, tabs, activeTabId, onSelectTab, onCloseTab, onClose, onNavigate, onToggleFullscreen? })`。`PanelHeader`、`PanelHeaderAction`、`PanelTabItem` 是文件私有。组件从 `panelContainers[view.type]` 解析 `Toolbar`/`Body`；不存在 view 时返回 `null`。
 
 ## 结构、状态与无障碍
+外壳首次打开产物时按需加载面板与容器，等待期间在原位置显示可关闭的骨架。图片查看器和移动端视频播放器按媒体类型单独加载。
+
 外层是 `aside aria-label="独立面板"`，顶部 `role="tablist"` 及具备 `role="tab"`、`aria-selected` 的 Tab。仅当 Tab 超过一个时可关闭单个 Tab。全屏、关闭是全局操作并带 Tooltip；未传 `onToggleFullscreen` 时不渲染全屏按钮，匹配窄屏强制全屏。
 
 ## 组合边界
-它不含容器类型的业务分支，也不决定产物去向或 Tab 生命周期；这些分别由 registry 和 `AgentShell` 负责。Copilot 不使用本组件，其中立产物路由至左侧工作画布。
+它不含容器类型的业务分支，也不决定产物去向或 Tab 生命周期；这些分别由 registry 和 `AgentShell` 负责。Copilot 在对话框中使用同一面板，传入 `hideTabs` 隐藏标签栏。
 
 ## 扩展方式
 仅增加内容改 `panel-data.ts`。增加容器类型先更新 `PanelView`、容器实现和 registry，面板会自动调度。修改 Tab/关闭/全屏行为时改该文件与 shell 状态，保留“重复选择已有 Tab、最后一个关闭后清理”的既有生命周期。
