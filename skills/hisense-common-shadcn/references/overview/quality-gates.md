@@ -50,7 +50,7 @@ G3–G8 的检查项主要来自沉浸式实测沉淀的设计评审清单与反
 ## G2 · Token 与视觉基础
 
 - [ ] 颜色**全部走语义 Token**（`background`/`foreground`/`muted`/`accent`/`primary`/`primary-bg`/`selected`/`sidebar-*`/`success`/`warning`/`info`/`destructive`/`positive`/`negative`/`chart-*`），**无硬编码**、不绕过变量层，不用 Tailwind 调色板类代替语义色
-- [ ] 组件样式沿用官方默认（[design.md 6.5](../design.md#65-组件样式基线)）：未覆盖 hover / 焦点；控件胶囊形由主题统一控制，业务组件不另加 `rounded-full`；静态卡片与分区无阴影，浮层保留阴影；勾选框只去阴影
+- [ ] 组件样式沿用官方默认（[design.md 6.5](../design.md#65-组件样式基线)）：未覆盖 hover / 焦点；单行可交互元素为胶囊形（官方组件由主题统一，自定义单行元素写 `rounded-full`），卡片等高元素保持原圆角；静态卡片与分区无阴影，浮层保留阴影；勾选框只去阴影
 - [ ] 暗色**未单独写颜色**，由 Token 层覆盖
 - [ ] 字号落在既定阶梯：正文 15px/1.6、辅助信息 14px/20px、极次要 12px
 - [ ] Markdown 正文交给排版层，未在业务组件里逐元素设样式

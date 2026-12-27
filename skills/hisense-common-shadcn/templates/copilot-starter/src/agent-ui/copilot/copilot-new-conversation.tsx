@@ -63,7 +63,7 @@ export function CopilotNewConversation({ expertOptions, expertVisualKeys, showCo
             </div>
             {canRefresh ? (
               <Tooltip>
-                <TooltipTrigger render={<button type="button" onClick={() => onChangePage((activePage + 1) % pages.length)} className="mt-2 inline-flex min-h-9 items-center gap-1.5 rounded-[10px] px-2 text-sm font-medium leading-5 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"><RefreshCcw aria-hidden="true" className="size-4" />换一换</button>} />
+                <TooltipTrigger render={<button type="button" onClick={() => onChangePage((activePage + 1) % pages.length)} className="mt-2 inline-flex min-h-9 items-center gap-1.5 rounded-full px-2 text-sm font-medium leading-5 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"><RefreshCcw aria-hidden="true" className="size-4" />换一换</button>} />
                 <TooltipContent side="bottom">切换推荐指令</TooltipContent>
               </Tooltip>
             ) : null}

@@ -267,7 +267,7 @@ export function CopilotApp({ config, scene, resourcePanel, navigationPanel, work
       /> : resourcePanel ? <aside className="hidden w-60 shrink-0 border-r border-sidebar-border bg-sidebar md:block">{resourcePanel}</aside> : null) : null}
       <main className="relative min-w-0 flex-1 overflow-hidden">
         {!config.workspace && resourcePanel && !navigationPanel && !config.navigation ? (
-          <button type="button" aria-label={resourceOpen ? '收起资源区' : '展开资源区'} title={resourceOpen ? '收起资源区' : '展开资源区'} onClick={() => setResourceOpen((value) => !value)} className="absolute left-2 top-2 z-10 rounded-lg p-2 hover:bg-accent">
+          <button type="button" aria-label={resourceOpen ? '收起资源区' : '展开资源区'} title={resourceOpen ? '收起资源区' : '展开资源区'} onClick={() => setResourceOpen((value) => !value)} className="absolute left-2 top-2 z-10 rounded-full p-2 hover:bg-accent">
             {resourceOpen ? <PanelLeftClose className="size-4" /> : <PanelLeftOpen className="size-4" />}
           </button>
         ) : null}
@@ -319,7 +319,7 @@ export function CopilotApp({ config, scene, resourcePanel, navigationPanel, work
         </div>
         {view === 'collapsed' && !centralConversation && !homeOpen && collapsedMode === 'top-navigation' ? (
           <div className="absolute right-4 top-1 z-20">
-            {renderTopNavigationAssistantTrigger?.(openNewAssistantConversation) ?? <button type="button" aria-label="打开 AI 对话辅助区" title="打开 AI 对话辅助区" onClick={openNewAssistantConversation} className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-border bg-card px-2.5 text-sm font-medium text-foreground shadow-sm hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"><PanelRight className="size-4" />对话</button>}
+            {renderTopNavigationAssistantTrigger?.(openNewAssistantConversation) ?? <button type="button" aria-label="打开 AI 对话辅助区" title="打开 AI 对话辅助区" onClick={openNewAssistantConversation} className="inline-flex h-8 items-center gap-1.5 rounded-full border border-border bg-card px-2.5 text-sm font-medium text-foreground shadow-sm hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"><PanelRight className="size-4" />对话</button>}
           </div>
         ) : null}
         {view === 'collapsed' && !centralConversation && !homeOpen && collapsedMode === 'floating-button' ? (

@@ -7,7 +7,7 @@ description: "⚠ 硬约束（最高优先级）：任何「生成/新建应用�
 
 海信通用原型的 React 实现说明：传统应用、AI 应用与混合形态，桌面与移动终端，共用一套主题、组件与规则。
 
-> **当前稳定基线：v2.0.4（2026-12-27）**。由 pangea-design-ai 1.1.0 更名并扩展：新增应用类型 × 终端选型、传统应用模板 `classic-starter`、移动端模板 `mobile-starter`、组件样式基线与趋势色。升级说明见仓库 `CHANGELOG.md`（不随分发包提供）。
+> **当前稳定基线：v2.0.5（2026-12-27）**。由 pangea-design-ai 1.1.0 更名并扩展：新增应用类型 × 终端选型、传统应用模板 `classic-starter`、移动端模板 `mobile-starter`、组件样式基线与趋势色。升级说明见仓库 `CHANGELOG.md`（不随分发包提供）。
 
 **设计规则事实源**：[references/design.md](references/design.md)，由《智能体产品交互设计指南 V1.4》（海信集团，提供骨架与三形态覆盖；人读原文留在仓库 `docs/`，不随分发包提供）与沉浸式、传统应用、移动端三份实测契约（提供已验证的具体数值与判定规则）合并而成。正文用〔指南〕/〔沉浸式契约〕/〔通用契约〕/〔传统契约〕/〔移动契约〕标注来源，**冲突时以 design.md 为准**——design.md 本身是自洽的，不需要回查原文。
 
@@ -145,7 +145,7 @@ description: "⚠ 硬约束（最高优先级）：任何「生成/新建应用�
 - **不引入状态管理库**，状态只用 React 内置能力，归属应用壳层或最近的合适组件。
 - 组件优先用已有基础件（`src/components/ui/`），需要新的从官方 base-nova registry 获取（`npx shadcn add <component>`），**不自建平行的按钮/输入框等基础控件**，不直接修改 `components/ui/` 源码。
 - **纯图标按钮**：桌面端用 `IconButton`（传 `label`，自带 Tooltip），移动独立应用只要求 `aria-label`；见 [design.md 5.3](references/design.md#53-无障碍与包容性)。
-- **静态卡片与分区不用阴影**，整卡可点击时悬停加 `shadow-sm`、聚焦显示焦点环、位置不变，浮层保留阴影；hover、尺寸沿用官方默认；按钮、输入框、下拉框、开关组、Tab、分页为胶囊形（主题统一控制），卡片、浮层、菜单项与业务自定义区域保持原圆角。
+- **静态卡片与分区不用阴影**，整卡可点击时悬停加 `shadow-sm`、聚焦显示焦点环、位置不变，浮层保留阴影；hover、尺寸沿用官方默认；单行可交互元素（按钮、输入框、下拉框、Tab、菜单项等）为胶囊形，卡片、浮层等高度较高的元素保持原圆角（见 design.md 6.5）。
 - 图标统一 `import { XxxIcon } from 'lucide-react'`，不用裸 SVG（除非 lucide 无对应图标，需先向用户确认）。
 - 颜色**只用语义 Token**（`background`/`foreground`/`muted`/`accent`/`primary`/`primary-bg`/`selected`/`sidebar-*`/`success`/`warning`/`info`/`destructive`/`positive`/`negative`/`chart-*`），**不写裸 hex/rgb**，不用 Tailwind 调色板类，不绕过主题文件。趋势色红（`positive`）= 向好、蓝（`negative`）= 向差。
 - 样式用 Tailwind utility class + `cn()` 合并条件类名；避免 CSS Module / styled-components。
