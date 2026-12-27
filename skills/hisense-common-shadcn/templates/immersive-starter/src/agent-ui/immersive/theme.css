@@ -76,8 +76,7 @@
 
 :root,
 .theme-light {
-  /* 全圆角模式：容器圆角随 --radius 加大，控件与菜单项见文末胶囊规则 */
-  --radius: 1rem;
+  --radius: 0.625rem;
   --background: var(--color-white);
   --background-desktop: var(--color-neutral-50);
   --background-mobile: var(--color-gray-100);
@@ -178,29 +177,22 @@
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
 }
-/* 全圆角模式：控件与菜单项为胶囊形。复选框保持方角，避免与单选混淆。
+/* 全圆角模式：只把按钮、输入框、下拉框、开关组、Tab、分页等控件改为胶囊形。
+   卡片、弹窗、浮层、菜单项与业务自定义区域保持原圆角。
+   只作用于仍是官方默认圆角的控件：业务代码自己指定了圆角（如 rounded-xl、rounded-[12px]）的不改；
+   竖排或高度自适应的卡片式按钮（flex-col / h-auto）也不改。复选框保持方角。
    这是对官方组件圆角的唯一全局覆盖，写在 @layer 之外以覆盖组件自带的圆角工具类。 */
 :is(
-  [data-slot="button"],
+  [data-slot="button"]:not(.flex-col, .h-auto),
   [data-slot="input"],
   [data-slot="input-group"],
   [data-slot="select-trigger"],
-  [data-slot="badge"],
-  [data-slot="kbd"],
   [data-slot="toggle"],
   [data-slot="toggle-group"],
   [data-slot="toggle-group-item"],
   [data-slot="tabs-list"],
   [data-slot="tabs-trigger"],
-  [data-slot="pagination-link"],
-  [data-slot="dropdown-menu-item"],
-  [data-slot="dropdown-menu-checkbox-item"],
-  [data-slot="dropdown-menu-radio-item"],
-  [data-slot="dropdown-menu-sub-trigger"],
-  [data-slot="select-item"],
-  [data-slot="sidebar-input"],
-  [data-sidebar="menu-button"],
-  [data-slot="collapsible-trigger"]
-) {
+  [data-slot="pagination-link"]
+):is([class~="rounded-lg"], [class~="rounded-md"], [class*="rounded-[min(var(--radius-md)"]) {
   border-radius: 9999px;
 }
