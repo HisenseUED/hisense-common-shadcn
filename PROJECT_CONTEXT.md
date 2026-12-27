@@ -12,7 +12,7 @@
 - 使用者：PM 用 mock 数据制作高保真 demo；开发者在同一底座上继续接入真实业务。
 - 形态：沉浸式 Agent 和助手式 Copilot 各有独立模板；嵌入式按场景设计，不固化模板。2.0.0 新增传统应用 `classic-starter` 与移动端 `mobile-starter`（建设中，规则已在 `patterns/classic-shell.md`、`patterns/mobile-shell.md`）。
 - 设计规则事实源：`skills/hisense-common-shadcn/references/design.md`。
-- 当前稳定版本：**v2.0.5（2026-12-27）**。
+- 当前稳定版本：**v2.0.6（2026-12-27）**。
 - 组合支持：组合式智能工作台是产品组织模式，页面／任务仍选择三种基础形态；已完成设计契约与公共 Section 的 input／onSend／sending；保留 legacy 默认行为。分析与采购两类前端样例直接消费公共组件，不新增第三套模板或整套任务迁移器；既有构建体积告警仍存在。
 
 ## 2. 当前状态
@@ -181,3 +181,4 @@ git diff --check
 - **2026-12-27 — v2.0.3**：传统应用新增培训看板 / 系统运维 / 文件管理与 6 个官方组件；卡片与行悬停反馈（`shadow-sm`，不新增 token）；侧边栏 220px、主色填充系统图标、去搜索、选中 `primary-bg` + `teal-800`；内容面板 inset 贴边、左侧圆角描边无阴影、只滚动顶栏以下；移动端默认新对话页。四套模板统一全圆角模式：共享主题 `--radius` 1rem + 末尾按 `data-slot` 的胶囊规则（复选框方角），design.md 6.5 改为正式规则。HiMate 尚未升级到 2.0.3（会带入全圆角，需单独确认）。
 - **2026-12-27 — v2.0.4**：升级 HiMate 时发现 2.0.3 全局胶囊规则把卡片式按钮切成胶囊，且容器圆角加大影响首页、专家页、composer 等自定义区域。用户要求只改控件：`--radius` 恢复 0.625rem；胶囊规则只覆盖按钮/输入框/下拉框/开关组/Tab/分页，且只作用于仍带官方默认圆角类（`rounded-lg`/`rounded-md`/`rounded-[min(var(--radius-md)…`）的元素，排除 `flex-col`/`h-auto` 按钮；菜单项、下拉项、侧边栏菜单不再胶囊。HiMate 同步锁到 v2.0.4。
 - **2026-12-27 — v2.0.5**：胶囊形原则改为「单行可交互元素适用，高度较高的卡片不适用」。主题规则扩展到 Trigger 包裹的按钮 / 链接（`:is(button,a,[role=button])[data-slot$="-trigger"]`）、侧边栏菜单项、下拉与选择菜单项；排除 `flex-col` 与 `data-shape="card"`。自定义圆角的单行元素在源码改 `rounded-full`（三个侧边栏、推荐列表、Copilot 导航、制品面板标签）。HiMate 侧边栏同步改胶囊并把导航选中态改为 `primary-bg` + `teal-800`（对话列表选中保持中性）。
+- **2026-12-27 — v2.0.6**：用户决定模板回归官方默认圆角，全圆角改为可选模式（默认关闭）。主题新增 `@custom-variant radius-full`，胶囊规则限定在 `[data-radius="full"]` 下；共享组件里自定义圆角的单行元素写 `原圆角 radius-full:rounded-full`。HiMate 双端在 `index.html` 开启 `data-radius="full"`。

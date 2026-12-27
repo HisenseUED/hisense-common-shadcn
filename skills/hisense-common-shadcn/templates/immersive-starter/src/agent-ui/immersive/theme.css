@@ -4,6 +4,8 @@
 @import "./typeset.css";
 
 @custom-variant dark (&:is(.dark *));
+/* 可选的全圆角模式：<html data-radius="full"> 开启。业务组件里自定义圆角的单行元素用 radius-full:rounded-full。 */
+@custom-variant radius-full (&:where([data-radius="full"] *));
 
 @keyframes voice-wave {
   0%, 100% {
@@ -177,29 +179,30 @@
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
 }
-/* 全圆角模式：单行可交互元素为胶囊形——按钮（含被 Tooltip / Popover / Dropdown 等 Trigger 包裹的按钮）、
-   输入框、下拉框、开关组、Tab、分页、侧边栏菜单项、下拉与选择菜单项、折叠触发器。
-   卡片、弹窗、浮层与高度较高的卡片式按钮不适用：竖排按钮（flex-col）或标了 data-shape="card" 的元素保持原圆角。
-   这里只改仍是官方默认圆角的元素；业务组件里自定义圆角的单行元素直接写 rounded-full。复选框保持方角。
-   这是对官方组件圆角的唯一全局覆盖，写在 @layer 之外以覆盖组件自带的圆角工具类。 */
-:is(
-  [data-slot="button"],
-  :is(button, a, [role="button"])[data-slot$="-trigger"],
-  [data-slot="input"],
-  [data-slot="input-group"],
-  [data-slot="select-trigger"],
-  [data-slot="toggle"],
-  [data-slot="toggle-group"],
-  [data-slot="toggle-group-item"],
-  [data-slot="tabs-list"],
-  [data-slot="tabs-trigger"],
-  [data-slot="pagination-link"],
-  [data-sidebar="menu-button"],
-  [data-slot="dropdown-menu-item"],
-  [data-slot="dropdown-menu-checkbox-item"],
-  [data-slot="dropdown-menu-radio-item"],
-  [data-slot="dropdown-menu-sub-trigger"],
-  [data-slot="select-item"]
-):is([class~="rounded-lg"], [class~="rounded-md"], [class*="rounded-[min(var(--radius-md)"]):not(.flex-col, [data-shape="card"]) {
+/* 可选的全圆角模式（默认关闭，沿用官方圆角）。在 <html> 上加 data-radius="full" 开启：
+   单行可交互元素为胶囊形——按钮（含被 Tooltip / Popover / Dropdown 等 Trigger 包裹的按钮和链接）、输入框、下拉框、
+   开关组、Tab、分页、侧边栏菜单项、下拉与选择菜单项。卡片、弹窗、浮层不适用；竖排按钮（flex-col）
+   或标了 data-shape="card" 的元素保持原圆角。这里只改仍是官方默认圆角的官方组件；
+   业务组件里自定义圆角的单行元素写 radius-full:rounded-full。复选框保持方角。 */
+[data-radius="full"]
+  :is(
+    [data-slot="button"],
+    :is(button, a, [role="button"])[data-slot$="-trigger"],
+    [data-slot="input"],
+    [data-slot="input-group"],
+    [data-slot="select-trigger"],
+    [data-slot="toggle"],
+    [data-slot="toggle-group"],
+    [data-slot="toggle-group-item"],
+    [data-slot="tabs-list"],
+    [data-slot="tabs-trigger"],
+    [data-slot="pagination-link"],
+    [data-sidebar="menu-button"],
+    [data-slot="dropdown-menu-item"],
+    [data-slot="dropdown-menu-checkbox-item"],
+    [data-slot="dropdown-menu-radio-item"],
+    [data-slot="dropdown-menu-sub-trigger"],
+    [data-slot="select-item"]
+  ):is([class~="rounded-lg"], [class~="rounded-md"], [class*="rounded-[min(var(--radius-md)"]):not(.flex-col, [data-shape="card"]) {
   border-radius: 9999px;
 }

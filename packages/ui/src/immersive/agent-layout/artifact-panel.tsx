@@ -59,7 +59,7 @@ function PanelTabItem({ active, closable, onClose, onSelect, tab }: { active: bo
   const TabIcon = panelContainers[tab.type].icon
   return <div
     className={cn(
-      "group flex h-9 min-w-0 max-w-50 shrink-0 items-center gap-1.5 rounded-full pl-2.5 pr-1.5 text-sm transition-colors",
+      "group flex h-9 min-w-0 max-w-50 shrink-0 items-center gap-1.5 rounded-lg radius-full:rounded-full pl-2.5 pr-1.5 text-sm transition-colors",
       active ? "bg-secondary text-foreground" : "text-muted-foreground hover:bg-accent hover:text-foreground",
     )}
   >
@@ -78,7 +78,7 @@ function PanelTabItem({ active, closable, onClose, onSelect, tab }: { active: bo
       type="button"
       aria-label={`关闭 ${tab.title}`}
       className={cn(
-        "grid size-6 shrink-0 place-items-center rounded-full text-muted-foreground transition-opacity hover:bg-background hover:text-foreground focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+        "grid size-6 shrink-0 place-items-center rounded-md radius-full:rounded-full text-muted-foreground transition-opacity hover:bg-background hover:text-foreground focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
         active ? "opacity-100" : "opacity-0 group-hover:opacity-100",
       )}
       onClick={onClose}
