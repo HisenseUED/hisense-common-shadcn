@@ -1,7 +1,5 @@
-import { Search } from "lucide-react"
-import { useState } from "react"
+import { LayoutGrid } from "lucide-react"
 import { Link, useLocation } from "react-router-dom"
-import { Label } from "@/components/ui/label"
 import {
   Sidebar,
   SidebarContent,
@@ -9,7 +7,6 @@ import {
   SidebarGroupContent,
   SidebarGroupLabel,
   SidebarHeader,
-  SidebarInput,
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
@@ -22,37 +19,25 @@ import { isActive, navigation } from "@/config/navigation"
 export function AppSidebar() {
   const { pathname, search } = useLocation()
   const { setOpenMobile } = useSidebar()
-  const [query, setQuery] = useState("")
-  const keyword = query.trim().toLowerCase()
-  const groups = navigation
-    .map((group) => ({ ...group, items: group.items.filter(({ label }) => label.toLowerCase().includes(keyword)) }))
-    .filter(({ items }) => items.length > 0)
 
   return (
-    <Sidebar>
-      <SidebarHeader>
+    <Sidebar variant="inset">
+      <SidebarHeader className="px-0 pt-1 pb-0">
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton size="lg" render={<Link to="/" />} onClick={() => setOpenMobile(false)}>
-                <img src={`${import.meta.env.BASE_URL}hisense-logo.svg`} alt="Hisense" className="w-[76px] shrink-0" />
-                <span className="truncate border-l border-sidebar-border pl-3 font-semibold">{APP_NAME}</span>
+            <SidebarMenuButton render={<Link to="/" />} className="h-10 text-sidebar-accent-foreground" onClick={() => setOpenMobile(false)}>
+              <span aria-hidden="true" className="flex size-6 shrink-0 items-center justify-center rounded-md bg-primary text-primary-foreground">
+                <LayoutGrid className="size-3.5" />
+              </span>
+              <span className="truncate text-base font-semibold">{APP_NAME}</span>
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
-        <form role="search" onSubmit={(event) => event.preventDefault()}>
-          <SidebarGroup className="py-0">
-            <SidebarGroupContent className="relative">
-              <Label htmlFor="nav-search" className="sr-only">搜索菜单</Label>
-              <SidebarInput id="nav-search" type="search" placeholder="搜索菜单" className="pl-8" value={query} onChange={(event) => setQuery(event.target.value)} />
-              <Search aria-hidden="true" className="pointer-events-none absolute left-2 top-1/2 size-4 -translate-y-1/2 select-none opacity-50" />
-            </SidebarGroupContent>
-          </SidebarGroup>
-        </form>
       </SidebarHeader>
       <SidebarContent>
         <nav aria-label="主导航">
-          {groups.map((group) => (
-            <SidebarGroup key={group.label}>
+          {navigation.map((group) => (
+            <SidebarGroup key={group.label} className="px-0 py-1">
               <SidebarGroupLabel>{group.label}</SidebarGroupLabel>
               <SidebarGroupContent>
                 <SidebarMenu>
@@ -63,6 +48,7 @@ export function AppSidebar() {
                         <SidebarMenuButton
                           render={<Link to={item.to} />}
                           isActive={active}
+                          className="text-sidebar-accent-foreground data-active:bg-primary-bg data-active:text-teal-800 data-active:hover:bg-primary-bg data-active:hover:text-teal-800 dark:data-active:text-teal-200 dark:data-active:hover:text-teal-200"
                           aria-current={active ? "page" : undefined}
                           onClick={() => setOpenMobile(false)}
                         >
@@ -76,7 +62,6 @@ export function AppSidebar() {
               </SidebarGroupContent>
             </SidebarGroup>
           ))}
-          {groups.length === 0 && <p role="status" className="px-4 py-2 text-sm text-muted-foreground">没有匹配的菜单</p>}
         </nav>
       </SidebarContent>
       <SidebarRail />

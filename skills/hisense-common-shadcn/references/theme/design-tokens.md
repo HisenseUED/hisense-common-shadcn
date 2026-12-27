@@ -130,7 +130,8 @@ user-invocable: false
 - [ ] 调色板层实际取值：`--color-white` / `--color-black` / `--color-neutral-*` / `--color-teal-*` / `--color-red-*` / `--color-blue-*` / `--color-emerald-*` / `--color-amber-*` / `--color-gray-*` —— 是 Tailwind v4 默认调色板直接引用，还是项目自定义了这些色阶？
 - [ ] `--alpha()` 函数的来源与语法确认（Tailwind v4 新增的 CSS `color-mix` 风格函数，需确认版本要求）。
 - [ ] 字体家族、字号档位、行高、字重档位。
-- [ ] 间距档位、圆角档位（shadcn 默认有 `--radius` 系列，需确认本项目是否覆盖）。
+- [ ] 间距档位。
+- [x] 圆角：`--radius` 为 1rem（全圆角模式，2.0.3 起；官方默认 0.625rem），`--radius-sm/md/lg/xl…` 按官方公式由它派生；控件与菜单项的胶囊形由主题末尾的 `data-slot` 规则统一设置。
 - [ ] 阴影 token。
 - [ ] 组件级 token（如消息气泡、卡片、面板的专属变量，如有）。
 - [ ] 基础布局与核心组件的设计稿（用于校验沉浸式/助手式脚手架的视觉还原度）。

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /** Materialize package-owned Base UI and immersive runtime into standalone templates. */
-import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, unlinkSync, writeFileSync } from 'node:fs'
 import { dirname, join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -105,6 +105,13 @@ for (const template of templates) {
 
   if (template.shell === 'mobile') {
     const mobileRoot = join(source, 'mobile')
+    // Remove the retired example from previously materialized starters.
+    const retiredHome = join(templateRoot, 'src/components/agent-layout/mobile-home.tsx')
+    if (existsSync(retiredHome)) {
+      changes++
+      if (check) console.error(`[sync-agent-ui] ${template.name} obsolete: ${relative(root, retiredHome)}`)
+      else unlinkSync(retiredHome)
+    }
     for (const [directory, destination] of [
       ...sharedDirectories.map(([name, target]) => [name, target]),
       ['preview', 'src/preview'],

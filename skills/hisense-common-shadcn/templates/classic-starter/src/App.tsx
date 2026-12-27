@@ -4,6 +4,9 @@ import { AppShell } from "@/components/layout/AppShell"
 
 // Each page loads on demand so heavy dependencies (recharts, forms) stay out of the first screen.
 const DashboardPage = lazy(() => import("@/pages/dashboard/DashboardPage").then((m) => ({ default: m.DashboardPage })))
+const TrainingPage = lazy(() => import("@/pages/training/TrainingPage"))
+const OperationsPage = lazy(() => import("@/pages/operations/OperationsPage"))
+const FilesPage = lazy(() => import("@/pages/files/FilesPage"))
 const ListPage = lazy(() => import("@/pages/examples/ListPage").then((m) => ({ default: m.ListPage })))
 const DetailPage = lazy(() => import("@/pages/examples/DetailPage").then((m) => ({ default: m.DetailPage })))
 const FormPage = lazy(() => import("@/pages/examples/FormPage").then((m) => ({ default: m.FormPage })))
@@ -17,6 +20,9 @@ export function App() {
       <Route path="login" element={<Suspense><LoginPage /></Suspense>} />
       <Route element={<AppShell />}>
         <Route index element={<DashboardPage />} />
+        <Route path="examples/training" element={<TrainingPage />} />
+        <Route path="examples/operations" element={<OperationsPage />} />
+        <Route path="examples/files" element={<FilesPage />} />
         <Route path="examples/list" element={<ListPage />} />
         <Route path="examples/projects/:id" element={<DetailPage />} />
         <Route path="examples/form" element={<FormPage />} />

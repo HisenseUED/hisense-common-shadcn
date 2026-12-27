@@ -1,4 +1,4 @@
-import { Fragment, Suspense, useEffect, useRef } from "react"
+import { Fragment, Suspense, useEffect, useRef, type CSSProperties } from "react"
 import { PanelLeft } from "lucide-react"
 import { Link, Outlet, useLocation } from "react-router-dom"
 import { IconButton } from "@/components/icon-button"
@@ -12,21 +12,24 @@ import { getBreadcrumbs } from "@/config/navigation"
 export function AppShell() {
   const { pathname, search } = useLocation()
   const content = useRef<HTMLDivElement>(null)
+  const scroller = useRef<HTMLDivElement>(null)
   const previousPath = useRef(pathname)
   const crumbs = getBreadcrumbs(pathname, search)
 
   useEffect(() => {
     if (previousPath.current !== pathname) {
       previousPath.current = pathname
+      // Desktop scrolls the area below the header; mobile scrolls the document.
       window.scrollTo(0, 0)
+      scroller.current?.scrollTo(0, 0)
       content.current?.focus({ preventScroll: true })
     }
   }, [pathname])
 
   return (
-    <SidebarProvider>
+    <SidebarProvider style={{ "--sidebar-width": "220px" } as CSSProperties}>
       <AppSidebar />
-      <SidebarInset className="min-w-0">
+      <SidebarInset className="min-w-0 md:peer-data-[variant=inset]:m-0 md:peer-data-[variant=inset]:peer-data-[state=collapsed]:ml-0 md:peer-data-[variant=inset]:peer-data-[state=collapsed]:rounded-l-none md:peer-data-[variant=inset]:peer-data-[state=collapsed]:border-l-0 md:peer-data-[variant=inset]:rounded-l-lg md:peer-data-[variant=inset]:rounded-r-none md:peer-data-[variant=inset]:border md:peer-data-[variant=inset]:border-r-0 md:peer-data-[variant=inset]:shadow-none md:peer-data-[variant=inset]:h-svh md:peer-data-[variant=inset]:overflow-hidden">
         <header className="sticky top-0 z-10 flex h-12 shrink-0 items-center gap-2 border-b bg-background px-4">
           <SidebarToggle />
           <Separator orientation="vertical" className="mr-2 self-center data-[orientation=vertical]:h-4" />
@@ -54,10 +57,12 @@ export function AppShell() {
             </BreadcrumbList>
           </Breadcrumb>
         </header>
-        <div ref={content} tabIndex={-1} className="mx-auto w-full max-w-7xl flex-1 px-4 py-4 outline-none md:p-6">
-          <Suspense fallback={<PageSkeleton />}>
-            <Outlet />
-          </Suspense>
+        <div ref={scroller} className="flex min-h-0 flex-1 flex-col md:overflow-y-auto">
+          <div ref={content} tabIndex={-1} className="mx-auto w-full max-w-7xl flex-1 px-4 py-4 outline-none md:p-6">
+            <Suspense fallback={<PageSkeleton />}>
+              <Outlet />
+            </Suspense>
+          </div>
         </div>
       </SidebarInset>
     </SidebarProvider>

@@ -1,5 +1,4 @@
 import { AgentShell } from "@/components/agent-layout/agent-shell"
-import { MobileHome } from "@/components/agent-layout/mobile-home"
 import { appConfig } from "@/components/agent-layout/app-config"
 import { createDraftScene } from "@/components/agent-layout/conversation-data"
 import { scenes } from "@/components/agent-layout/scenes"
@@ -18,5 +17,5 @@ const initialConversations = [
 
 /** Product configuration and seed scenes stay in the standalone template. */
 export default function App() {
-  return <AgentShell renderHome={(actions) => <MobileHome {...actions} />} config={appConfig} scenes={scenes} initialPinnedConversations={initialPinnedConversations} initialConversations={initialConversations} createDraftScene={(content, expert, attachments) => ({ id: `draft-${Date.now()}`, ...createDraftScene(content, expert, attachments) })} />
+  return <AgentShell config={appConfig} scenes={scenes} initialPinnedConversations={initialPinnedConversations} initialConversations={initialConversations} createDraftScene={(content, expert, attachments) => ({ id: `draft-${Date.now()}`, ...createDraftScene(content, expert, attachments) })} />
 }

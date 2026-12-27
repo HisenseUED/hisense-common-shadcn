@@ -241,7 +241,7 @@ export function ListPage() {
           <>
             <Table aria-label="项目列表">
               <TableHeader>
-                <TableRow>
+                <TableRow className="hover:bg-transparent">
                   <TableHead scope="col" className="w-10 pl-4">
                     <Checkbox
                       className="shadow-none"
@@ -379,7 +379,7 @@ function ProjectRow({ project, show, checked, onCheck, onArchive }: {
 }) {
   const { id, name, department, owner, status, progress, updated } = project
   return (
-    <TableRow data-state={checked ? "selected" : undefined}>
+    <TableRow className="motion-reduce:transition-none" data-state={checked ? "selected" : undefined}>
       <TableCell className="pl-4">
         <Checkbox className="shadow-none" aria-label={`选择${name}`} checked={checked} onCheckedChange={(value) => onCheck(value === true)} />
       </TableCell>

@@ -202,7 +202,7 @@ export function ProjectsTable() {
               <TableRow
                 key={id}
                 data-state={selected.has(id) ? "selected" : undefined}
-                className="border-border/50 hover:bg-transparent"
+                className="border-border/50 motion-reduce:transition-none"
               >
                 <TableCell>
                   <Checkbox

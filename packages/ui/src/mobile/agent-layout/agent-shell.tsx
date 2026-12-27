@@ -218,16 +218,17 @@ export function AgentShell({ config, scenes, initialPinnedConversations = [], in
     setHomeVisible(true)
   }
   /**
-   * 宿主 header 返回：先关最上层（媒体查看器 → 制品面板 → 抽屉），再从 Agent 页回到首页。
-   * 首页本身没有可返回层级，交给宿主处理。
+   * 宿主 header 返回：先关最上层（媒体查看器 → 制品面板 → 抽屉），再回到工作台首页或新对话页。
+   * 启动页本身没有可返回层级，交给宿主处理。
    */
-  const canGoBack = Boolean(mediaView) || panelOpen || sidebarDrawerOpen || (Boolean(renderHome) && !homeVisible)
+  const canGoBack = Boolean(mediaView) || panelOpen || sidebarDrawerOpen || (renderHome ? !homeVisible : Boolean(activeConversation))
   const backRef = useRef<() => void>(() => {})
   backRef.current = () => {
     if (mediaView) setMediaView(null)
     else if (panelOpen) closePanel(true)
     else if (sidebarDrawerOpen) setSidebarDrawerOpen(false)
     else if (renderHome && !homeVisible) backToHome()
+    else if (!renderHome && activeConversation) openConversation(null)
   }
   useEffect(() => {
     reportBackState(canGoBack)

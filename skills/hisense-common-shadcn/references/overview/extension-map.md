@@ -41,7 +41,7 @@ user-invocable: false
 | 新的 Base UI 基础件（所有模板） | 从 base-nova registry 取源码放 `packages/ui/src/immersive/ui/`，再同步 | 直接改模板 `src/components/ui/` 的物化文件 |
 | 移动外壳：页面切换、抽屉、返回、Composer、产物 | `packages/ui/src/mobile/agent-layout/`，再同步 | 在 `mobile-starter` 里手改物化文件 |
 | 移动端专属的组件覆盖（如无 Tooltip） | `packages/ui/src/mobile/ui/` | 修改共享 `immersive/ui/` 影响桌面模板 |
-| 移动首页、产品身份、专家与推荐 | `mobile-starter` 的 `renderHome` 插槽与 `app-config.ts` | 把业务首页写进共享 `mobile/` |
+| 移动端默认启动新对话页，可扩展工作台首页、产品身份、专家与推荐 | `mobile-starter` 的 `renderHome` 插槽与 `app-config.ts` | 把业务首页写进共享 `mobile/` |
 | 飞书宿主预览 | `app-config.ts` 的 `hostPreview.enabled`；宿主消息前缀 `host:` | 让宿主元素修改产品状态 |
 
 ## 必守边界

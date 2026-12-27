@@ -6,7 +6,7 @@
 
 事实源 = [《智能体产品交互设计指南 V1.4》](docs/智能体产品交互设计指南V1.4.md)（海信集团）。技术栈 = **React 19 + Vite + TypeScript + Tailwind CSS v4 + shadcn/ui（base-nova，Base UI）+ recharts + lucide-react**。Tailwind v4 需要 Chrome 111、Safari 16.4、Firefox 128 及以上浏览器。
 
-> **当前稳定基线：v2.0.2（2026-12-22）**：由 pangea-design-ai 1.1.0 更名并扩展，新增传统应用与移动端模板、应用类型 × 终端选型、组件样式基线与趋势色。旧名 `pangea-design-ai` 保留兼容入口，计划在 2.1.0 删除。
+> **当前稳定基线：v2.0.3（2026-12-27）**：由 pangea-design-ai 1.1.0 更名并扩展，新增传统应用与移动端模板、应用类型 × 终端选型、组件样式基线与趋势色。旧名 `pangea-design-ai` 保留兼容入口，计划在 2.1.0 删除。
 
 ## 核心目的与受众
 
@@ -19,13 +19,15 @@
 
 | 应用类型 / 形态 | 说明 | 模板 |
 |---|---|---|
-| **传统应用** | 业务后台、管理系统、数据看板：sidebar-01 外壳 + 仪表板、复杂列表、详情、表单、设置、登录、状态页；窄屏响应式 | `templates/classic-starter/` |
+| **传统应用** | 业务后台、管理系统、数据看板：sidebar-01 外壳 + 仪表板、培训看板、系统运维、文件管理、复杂列表、详情、表单、设置、登录、状态页；窄屏响应式 | `templates/classic-starter/` |
 | **AI · 沉浸式 Agent** | 对话流为主工作区，左菜单 + 中对话流 + 右产物面板 | `templates/immersive-starter/` |
 | **AI · 助手式 Copilot** | AI 辅助主工作区，资源区 + 主工作区 + 对话辅助区；也作混合形态的宿主 | `templates/copilot-starter/` |
 | **AI · 嵌入式 Embedded** | 深度嵌入宿主界面的工具栏、卡片或菜单 | 按场景设计，不固化模板 |
-| **移动独立应用** | 402 基准等比缩放、触屏交互、移动 Composer，可选飞书宿主预览（默认关闭） | `templates/mobile-starter/` |
+| **移动独立应用** | 默认进入新对话页，402 基准等比缩放、触屏交互、移动 Composer，可选飞书宿主预览（默认关闭） | `templates/mobile-starter/` |
 
 **组合式智能工作台（v1.1.0）**：产品可按页面／任务组合以上基础形态，由宿主衔接任务、会话、上下文与业务对象。当前提供[选型与装配参考](skills/hisense-common-shadcn/references/patterns/composite-workbench.md)、[公共 Section 输入／发送 API](skills/hisense-common-shadcn/references/components/conversation/conversation-section.md)及验收规则，不新增模板或整套任务迁移器。
+
+传统应用的静态卡片与分区只用边框。整卡可点击时提供标题链接或操作按钮，悬停加 `shadow-sm` 且不位移，键盘聚焦显示焦点环。表格数据行和列表项悬停使用 `bg-muted/50`，表头和空状态行保持原背景。移动独立应用无悬停。
 
 ## 目录结构
 

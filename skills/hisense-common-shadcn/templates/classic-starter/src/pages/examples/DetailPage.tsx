@@ -108,7 +108,7 @@ function ProjectDetail({ project }: { project: Project }) {
             <CardContent className="px-0 pb-2">
               <Table aria-label="关联任务">
                 <TableHeader>
-                  <TableRow>
+                  <TableRow className="hover:bg-transparent">
                     <TableHead scope="col" className="pl-6">任务</TableHead>
                     <TableHead scope="col" className="hidden sm:table-cell">负责人</TableHead>
                     <TableHead scope="col">截止日期</TableHead>
@@ -117,7 +117,7 @@ function ProjectDetail({ project }: { project: Project }) {
                 </TableHeader>
                 <TableBody>
                   {tasks.map((task) => (
-                    <TableRow key={task.id}>
+                    <TableRow key={task.id} className="motion-reduce:transition-none">
                       <TableCell className="pl-6 font-medium">{task.title}</TableCell>
                       <TableCell className="hidden sm:table-cell">{task.owner}</TableCell>
                       <TableCell>{formatDate(task.due)}</TableCell>
@@ -139,8 +139,8 @@ function ProjectDetail({ project }: { project: Project }) {
           <CardContent>
             <ol className="relative space-y-6 border-l pl-6">
               {getActivities(project).map((activity) => (
-                <li key={activity.id} className="relative">
-                  <span aria-hidden="true" className="absolute -left-[29px] top-1.5 size-2.5 rounded-full bg-primary ring-4 ring-background" />
+                <li key={activity.id} className="relative -mx-2 -my-1 px-2 py-1 rounded-md transition-colors hover:bg-muted/50 motion-reduce:transition-none">
+                  <span aria-hidden="true" className="absolute -left-[21px] top-2.5 size-2.5 rounded-full bg-primary ring-4 ring-background" />
                   <p className="text-sm"><span className="font-medium">{activity.actor}</span> {activity.action}</p>
                   <time className="mt-1 block text-xs text-muted-foreground">{activity.time}</time>
                 </li>

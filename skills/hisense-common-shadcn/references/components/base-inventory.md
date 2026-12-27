@@ -1,6 +1,6 @@
 ---
 name: agent-ux-base-inventory
-description: "沉浸式模板底层基础件清单（shadcn v4 / Base UI）。列出可用的 21 个基础组件、按需添加方式，以及 Base UI 特有的本项目约定与已踩过的坑。不镜像官方 API——组件源码在项目内，读源码比读二手文档更准。"
+description: "沉浸式模板底层基础件清单（shadcn v4 / Base UI）。列出可用的 27 个基础组件、按需添加方式，以及 Base UI 特有的本项目约定与已踩过的坑。不镜像官方 API——组件源码在项目内，读源码比读二手文档更准。"
 user-invocable: false
 ---
 
@@ -8,7 +8,7 @@ user-invocable: false
 
 ## 适用范围
 
-本清单**只描述** `skills/hisense-common-shadcn/templates/immersive-starter/src/components/ui/` 中沉浸式模板使用的 21 个 Base UI 基础件。它不是 `@hisense-common-shadcn/ui` 的 root public API，也不表示每个基础件可从包根入口导入。共享对话 API 的事实源是 `packages/ui/src/conversation/`；Copilot 的基础件和装配边界应读取其自身模板或 `/copilot` 子路径。
+本清单**只描述** `skills/hisense-common-shadcn/templates/immersive-starter/src/components/ui/` 中沉浸式模板使用的 27 个 Base UI 基础件。它不是 `@hisense-common-shadcn/ui` 的 root public API，也不表示每个基础件可从包根入口导入。共享对话 API 的事实源是 `packages/ui/src/conversation/`；Copilot 的基础件和装配边界应读取其自身模板或 `/copilot` 子路径。
 
 ## 为什么这里不是 API 镜像
 
@@ -30,7 +30,7 @@ pangea-design-skill 为 arco 做了 60+ 份组件 API 零漂移镜像，因为 a
 
 > ⚠️ Base UI 与 Radix 的 API 不兼容。参考任何 shadcn 教程/代码片段前先确认它基于哪个底层，Radix 版本的写法不能直接用。
 
-## 可用组件（21 个）
+## 可用组件（27 个）
 
 | 组件 | 文件 | 本项目主要用途 |
 |---|---|---|
@@ -39,10 +39,14 @@ pangea-design-skill 为 arco 做了 60+ 份组件 API 零漂移镜像，因为 a
 | Button | `button.tsx` | 全局按钮。官方 variant 无法表达选中后悬停、展开时均保持同色的状态，因此仅扩展 `variant="selected"`，用于筛选标签和分类按钮。 |
 | Calendar | `calendar.tsx` | 澄清表单的日期范围选择（配合 Popover） |
 | Checkbox | `checkbox.tsx` | 澄清表单多选字段 |
+| Collapsible | `collapsible.tsx` | 项目环境分组的展开与收起 |
 | Dialog | `dialog.tsx` | 重命名对话框、点踩反馈弹窗 |
 | DropdownMenu | `dropdown-menu.tsx` | 输入区添加菜单、消息更多操作、侧栏对话更多菜单 |
+| Empty | `empty.tsx` | 空项目与搜索无结果提示 |
 | Field | `field.tsx` | 澄清表单字段容器 |
 | Input | `input.tsx` | 澄清表单文本字段 |
+| InputGroup | `input-group.tsx` | 搜索框与前后缀 |
+| Kbd | `kbd.tsx` | 快捷键提示 |
 | Label | `label.tsx` | 表单标签 |
 | Popover | `popover.tsx` | 日期选择容器 |
 | RadioGroup | `radio-group.tsx` | 澄清表单单选字段 |
@@ -54,6 +58,8 @@ pangea-design-skill 为 arco 做了 60+ 份组件 API 零漂移镜像，因为 a
 | Spinner | `spinner.tsx` | 执行中状态 |
 | Switch | `switch.tsx` | 开关 |
 | Textarea | `textarea.tsx` | 澄清表单多行文本 |
+| Toggle | `toggle.tsx` | 可切换的单项按钮 |
+| ToggleGroup | `toggle-group.tsx` | 网格与列表视图切换 |
 | Tooltip | `tooltip.tsx` | 纯图标按钮的可访问提示（[无障碍要求](../design.md#53-无障碍与包容性)） |
 
 ## 按需添加新基础件

@@ -1,41 +1,14 @@
 import { ArrowUpRight } from "lucide-react"
-import { useLayoutEffect, useRef, useState } from "react"
+import { MetricGrid } from "@/components/layout/MetricGrid"
 import { Link } from "react-router-dom"
 import { PageHeader } from "@/components/layout/PageHeader"
-import { IconButton } from "@/components/icon-button"
+import { clickableCard, stretchedAction } from "@/components/layout/CardInteraction"
 import { Badge } from "@/components/ui/badge"
 import { Card, CardContent, CardDescription, CardHeader } from "@/components/ui/card"
 import { cn } from "@/lib/utils"
 import { metrics } from "./data"
 
-// This is the minimum card width needed to keep the value and badge on one line.
-const MIN_CARD_WIDTH = 220
-const GRID_GAP = 16
-const COLUMN_CLASSES = { 1: "grid-cols-1", 2: "grid-cols-2", 4: "grid-cols-4" }
-
-function getColumnCount(width: number): keyof typeof COLUMN_CLASSES {
-  if (width >= 4 * MIN_CARD_WIDTH + 3 * GRID_GAP) return 4
-  if (width >= 2 * MIN_CARD_WIDTH + GRID_GAP) return 2
-  return 1
-}
-
 export function KpiCards() {
-  const gridRef = useRef<HTMLDivElement>(null)
-  const [columnCount, setColumnCount] = useState<keyof typeof COLUMN_CLASSES>(4)
-
-  useLayoutEffect(() => {
-    const grid = gridRef.current
-    if (!grid) return
-
-    setColumnCount(getColumnCount(grid.getBoundingClientRect().width))
-
-    const observer = new ResizeObserver(([entry]) => {
-      setColumnCount(getColumnCount(entry.contentRect.width))
-    })
-    observer.observe(grid)
-    return () => observer.disconnect()
-  }, [])
-
   return (
     <section className="space-y-5" aria-labelledby="dashboard-overview">
       <PageHeader
@@ -44,14 +17,18 @@ export function KpiCards() {
         description="跟踪项目预算、交付进度和任务完成情况。数据为模拟数据。"
       />
 
-      <div ref={gridRef} className={cn("grid gap-4", COLUMN_CLASSES[columnCount])}>
+      <MetricGrid>
         {metrics.map(({ label, value, change, previous, rising, improved }) => {
           const direction = rising ? "上升" : "下降"
           return (
-            <Card key={label} className="gap-4 py-0 shadow-none">
+            <Card key={label} className={cn(clickableCard, "gap-4 py-0")}>
               <CardHeader className="flex items-center justify-between px-4 pt-3">
-                <CardDescription>{label}</CardDescription>
-                <IconButton variant="ghost" size="icon-sm" className="-mr-1" label="查看项目列表" nativeButton={false} render={<Link role="link" to="/examples/list" />}><ArrowUpRight aria-hidden="true" /></IconButton>
+                <CardDescription>
+                  <Link to="/examples/list" className={stretchedAction}>
+                    {label}<span className="sr-only">，查看项目列表</span>
+                  </Link>
+                </CardDescription>
+                <ArrowUpRight aria-hidden="true" className="size-4 text-muted-foreground" />
               </CardHeader>
               <CardContent className="space-y-2 px-4 pb-4">
                 <div className="flex flex-wrap items-center gap-2">
@@ -71,7 +48,7 @@ export function KpiCards() {
             </Card>
           )
         })}
-      </div>
+      </MetricGrid>
     </section>
   )
 }

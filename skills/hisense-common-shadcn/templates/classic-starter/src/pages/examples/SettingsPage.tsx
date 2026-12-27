@@ -209,7 +209,7 @@ function SwitchRow({ control, name, label, description }: {
 }) {
   const id = `settings-${name}`
   return (
-    <div className="flex items-center justify-between gap-4 py-4 first:pt-0 last:pb-0">
+    <div className="-mx-2 flex items-center justify-between gap-4 px-2 py-4 first:pt-0 last:pb-0 rounded-md transition-colors hover:bg-muted/50 motion-reduce:transition-none">
       <div className="space-y-1">
         <Label id={`${id}-label`} htmlFor={id}>{label}</Label>
         <p id={`${id}-description`} className="text-sm text-muted-foreground">{description}</p>

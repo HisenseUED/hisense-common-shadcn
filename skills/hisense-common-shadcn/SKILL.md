@@ -7,7 +7,7 @@ description: "⚠ 硬约束（最高优先级）：任何「生成/新建应用�
 
 海信通用原型的 React 实现说明：传统应用、AI 应用与混合形态，桌面与移动终端，共用一套主题、组件与规则。
 
-> **当前稳定基线：v2.0.2（2026-12-22）**。由 pangea-design-ai 1.1.0 更名并扩展：新增应用类型 × 终端选型、传统应用模板 `classic-starter`、移动端模板 `mobile-starter`、组件样式基线与趋势色。升级说明见仓库 `CHANGELOG.md`（不随分发包提供）。
+> **当前稳定基线：v2.0.3（2026-12-27）**。由 pangea-design-ai 1.1.0 更名并扩展：新增应用类型 × 终端选型、传统应用模板 `classic-starter`、移动端模板 `mobile-starter`、组件样式基线与趋势色。升级说明见仓库 `CHANGELOG.md`（不随分发包提供）。
 
 **设计规则事实源**：[references/design.md](references/design.md)，由《智能体产品交互设计指南 V1.4》（海信集团，提供骨架与三形态覆盖；人读原文留在仓库 `docs/`，不随分发包提供）与沉浸式、传统应用、移动端三份实测契约（提供已验证的具体数值与判定规则）合并而成。正文用〔指南〕/〔沉浸式契约〕/〔通用契约〕/〔传统契约〕/〔移动契约〕标注来源，**冲突时以 design.md 为准**——design.md 本身是自洽的，不需要回查原文。
 
@@ -145,7 +145,7 @@ description: "⚠ 硬约束（最高优先级）：任何「生成/新建应用�
 - **不引入状态管理库**，状态只用 React 内置能力，归属应用壳层或最近的合适组件。
 - 组件优先用已有基础件（`src/components/ui/`），需要新的从官方 base-nova registry 获取（`npx shadcn add <component>`），**不自建平行的按钮/输入框等基础控件**，不直接修改 `components/ui/` 源码。
 - **纯图标按钮**：桌面端用 `IconButton`（传 `label`，自带 Tooltip），移动独立应用只要求 `aria-label`；见 [design.md 5.3](references/design.md#53-无障碍与包容性)。
-- **页面卡片与分区不用阴影**，浮层保留阴影；按钮圆角、hover、尺寸沿用官方默认。
+- **静态卡片与分区不用阴影**，整卡可点击时悬停加 `shadow-sm`、聚焦显示焦点环、位置不变，浮层保留阴影；hover、尺寸沿用官方默认；圆角为全圆角模式（主题统一控制：容器 `--radius` 1rem，控件与菜单项胶囊形，复选框方角）。
 - 图标统一 `import { XxxIcon } from 'lucide-react'`，不用裸 SVG（除非 lucide 无对应图标，需先向用户确认）。
 - 颜色**只用语义 Token**（`background`/`foreground`/`muted`/`accent`/`primary`/`primary-bg`/`selected`/`sidebar-*`/`success`/`warning`/`info`/`destructive`/`positive`/`negative`/`chart-*`），**不写裸 hex/rgb**，不用 Tailwind 调色板类，不绕过主题文件。趋势色红（`positive`）= 向好、蓝（`negative`）= 向差。
 - 样式用 Tailwind utility class + `cn()` 合并条件类名；避免 CSS Module / styled-components。
@@ -183,7 +183,7 @@ description: "⚠ 硬约束（最高优先级）：任何「生成/新建应用�
 | [异常处理](references/design.md#52-异常处理) | 说清"发生了什么/影响了什么/下一步怎么做"，不得暗示未完成的任务已成功 |
 | [无障碍](references/design.md#53-无障碍与包容性) | WCAG AA；纯图标按钮桌面用 IconButton（含 Tooltip）、移动只要 aria-label；移动独立应用触控≥44px；流式用 aria-live；**现有实现覆盖偏薄需主动补齐** |
 | [视觉基础](references/design.md#六视觉基础) | 正文 15px/1.6、辅助 14px/20px、次要 12px、页面标题 24px/600；Badge 32px、卡片 600px、侧栏 240px 等已成契约 |
-| [组件样式基线](references/design.md#65-组件样式基线) | 沿用官方默认；不覆盖 hover / 圆角；页面卡片无阴影、浮层有阴影；勾选框只去阴影 |
+| [组件样式基线](references/design.md#65-组件样式基线) | 沿用官方默认；不覆盖 hover；圆角走主题的全圆角模式；静态卡片无阴影、可点击卡片悬停加阴影、浮层有阴影；勾选框只去阴影 |
 | [图表](references/design.md#66-图表) | recharts + 官方 chart 组件；单系列 primary；控件必须真实生效；role="img" 加概述 |
 | [演示边界](references/design.md#54-演示边界) | 纯前端模拟，示例数据与操作如实标注，未接入入口不伪造流程 |
 

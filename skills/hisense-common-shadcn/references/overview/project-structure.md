@@ -64,7 +64,7 @@ user-invocable: false
 - **沉浸式**：场景改 `agent-layout/scenes.ts` 与 `conversation-data.ts`，面板内容改 `panel-data.ts`，产品身份/导航/欢迎页专家与推荐改 `app-config.ts`。同产物重复打开只切换 Tab，切换会话立即清面板。
 - **Copilot**：产品页（示例为 `src/pages/ContractReview.tsx`）提供 `workspace`、配置和场景；导航内容项的 `target` 通过 `routeArtifact(target)` 更新中央工作区，对话附件/产品块产物由 Copilot 壳层使用无 Tab 模态 `ArtifactPanel` 或 `ImageViewer` 专注展示，不增加右侧并排 Tab。辅助区状态使用 `sidebar | floating | collapsed`；桌面 sidebar 始终 400px 贴右停靠，floating 为 400×600。Header 固定为新对话、历史、模式菜单、关闭；收起后由产品级固定的 `collapsedMode` 选择顶部导航、浮动按钮或主工作区 Composer 入口；完整正文直接复用 `ConversationSection` 的 rich Flow/Composer。
 - **传统应用**：新增页面复制最接近的页型到 `src/pages/`，在 `main.tsx` 以 `lazy` 注册路由，在 `config/navigation.ts` 加菜单；子页面在所属菜单项的 `match` 登记。
-- **移动**：首页通过 `renderHome` 插槽提供；产品身份、专家与推荐改 `app-config.ts`；宿主预览用 `hostPreview.enabled` 开启（默认关闭）。
+- **移动**：默认启动新对话页，工作台首页通过 `renderHome` 插槽提供；产品身份、专家与推荐改 `app-config.ts`；宿主预览用 `hostPreview.enabled` 开启（默认关闭）。
 - `AppConfig` 只承载身份、导航与欢迎页专家/推荐；**场景、主题、面板容器与产品块继续以 TypeScript 扩展，不把业务能力吞入 `AppConfig`**。
 - 产品块的固定插槽在 assistant 正文/附件之后、续流程之前；renderer 接收 `ProductBlockContext.onAction`，未知类型由产品 renderer 记录开发期警告并安全跳过。沉浸式 local renderer 消费本地 `data`/rich context，Copilot/shared renderer 消费 `payload`/shared context；**同名 renderer API 不可互换**。
 

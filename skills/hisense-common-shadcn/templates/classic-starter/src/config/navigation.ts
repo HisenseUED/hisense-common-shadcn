@@ -1,4 +1,4 @@
-import { Clock, FileQuestion, LayoutDashboard, List, LogIn, Settings, ShieldX, SquarePen, type LucideIcon } from "lucide-react"
+import { FolderOpen, GraduationCap, Server, Clock, FileQuestion, LayoutDashboard, List, LogIn, Settings, ShieldX, SquarePen, type LucideIcon } from "lucide-react"
 import { matchPath } from "react-router-dom"
 
 export type NavItem = {
@@ -14,18 +14,25 @@ export type NavGroup = { label: string; items: NavItem[] }
 export const navigation: NavGroup[] = [
   {
     label: "概览",
-    items: [{ to: "/", label: "仪表板", icon: LayoutDashboard }],
+    items: [
+      { to: "/", label: "仪表板", icon: LayoutDashboard },
+      { to: "/examples/training", label: "培训看板", icon: GraduationCap },
+    ],
   },
   {
     label: "项目管理",
     items: [
       { to: "/examples/list", label: "项目列表", icon: List, match: ["/examples/projects/:id"] },
       { to: "/examples/form", label: "新建项目", icon: SquarePen },
+      { to: "/examples/files", label: "文件管理", icon: FolderOpen },
     ],
   },
   {
     label: "系统",
-    items: [{ to: "/examples/settings", label: "系统设置", icon: Settings }],
+    items: [
+      { to: "/examples/operations", label: "系统运维", icon: Server },
+      { to: "/examples/settings", label: "系统设置", icon: Settings },
+    ],
   },
   {
     label: "页面状态",
