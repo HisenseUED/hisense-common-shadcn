@@ -1,4 +1,4 @@
-import { FolderOpen, GraduationCap, Server, Clock, FileQuestion, LayoutDashboard, List, LogIn, Settings, ShieldX, SquarePen, type LucideIcon } from "lucide-react"
+import { CircleCheck, CircleX, ClipboardList, Clock, FileQuestion, FileText, FolderOpen, GraduationCap, LayoutDashboard, List, Server, Settings, ShieldX, SquarePen, type LucideIcon } from "lucide-react"
 import { matchPath } from "react-router-dom"
 
 export type NavItem = {
@@ -20,31 +20,43 @@ export const navigation: NavGroup[] = [
     ],
   },
   {
-    label: "项目管理",
+    label: "列表页",
     items: [
-      { to: "/examples/list", label: "项目列表", icon: List, match: ["/examples/projects/:id"] },
-      { to: "/examples/form", label: "新建项目", icon: SquarePen },
+      { to: "/examples/list", label: "基础列表页", icon: List },
       { to: "/examples/files", label: "文件管理", icon: FolderOpen },
+      { to: "/examples/operations", label: "系统运维", icon: Server },
     ],
   },
   {
-    label: "系统",
+    label: "表单页",
     items: [
-      { to: "/examples/operations", label: "系统运维", icon: Server },
+      { to: "/examples/form", label: "新建项目", icon: SquarePen },
+      { to: "/examples/basic-form", label: "基础表单", icon: ClipboardList },
       { to: "/examples/settings", label: "系统设置", icon: Settings },
     ],
   },
   {
-    label: "页面状态",
+    label: "详情页",
     items: [
-      { to: "/login", label: "登录页", icon: LogIn },
+      { to: "/examples/projects/P-104", label: "项目详情", icon: FileText, match: ["/examples/projects/:id"] },
+    ],
+  },
+  {
+    label: "结果页",
+    items: [
+      { to: "/result/success", label: "操作成功", icon: CircleCheck },
+      { to: "/result/failure", label: "操作失败", icon: CircleX },
+    ],
+  },
+  {
+    label: "异常页",
+    items: [
       { to: "/status/forbidden", label: "无权限", icon: ShieldX },
-      { to: "/status/coming-soon", label: "即将上线", icon: Clock },
       { to: "/status/not-found", label: "页面不存在", icon: FileQuestion },
+      { to: "/status/coming-soon", label: "即将上线", icon: Clock },
     ],
   },
 ]
-
 export function isActive(item: NavItem, pathname: string, search: string) {
   // The form doubles as the edit page; editing belongs to the project list.
   if (item.to === "/examples/form" && new URLSearchParams(search).has("project")) return false
@@ -58,9 +70,11 @@ export function getBreadcrumbs(pathname: string, search: string): Crumb[] {
   for (const group of navigation) {
     for (const item of group.items) {
       if (!isActive(item, pathname, search)) continue
-      if (pathname === item.to) return [{ label: group.label }, { label: item.label }]
-      const child = pathname.startsWith("/examples/projects/") ? "项目详情" : "编辑项目"
-      return [{ label: group.label }, { label: item.label, to: item.to }, { label: child }]
+      // Detail pages for any record share one menu item and one breadcrumb.
+      if (pathname === item.to || item.match?.some((pattern) => matchPath({ path: pattern, end: true }, pathname))) {
+        return [{ label: group.label }, { label: item.label }]
+      }
+      return [{ label: group.label }, { label: item.label, to: item.to }, { label: "编辑项目" }]
     }
   }
   return [{ label: "页面不存在" }]

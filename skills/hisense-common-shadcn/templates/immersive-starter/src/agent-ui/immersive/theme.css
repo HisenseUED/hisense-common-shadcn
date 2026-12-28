@@ -4,6 +4,9 @@
 @import "./typeset.css";
 
 @custom-variant dark (&:is(.dark *));
+/* 官方 base-nova 组件用 data-horizontal / data-vertical；当前 Base UI 部分组件只输出 data-orientation，两种都匹配。 */
+@custom-variant data-horizontal (&:is([data-horizontal], [data-orientation="horizontal"]));
+@custom-variant data-vertical (&:is([data-vertical], [data-orientation="vertical"]));
 /* 可选的全圆角模式：<html data-radius="full"> 开启。业务组件里自定义圆角的单行元素用 radius-full:rounded-full。 */
 @custom-variant radius-full (&:where([data-radius="full"] *));
 
@@ -205,4 +208,22 @@
     [data-slot="select-item"]
   ):is([class~="rounded-lg"], [class~="rounded-md"], [class*="rounded-[min(var(--radius-md)"]):not(.flex-col, [data-shape="card"]) {
   border-radius: 9999px;
+}
+
+/* 官方 base-nova Checkbox 只处理全选；Base UI 1.7 在半选时给 Root 和 Indicator
+   都输出 data-indeterminate。沿用全选配色，用横线代替默认对勾。 */
+[data-slot="checkbox"][data-indeterminate] {
+  border-color: var(--color-primary);
+  background-color: var(--color-primary);
+  color: var(--color-primary-foreground);
+}
+[data-slot="checkbox-indicator"][data-indeterminate] svg {
+  display: none;
+}
+[data-slot="checkbox-indicator"][data-indeterminate]::before {
+  content: "";
+  width: 8px;
+  height: 2px;
+  background-color: currentColor;
+  border-radius: 1px;
 }

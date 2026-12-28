@@ -2,6 +2,7 @@ import { ArrowUpRight } from "lucide-react"
 import { MetricGrid } from "@/components/layout/MetricGrid"
 import { Link } from "react-router-dom"
 import { PageHeader } from "@/components/layout/PageHeader"
+import { IconButton } from "@/components/icon-button"
 import { clickableCard, stretchedAction } from "@/components/layout/CardInteraction"
 import { Badge } from "@/components/ui/badge"
 import { Card, CardContent, CardDescription, CardHeader } from "@/components/ui/card"
@@ -28,7 +29,10 @@ export function KpiCards() {
                     {label}<span className="sr-only">，查看项目列表</span>
                   </Link>
                 </CardDescription>
-                <ArrowUpRight aria-hidden="true" className="size-4 text-muted-foreground" />
+                {/* Raised above the stretched link so the tooltip can show; keyboard focus stays on the link. */}
+                <IconButton variant="ghost" size="icon-sm" className="relative z-10 -mr-1" label="查看项目列表" tabIndex={-1} nativeButton={false} render={<Link role="link" to="/examples/list" />}>
+                  <ArrowUpRight aria-hidden="true" />
+                </IconButton>
               </CardHeader>
               <CardContent className="space-y-2 px-4 pb-4">
                 <div className="flex flex-wrap items-center gap-2">

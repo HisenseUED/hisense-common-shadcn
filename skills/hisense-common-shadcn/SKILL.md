@@ -7,7 +7,7 @@ description: "⚠ 硬约束（最高优先级）：任何「生成/新建应用�
 
 海信通用原型的 React 实现说明：传统应用、AI 应用与混合形态，桌面与移动终端，共用一套主题、组件与规则。
 
-> **当前稳定基线：v2.0.6（2026-12-27）**。由 pangea-design-ai 1.1.0 更名并扩展：新增应用类型 × 终端选型、传统应用模板 `classic-starter`、移动端模板 `mobile-starter`、组件样式基线与趋势色。升级说明见仓库 `CHANGELOG.md`（不随分发包提供）。
+> **当前稳定基线：v2.0.7（2026-12-28）**。由 pangea-design-ai 1.1.0 更名并扩展：新增应用类型 × 终端选型、传统应用模板 `classic-starter`、移动端模板 `mobile-starter`、组件样式基线与趋势色。升级说明见仓库 `CHANGELOG.md`（不随分发包提供）。
 
 **设计规则事实源**：[references/design.md](references/design.md)，由《智能体产品交互设计指南 V1.4》（海信集团，提供骨架与三形态覆盖；人读原文留在仓库 `docs/`，不随分发包提供）与沉浸式、传统应用、移动端三份实测契约（提供已验证的具体数值与判定规则）合并而成。正文用〔指南〕/〔沉浸式契约〕/〔通用契约〕/〔传统契约〕/〔移动契约〕标注来源，**冲突时以 design.md 为准**——design.md 本身是自洽的，不需要回查原文。
 
@@ -21,7 +21,7 @@ description: "⚠ 硬约束（最高优先级）：任何「生成/新建应用�
 |---|---|---|
 | **新建/生成一个应用界面**（任何类型） | 本文件的三道门 + [requirement-intake.md](references/overview/requirement-intake.md)（阶段一）→ 确认后读 [project-structure.md](references/overview/project-structure.md#你在哪里工作先读这节) | 交付前过 [quality-gates.md](references/overview/quality-gates.md) |
 | 同一产品组合完整对话、业务页面与专业子应用 | [design.md 2.1.1](references/design.md#211-产品组合模式) + [composite-workbench.md](references/patterns/composite-workbench.md)；需求阶段仍先过三道门 | [requirement-intake.md](references/overview/requirement-intake.md)、[quality-gates.md 的组合验收](references/overview/quality-gates.md#gc--组合式智能工作台条件验收) |
-| 传统应用：仪表板、列表、详情、表单、设置、登录、状态页 | [classic-shell.md](references/patterns/classic-shell.md) | [design.md 6.5、6.6](references/design.md#65-组件样式基线)、[GT 验收](references/overview/quality-gates.md#gt--传统应用条件验收) |
+| 传统应用：仪表板、列表、详情、表单、设置、结果页、异常页 | [classic-shell.md](references/patterns/classic-shell.md) | [design.md 6.5、6.6](references/design.md#65-组件样式基线)、[GT 验收](references/overview/quality-gates.md#gt--传统应用条件验收) |
 | 移动独立应用 | [mobile-shell.md](references/patterns/mobile-shell.md) | [GM 验收](references/overview/quality-gates.md#gm--移动端条件验收) |
 | 改配置：产品名/头像/侧栏/首屏推荐 | 模板的 `app-config.ts`（传统应用为 `src/config/`）注释 | — |
 | 写/改对话场景剧本 | [conversation-contracts.md](references/components/conversation/conversation-contracts.md)（含**审批轮写作规范**） | 相关层的 `components/` 文档 |
@@ -182,7 +182,7 @@ description: "⚠ 硬约束（最高优先级）：任何「生成/新建应用�
 | [风险分级](references/design.md#51-风险分级与人工接管) | 低（只读直接执行）/中（轻量确认）/高（强确认+完整审计），写操作不得静默执行 |
 | [异常处理](references/design.md#52-异常处理) | 说清"发生了什么/影响了什么/下一步怎么做"，不得暗示未完成的任务已成功 |
 | [无障碍](references/design.md#53-无障碍与包容性) | WCAG AA；纯图标按钮桌面用 IconButton（含 Tooltip）、移动只要 aria-label；移动独立应用触控≥44px；流式用 aria-live；**现有实现覆盖偏薄需主动补齐** |
-| [视觉基础](references/design.md#六视觉基础) | 正文 15px/1.6、辅助 14px/20px、次要 12px、页面标题 24px/600；Badge 32px、卡片 600px、侧栏 240px 等已成契约 |
+| [视觉基础](references/design.md#六视觉基础) | 正文 15px/1.6、辅助 14px/20px、次要 12px、页面标题 20px/600、传统应用内容区不限最大宽度；Badge 32px、卡片 600px、侧栏 240px 等已成契约 |
 | [组件样式基线](references/design.md#65-组件样式基线) | 沿用官方默认；不覆盖 hover；控件胶囊形走主题；静态卡片无阴影、可点击卡片悬停加阴影、浮层有阴影；勾选框只去阴影 |
 | [图表](references/design.md#66-图表) | recharts + 官方 chart 组件；单系列 primary；控件必须真实生效；role="img" 加概述 |
 | [演示边界](references/design.md#54-演示边界) | 纯前端模拟，示例数据与操作如实标注，未接入入口不伪造流程 |
@@ -226,7 +226,7 @@ description: "⚠ 硬约束（最高优先级）：任何「生成/新建应用�
 | 沉浸式 Agent | [immersive-shell.md](references/patterns/immersive-shell.md) | 左菜单（可选）+ 中对话流 + 右产物面板 |
 | 助手式 Copilot | [copilot-shell.md](references/patterns/copilot-shell.md) | 左资源区 + 中主工作区 + 右对话辅助区（或浮窗/抽屉） |
 | 组合式智能工作台 | [composite-workbench.md](references/patterns/composite-workbench.md) | 混合形态：业务 GUI 与完整对话承接同一任务 |
-| 传统应用 | [classic-shell.md](references/patterns/classic-shell.md) | sidebar-01 外壳 + 仪表板、复杂列表、详情、表单、设置、登录、状态页 |
+| 传统应用 | [classic-shell.md](references/patterns/classic-shell.md) | sidebar-01 外壳 + 仪表板、基础列表页、详情、表单、设置、结果页、异常页（登录用企业 SSO，不提供模板） |
 | 移动独立应用 | [mobile-shell.md](references/patterns/mobile-shell.md) | 402 基准缩放、触屏交互、逐层返回、移动 Composer、可选飞书宿主预览 |
 
 ### 机读索引

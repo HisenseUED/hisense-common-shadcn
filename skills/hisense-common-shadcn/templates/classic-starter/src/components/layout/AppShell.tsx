@@ -3,6 +3,7 @@ import { PanelLeft } from "lucide-react"
 import { Link, Outlet, useLocation } from "react-router-dom"
 import { IconButton } from "@/components/icon-button"
 import { AppSidebar } from "@/components/layout/AppSidebar"
+import { DemoSettingsProvider, DemoSettingsTrigger } from "@/components/layout/DemoSettings"
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb"
 import { Separator } from "@/components/ui/separator"
 import { SidebarInset, SidebarProvider, useSidebar } from "@/components/ui/sidebar"
@@ -28,11 +29,12 @@ export function AppShell() {
 
   return (
     <SidebarProvider style={{ "--sidebar-width": "220px" } as CSSProperties}>
+      <DemoSettingsProvider>
       <AppSidebar />
       <SidebarInset className="min-w-0 md:peer-data-[variant=inset]:m-0 md:peer-data-[variant=inset]:peer-data-[state=collapsed]:ml-0 md:peer-data-[variant=inset]:peer-data-[state=collapsed]:rounded-l-none md:peer-data-[variant=inset]:peer-data-[state=collapsed]:border-l-0 md:peer-data-[variant=inset]:rounded-l-lg md:peer-data-[variant=inset]:rounded-r-none md:peer-data-[variant=inset]:border md:peer-data-[variant=inset]:border-r-0 md:peer-data-[variant=inset]:shadow-none md:peer-data-[variant=inset]:h-svh md:peer-data-[variant=inset]:overflow-hidden">
         <header className="sticky top-0 z-10 flex h-12 shrink-0 items-center gap-2 border-b bg-background px-4">
           <SidebarToggle />
-          <Separator orientation="vertical" className="mr-2 self-center data-[orientation=vertical]:h-4" />
+          <Separator orientation="vertical" className="mr-2 data-vertical:h-4 data-vertical:self-center" />
           <Breadcrumb>
             <BreadcrumbList>
               {crumbs.map((crumb, index) => {
@@ -56,15 +58,19 @@ export function AppShell() {
               })}
             </BreadcrumbList>
           </Breadcrumb>
+          <div className="ml-auto flex items-center gap-1">
+            <DemoSettingsTrigger />
+          </div>
         </header>
         <div ref={scroller} className="flex min-h-0 flex-1 flex-col md:overflow-y-auto">
-          <div ref={content} tabIndex={-1} className="mx-auto w-full max-w-7xl flex-1 px-4 py-4 outline-none md:p-6">
+          <div ref={content} tabIndex={-1} className="w-full flex-1 px-4 py-4 outline-none md:p-6 md:has-[[data-page-fill]]:flex md:has-[[data-page-fill]]:min-h-0 md:has-[[data-page-fill]]:flex-col">
             <Suspense fallback={<PageSkeleton />}>
               <Outlet />
             </Suspense>
           </div>
         </div>
       </SidebarInset>
+      </DemoSettingsProvider>
     </SidebarProvider>
   )
 }

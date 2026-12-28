@@ -10,6 +10,7 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { PageHeader } from "@/components/layout/PageHeader"
+import { RequiredMark } from "@/components/layout/RequiredMark"
 import { findProject, type Project } from "./projects"
 
 const schema = z.object({
@@ -41,27 +42,27 @@ function ProjectForm({ project, cancelTo }: { project?: Project; cancelTo: strin
   }
 
   return (
-    <div className="max-w-2xl space-y-6">
-      <PageHeader title={project ? "编辑项目" : "新建项目"} description="填写项目名称与联系人邮箱。提交使用模拟数据。" />
+    <div className="space-y-6">
+      <PageHeader title={project ? "编辑项目" : "新建项目"} description="填写项目名称与联系人邮箱。带 * 的为必填项，提交使用模拟数据。" />
       <Card className="py-0 shadow-none">
         <CardContent className="p-5 md:p-6">
-          <form noValidate onSubmit={handleSubmit(submit)} aria-busy={isSubmitting} className="space-y-6">
+          <form noValidate onSubmit={handleSubmit(submit)} aria-busy={isSubmitting} className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
             <div className="space-y-2">
-              <Label htmlFor="project-name">项目名称（必填）</Label>
+              <Label htmlFor="project-name"><span>项目名称<RequiredMark /></span></Label>
               <Input id="project-name" placeholder="例如，客户服务工作台" required aria-invalid={!!errors.name} aria-describedby={errors.name ? "name-error" : undefined} {...register("name")} />
               {errors.name && <p id="name-error" role="alert" className="text-sm font-medium text-destructive">{errors.name.message}</p>}
             </div>
             <div className="space-y-2">
-              <Label htmlFor="project-email">联系人邮箱（必填）</Label>
+              <Label htmlFor="project-email"><span>联系人邮箱<RequiredMark /></span></Label>
               <Input id="project-email" type="email" autoComplete="email" placeholder="name@example.com" required aria-invalid={!!errors.email} aria-describedby={errors.email ? "email-error" : undefined} {...register("email")} />
               {errors.email && <p id="email-error" role="alert" className="text-sm font-medium text-destructive">{errors.email.message}</p>}
             </div>
-            <div className="space-y-2">
-              <Label htmlFor="project-description">项目说明（选填）</Label>
+            <div className="space-y-2 sm:col-span-2">
+              <Label htmlFor="project-description">项目说明</Label>
               <Textarea id="project-description" rows={4} placeholder="简要描述项目目标" aria-invalid={!!errors.description} aria-describedby={errors.description ? "description-error" : undefined} {...register("description")} />
               {errors.description && <p id="description-error" role="alert" className="text-sm font-medium text-destructive">{errors.description.message}</p>}
             </div>
-            <div className="flex flex-wrap gap-3">
+            <div className="col-span-full flex flex-wrap gap-3">
               <Button type="submit" disabled={isSubmitting}>
                 {isSubmitting && <LoaderCircle aria-hidden="true" className="motion-safe:animate-spin" />}
                 {isSubmitting ? "提交中…" : "提交项目"}

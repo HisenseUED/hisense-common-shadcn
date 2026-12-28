@@ -24,11 +24,12 @@ npm run gate
 | 培训看板 | `#/examples/training` |
 | 系统运维 | `#/examples/operations` |
 | 文件管理 | `#/examples/files` |
-| 复杂列表 | `#/examples/list`，附加 `?state=empty`、`?state=loading` 或 `?state=error` 查看演示状态 |
+| 基础列表页 | `#/examples/list`，附加 `?state=empty`、`?state=loading` 或 `?state=error` 查看演示状态 |
 | 项目详情 | `#/examples/projects/P-104` |
 | 新建或编辑项目 | `#/examples/form` 或 `#/examples/form?project=P-104` |
+| 基础表单 | `#/examples/basic-form` |
+| 结果页 | `#/result/success`、`#/result/failure` |
 | 设置 | `#/examples/settings` |
-| 登录 | `#/login` |
 | 无权限、即将上线、404 | `#/status/forbidden`、`#/status/coming-soon`、任意未匹配路由 |
 
 示例数据与演示操作均在前端。修改应用名称与导航时，查看 `src/config/app.ts` 和 `src/config/navigation.ts`。主题来自 `src/theme.css`，在根元素添加 `dark` 类可查看暗色主题。

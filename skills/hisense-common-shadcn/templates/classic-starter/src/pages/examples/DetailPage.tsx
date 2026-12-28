@@ -21,7 +21,7 @@ export function DetailPage() {
         <div role="status" className="flex justify-center">
           <PageHeader title="项目不存在" description="项目可能已被删除，或链接中的编号有误。" />
         </div>
-        <Button variant="outline" nativeButton={false} render={<Link role="link" to="/examples/list" />}>返回项目列表</Button>
+        <Button variant="outline" nativeButton={false} render={<Link role="link" to="/examples/list" />}>返回列表</Button>
       </div>
     )
   }
@@ -55,7 +55,7 @@ function ProjectDetail({ project }: { project: Project }) {
 
   return (
     <div className="space-y-6">
-      <Button variant="ghost" size="sm" className="-ml-3" nativeButton={false} render={<Link role="link" to="/examples/list" />}><ChevronLeft aria-hidden="true" />返回项目列表</Button>
+      <Button variant="ghost" size="sm" className="-ml-3" nativeButton={false} render={<Link role="link" to="/examples/list" />}><ChevronLeft aria-hidden="true" />返回列表</Button>
       <PageHeader
         title={project.name}
         actions={(

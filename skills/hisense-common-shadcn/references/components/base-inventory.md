@@ -39,6 +39,7 @@ pangea-design-skill 为 arco 做了 60+ 份组件 API 零漂移镜像，因为 a
 | Button | `button.tsx` | 全局按钮。官方 variant 无法表达选中后悬停、展开时均保持同色的状态，因此仅扩展 `variant="selected"`，用于筛选标签和分类按钮。 |
 | Calendar | `calendar.tsx` | 澄清表单的日期范围选择（配合 Popover） |
 | Checkbox | `checkbox.tsx` | 澄清表单多选字段 |
+| Combobox | `combobox.tsx` | 可输入搜索的下拉选择（基础表单的技术框架） |
 | Collapsible | `collapsible.tsx` | 项目环境分组的展开与收起 |
 | Dialog | `dialog.tsx` | 重命名对话框、点踩反馈弹窗 |
 | DropdownMenu | `dropdown-menu.tsx` | 输入区添加菜单、消息更多操作、侧栏对话更多菜单 |
@@ -50,10 +51,11 @@ pangea-design-skill 为 arco 做了 60+ 份组件 API 零漂移镜像，因为 a
 | Label | `label.tsx` | 表单标签 |
 | Popover | `popover.tsx` | 日期选择容器 |
 | RadioGroup | `radio-group.tsx` | 澄清表单单选字段 |
-| Separator | `separator.tsx` | 菜单分组分隔、操作栏分隔 |
+| Separator | `separator.tsx` | 菜单分组分隔、操作栏分隔。官方类名用 `data-horizontal:` / `data-vertical:`，当前 Base UI 只输出 `data-orientation`，主题用同名 `@custom-variant` 让两种都生效（Slider、Tabs、ToggleGroup 同理） |
 | Sheet | `sheet.tsx` | 移动端侧栏抽屉 |
 | Sidebar | `sidebar.tsx` | 侧栏骨架（shadcn Sidebar） |
 | Skeleton | `skeleton.tsx` | 加载占位 |
+| Slider | `slider.tsx` | 数值滑块（基础表单的评分） |
 | Sonner | `sonner.tsx` | Toast 容器 |
 | Spinner | `spinner.tsx` | 执行中状态 |
 | Switch | `switch.tsx` | 开关 |

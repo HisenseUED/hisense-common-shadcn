@@ -2,6 +2,7 @@ import { ArrowRight, BookOpenCheck, Info, Megaphone, Plus } from "lucide-react"
 import { toast } from "sonner"
 import { MetricGrid } from "@/components/layout/MetricGrid"
 import { PageHeader } from "@/components/layout/PageHeader"
+import { IconButton } from "@/components/icon-button"
 import { clickableCard, stretchedAction } from "@/components/layout/CardInteraction"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -69,7 +70,10 @@ export default function TrainingPage() {
                   {label}<span className="sr-only">统计说明</span>
                 </button>
               </CardTitle>
-              <Info aria-hidden="true" className="size-4 text-muted-foreground" />
+              {/* Raised above the stretched button so the tooltip can show; keyboard focus stays on the title. */}
+              <IconButton variant="ghost" size="icon-sm" className="relative z-10 -mr-1" label="统计说明" tabIndex={-1} onClick={() => toast(`${label} · ${note}`)}>
+                <Info aria-hidden="true" />
+              </IconButton>
             </CardHeader>
             <CardContent>
               <div className="flex items-center gap-2">

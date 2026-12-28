@@ -5,6 +5,7 @@ import { Controller, useForm } from "react-hook-form"
 import { toast } from "sonner"
 import { z } from "zod/v4"
 import { PageHeader } from "@/components/layout/PageHeader"
+import { RequiredMark } from "@/components/layout/RequiredMark"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
@@ -71,8 +72,8 @@ export function SettingsPage() {
   }
 
   return (
-    <div className="max-w-3xl space-y-6">
-      <PageHeader title="系统设置" description="管理个人资料、通知方式和账号安全。保存使用模拟数据。" />
+    <div className="space-y-6">
+      <PageHeader title="系统设置" description="管理个人资料、通知方式和账号安全。带 * 的为必填项，保存使用模拟数据。" />
       <form
         noValidate
         aria-busy={isSubmitting}
@@ -94,19 +95,19 @@ export function SettingsPage() {
                 <CardTitle>个人资料</CardTitle>
                 <CardDescription>这些信息会显示在项目成员列表中。</CardDescription>
               </CardHeader>
-              <CardContent className="grid gap-6 sm:grid-cols-2">
+              <CardContent className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
                 <div className="space-y-2">
-                  <Label htmlFor="settings-name">姓名（必填）</Label>
-                  <Input id="settings-name" autoComplete="name" aria-invalid={!!errors.name} aria-describedby={describedBy("name")} {...register("name")} />
+                  <Label htmlFor="settings-name"><span>姓名<RequiredMark /></span></Label>
+                  <Input id="settings-name" required autoComplete="name" aria-invalid={!!errors.name} aria-describedby={describedBy("name")} {...register("name")} />
                   {error("name")}
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="settings-email">邮箱（必填）</Label>
-                  <Input id="settings-email" type="email" autoComplete="email" aria-invalid={!!errors.email} aria-describedby={describedBy("email")} {...register("email")} />
+                  <Label htmlFor="settings-email"><span>邮箱<RequiredMark /></span></Label>
+                  <Input id="settings-email" required type="email" autoComplete="email" aria-invalid={!!errors.email} aria-describedby={describedBy("email")} {...register("email")} />
                   {error("email")}
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="settings-phone">手机号（选填）</Label>
+                  <Label htmlFor="settings-phone">手机号</Label>
                   <Input id="settings-phone" type="tel" inputMode="numeric" autoComplete="tel" placeholder="11 位手机号" aria-invalid={!!errors.phone} aria-describedby={describedBy("phone")} {...register("phone")} />
                   {error("phone")}
                 </div>
@@ -121,8 +122,8 @@ export function SettingsPage() {
                     </Select>
                   )} />
                 </div>
-                <div className="space-y-2 sm:col-span-2">
-                  <Label htmlFor="settings-bio">个人简介（选填）</Label>
+                <div className="col-span-full space-y-2">
+                  <Label htmlFor="settings-bio">个人简介</Label>
                   <Textarea id="settings-bio" rows={3} placeholder="介绍你的职责或擅长领域" aria-invalid={!!errors.bio} aria-describedby={describedBy("bio")} {...register("bio")} />
                   {error("bio")}
                 </div>
