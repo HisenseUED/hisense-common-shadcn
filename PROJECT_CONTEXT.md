@@ -184,3 +184,4 @@ git diff --check
 - **2026-12-27 — v2.0.6**：用户决定模板回归官方默认圆角，全圆角改为可选模式（默认关闭）。主题新增 `@custom-variant radius-full`，胶囊规则限定在 `[data-radius="full"]` 下；共享组件里自定义圆角的单行元素写 `原圆角 radius-full:rounded-full`。HiMate 双端在 `index.html` 开启 `data-radius="full"`。
 - **2026-12-28 — v2.0.7**：传统应用按页型分组，新增基础表单、成功与失败结果页和顶栏演示设置抽屉，移除登录页模板。基础列表页支持独立搜索、展开筛选、按所选导出和窄屏固定列。四套模板增加 Slider、Combobox，修复方向样式与复选框半选状态。
 - **2026-12-29 — v2.0.8**：传统应用统一顶栏标题、返回入口和页面操作。基础列表与详情共用项目编辑表单，超过高度上限时改用抽屉。统一筛选栏、表格与分页，四套模板的成功色改用 green。
+- **2026-12-29 — v2.0.8 发布**：提交 `7fcbd3f`，标签 `v2.0.8`，创建本仓库第一个 GitHub Release（附 `hisense-common-shadcn-v2.0.8.zip`，661 个文件，不含 `node_modules` / `.workbuddy` / `dist`）。发布前根目录与四套模板 gate、同步检查、classic 回归 94/94 通过；四套模板另从标签导出到仓库外 `npm ci` + `npm run gate` 均退出 0。远端此前已有 v2.0.7（`2c1ac69`），2.0.8 的代码在 `3debf8a` 已推送、版本号与 CHANGELOG 标头随本次提交补齐。HiMate 仍在 v2.0.6，未升级；experience-designer 已改用 v2.0.8（`42f955a`）。
