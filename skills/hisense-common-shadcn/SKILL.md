@@ -182,7 +182,7 @@ description: "⚠ 硬约束（最高优先级）：任何「生成/新建应用�
 | [风险分级](references/design.md#51-风险分级与人工接管) | 低（只读直接执行）/中（轻量确认）/高（强确认+完整审计），写操作不得静默执行 |
 | [异常处理](references/design.md#52-异常处理) | 说清"发生了什么/影响了什么/下一步怎么做"，不得暗示未完成的任务已成功 |
 | [无障碍](references/design.md#53-无障碍与包容性) | WCAG AA；纯图标按钮桌面用 IconButton（含 Tooltip）、移动只要 aria-label；移动独立应用触控≥44px；流式用 aria-live；**现有实现覆盖偏薄需主动补齐** |
-| [视觉基础](references/design.md#六视觉基础) | 正文 15px/1.6、辅助 14px/20px、次要 12px、页面标题 20px/600、传统应用内容区不限最大宽度；Badge 32px、卡片 600px、侧栏 240px 等已成契约 |
+| [视觉基础](references/design.md#六视觉基础) | 正文 15px/1.6、辅助 14px/20px、次要 12px、传统应用顶栏标题 16px/600、顶栏说明用问号 Tooltip、正文说明直接显示在标题下方、传统应用内容区不限最大宽度；Badge 32px、卡片 600px、侧栏 240px 等已成契约 |
 | [组件样式基线](references/design.md#65-组件样式基线) | 沿用官方默认；不覆盖 hover；控件胶囊形走主题；静态卡片无阴影、可点击卡片悬停加阴影、浮层有阴影；勾选框只去阴影 |
 | [图表](references/design.md#66-图表) | recharts + 官方 chart 组件；单系列 primary；控件必须真实生效；role="img" 加概述 |
 | [演示边界](references/design.md#54-演示边界) | 纯前端模拟，示例数据与操作如实标注，未接入入口不伪造流程 |
@@ -226,7 +226,7 @@ description: "⚠ 硬约束（最高优先级）：任何「生成/新建应用�
 | 沉浸式 Agent | [immersive-shell.md](references/patterns/immersive-shell.md) | 左菜单（可选）+ 中对话流 + 右产物面板 |
 | 助手式 Copilot | [copilot-shell.md](references/patterns/copilot-shell.md) | 左资源区 + 中主工作区 + 右对话辅助区（或浮窗/抽屉） |
 | 组合式智能工作台 | [composite-workbench.md](references/patterns/composite-workbench.md) | 混合形态：业务 GUI 与完整对话承接同一任务 |
-| 传统应用 | [classic-shell.md](references/patterns/classic-shell.md) | sidebar-01 外壳 + 仪表板、基础列表页、详情、表单、设置、结果页、异常页（登录用企业 SSO，不提供模板） |
+| 传统应用 | [classic-shell.md](references/patterns/classic-shell.md) | sidebar-01 外壳 + 仪表板、基础列表页（新建与编辑用对话框，超高时改用抽屉）、基础详情页（分割线分区、顶栏标题前返回、右侧操作）、表单、设置、结果页、异常页（登录用企业 SSO，不提供模板） |
 | 移动独立应用 | [mobile-shell.md](references/patterns/mobile-shell.md) | 402 基准缩放、触屏交互、逐层返回、移动 Composer、可选飞书宿主预览 |
 
 ### 机读索引

@@ -16,6 +16,6 @@ createRoot(document.getElementById("root")!).render(
         <App />
       </HashRouter>
     </TooltipProvider>
-    <Toaster theme="light" position="top-right" />
+    <Toaster theme="light" position="bottom-right" />
   </StrictMode>,
 )

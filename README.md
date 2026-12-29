@@ -19,7 +19,7 @@
 
 | 应用类型 / 形态 | 说明 | 模板 |
 |---|---|---|
-| **传统应用** | 业务后台、管理系统、数据看板：sidebar-01 外壳 + 仪表板、培训看板、系统运维、文件管理、复杂列表、详情、表单、设置、登录、状态页；窄屏响应式 | `templates/classic-starter/` |
+| **传统应用** | 业务后台、管理系统、数据看板：sidebar-01 外壳 + 仪表板、数据看板、系统运维、文件管理、基础列表、详情、表单、设置、结果页、异常页；窄屏响应式 | `templates/classic-starter/` |
 | **AI · 沉浸式 Agent** | 对话流为主工作区，左菜单 + 中对话流 + 右产物面板 | `templates/immersive-starter/` |
 | **AI · 助手式 Copilot** | AI 辅助主工作区，资源区 + 主工作区 + 对话辅助区；也作混合形态的宿主 | `templates/copilot-starter/` |
 | **AI · 嵌入式 Embedded** | 深度嵌入宿主界面的工具栏、卡片或菜单 | 按场景设计，不固化模板 |
@@ -27,7 +27,7 @@
 
 **组合式智能工作台（v1.1.0）**：产品可按页面／任务组合以上基础形态，由宿主衔接任务、会话、上下文与业务对象。当前提供[选型与装配参考](skills/hisense-common-shadcn/references/patterns/composite-workbench.md)、[公共 Section 输入／发送 API](skills/hisense-common-shadcn/references/components/conversation/conversation-section.md)及验收规则，不新增模板或整套任务迁移器。
 
-传统应用的静态卡片与分区只用边框。整卡可点击时提供标题链接或操作按钮，悬停加 `shadow-sm` 且不位移，键盘聚焦显示焦点环。表格数据行和列表项悬停使用 `bg-muted/50`，表头和空状态行保持原背景。移动独立应用无悬停。
+传统应用的顶栏说明通过标题右侧的问号图标显示。列表内新建、编辑项目使用对话框，超高时切换为抽屉，详情页用分割线分组。静态卡片只用边框。整卡可点击时提供标题链接或操作按钮，悬停加 `shadow-sm` 且不位移，键盘聚焦显示焦点环。表格数据行和列表项悬停使用 `bg-muted/50`，表头和空状态行保持原背景。移动独立应用无悬停。
 
 ## 目录结构
 

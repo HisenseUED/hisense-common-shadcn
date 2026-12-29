@@ -1,4 +1,4 @@
-import { FlaskConical } from "lucide-react"
+import { Settings } from "lucide-react"
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react"
 import { createPortal } from "react-dom"
 import { IconButton } from "@/components/icon-button"
@@ -37,8 +37,8 @@ export function DemoSettingsTrigger() {
   const { open, setOpen, setTarget } = context
   return (
     <>
-      <IconButton type="button" variant="ghost" size="icon-sm" label="演示设置" side="bottom" onClick={() => setOpen(true)}>
-        <FlaskConical aria-hidden="true" />
+      <IconButton type="button" variant="outline" label="演示设置" side="bottom" onClick={() => setOpen(true)}>
+        <Settings aria-hidden="true" />
       </IconButton>
       <Sheet open={open} onOpenChange={setOpen}>
         <SheetContent className="w-full sm:max-w-sm">

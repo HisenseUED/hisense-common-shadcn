@@ -75,8 +75,30 @@ export const projects: Project[] = rows.map(([id, name, department, owner, statu
 
 export const departments = [...new Set(projects.map(({ department }) => department))]
 
-export function findProject(id: string | null | undefined) {
-  return projects.find((project) => project.id === id)
+export const ownerOptions = [...new Set(projects.map(({ owner }) => owner))]
+
+export type ProjectFields = Pick<Project, "name" | "department" | "owner" | "status" | "progress" | "email" | "description">
+export type ProjectStore = {
+  projects: Project[]
+  saveProject: (fields: ProjectFields, project?: Project) => void
+}
+
+/** Only user edits change the sample data. The project number and dates are managed here. */
+export function saveProjectData(current: Project[], fields: ProjectFields, today: string, project?: Project) {
+  if (project) {
+    return current.map((item) => item.id === project.id ? { ...item, ...fields, updated: today } : item)
+  }
+  const nextNumber = Math.max(...current.map(({ id }) => Number(id.slice(2)))) + 1
+  const created: Project = {
+    ...fields,
+    id: `P-${nextNumber}`,
+    created: today,
+    updated: today,
+    priority: "中",
+    health: "正常",
+    budget: 0,
+  }
+  return [created, ...current]
 }
 
 export type Task = { id: string; title: string; owner: string; due: string; done: boolean }

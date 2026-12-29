@@ -22,13 +22,14 @@ export default function ResultPage({ type }: { type: "success" | "failure" }) {
       </div>
       <div className="max-w-md text-center">
         <PageHeader
+          placement="body"
           title={success ? "提交成功" : "提交失败"}
           description={success
             ? "表单已提交，审批结果会通过消息通知你。本页为演示。"
             : "部分信息未通过校验，请修改后重新提交。本页为演示。"}
         />
       </div>
-      <Card className="w-full max-w-md shadow-none">
+      <Card className="w-full max-w-md bg-muted shadow-none">
         <CardHeader>
           <CardTitle>{success ? "提交摘要" : "失败原因"}</CardTitle>
         </CardHeader>

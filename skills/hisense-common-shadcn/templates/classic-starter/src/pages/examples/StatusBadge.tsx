@@ -1,7 +1,16 @@
 import { Badge } from "@/components/ui/badge"
 import type { ProjectStatus } from "./projects"
 
-/** Status is carried by the text; only "进行中" gets the tinted badge to stand out. */
-export function StatusBadge({ status }: { status: ProjectStatus }) {
-  return <Badge variant={status === "进行中" ? "secondary" : "outline"} className="whitespace-nowrap">{status}</Badge>
+type Status = ProjectStatus | "未开始"
+
+const statusStyles: Record<Status, string> = {
+  进行中: "bg-info/10 text-info-foreground",
+  未开始: "bg-muted text-muted-foreground",
+  草稿: "bg-muted text-muted-foreground",
+  已暂停: "bg-warning/10 text-warning-foreground",
+  已完成: "bg-success/10 text-success-foreground",
+}
+
+export function StatusBadge({ status }: { status: Status }) {
+  return <Badge variant="outline" className={`border-transparent ${statusStyles[status]}`}>{status}</Badge>
 }

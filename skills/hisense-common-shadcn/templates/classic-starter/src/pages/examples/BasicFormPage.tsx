@@ -75,7 +75,7 @@ const defaults: Values = {
 function Section({ title, description, children }: { title: string; description: string; children: ReactNode }) {
   const id = useId()
   return (
-    <section aria-labelledby={id} className="grid gap-x-10 gap-y-4 py-8 first:pt-0 lg:grid-cols-[13rem_minmax(0,1fr)]">
+    <section aria-labelledby={id} className="grid gap-4 py-8 first:pt-0">
       <div className="space-y-1">
         <h2 id={id} className="font-medium">{title}</h2>
         <p className="text-sm text-muted-foreground">{description}</p>
@@ -107,6 +107,17 @@ export default function BasicFormPage() {
   })
   const bio = useWatch({ control, name: "bio" })
 
+  function revealField(target: HTMLElement) {
+    // The sticky header can wrap on narrow screens.
+    requestAnimationFrame(() => {
+      if (!target.isConnected) return
+      const header = document.querySelector("header")
+      if (header && target.getBoundingClientRect().top < header.getBoundingClientRect().bottom) {
+        target.scrollIntoView({ block: "center" })
+      }
+    })
+  }
+
   function attributes(name: keyof Values, description?: string) {
     const describedBy = [description, errors[name] && `${name}-error`].filter(Boolean).join(" ")
     return { id: name, "aria-invalid": !!errors[name], "aria-describedby": describedBy || undefined }
@@ -136,8 +147,20 @@ export default function BasicFormPage() {
 
   return (
     <div className="space-y-6">
-      <PageHeader title="基础表单" description="覆盖常用录入控件的示例表单。带 * 的为必填项，提交使用模拟数据。" />
-      <form noValidate aria-busy={isSubmitting} onSubmit={handleSubmit(submit)} className="divide-y">
+      <PageHeader
+        title="基础表单"
+        description="覆盖常用录入控件的示例表单。带 * 的为必填项，提交使用模拟数据。"
+        actions={
+          <>
+            <Button type="button" variant="outline" disabled={isSubmitting} onClick={resetForm}>重置</Button>
+            <Button type="submit" form="basic-form" disabled={isSubmitting}>
+              {isSubmitting && <LoaderCircle aria-hidden="true" className="motion-safe:animate-spin" />}
+              {isSubmitting ? "提交中…" : "提交表单"}
+            </Button>
+          </>
+        }
+      />
+      <form id="basic-form" noValidate aria-busy={isSubmitting} onSubmit={handleSubmit(submit)} onFocusCapture={(event) => revealField(event.target)} className="divide-y [&_[data-slot=field-description]]:text-xs">
         <Section title="文本输入" description="填写个人资料和联系方式。">
           <Field>
             <Label htmlFor="name"><span>姓名<RequiredMark /></span></Label>
@@ -269,10 +292,10 @@ export default function BasicFormPage() {
           <FieldSet>
             <FieldLegend variant="label" id="formats-label">文本格式</FieldLegend>
             <Controller control={control} name="formats" render={({ field }) => (
-              <ToggleGroup multiple aria-labelledby="formats-label" value={field.value} onValueChange={field.onChange} onBlur={field.onBlur}>
+              <ToggleGroup multiple variant="outline" spacing={0} aria-labelledby="formats-label" value={field.value} onValueChange={field.onChange} onBlur={field.onBlur}>
                 {formats.map(({ label, icon: Icon }, index) => (
                   <ToggleGroupItem key={label} value={label} aria-label={label} ref={index === 0 ? field.ref : undefined}
-                    render={<IconButton type="button" label={label} variant="ghost" />}>
+                    render={<IconButton type="button" label={label} variant="outline" />}>
                     <Icon aria-hidden="true" />
                   </ToggleGroupItem>
                 ))}
@@ -304,7 +327,7 @@ export default function BasicFormPage() {
                 onBlur={field.onBlur}
                 min={0} max={10} step={1}
               />
-              <div className="flex justify-between text-muted-foreground"><span>0</span><span>10</span></div>
+              <div className="flex justify-between text-xs text-muted-foreground"><span>0</span><span>10</span></div>
             </BaseField.Root>
           )} />
         </Section>
@@ -441,7 +464,7 @@ export default function BasicFormPage() {
                   <EmptyHeader>
                     <EmptyMedia variant="icon"><Upload aria-hidden="true" /></EmptyMedia>
                     <EmptyTitle>拖入图片，或点击选择</EmptyTitle>
-                    <EmptyDescription>支持常见图片格式，最大 5 MB</EmptyDescription>
+                    <EmptyDescription className="text-xs">支持常见图片格式，最大 5 MB</EmptyDescription>
                   </EmptyHeader>
                   <EmptyContent>
                     <Button {...attributes("avatar")} ref={field.ref} type="button" variant="outline" onClick={() => fileInput.current?.click()}>选择图片</Button>
@@ -459,13 +482,6 @@ export default function BasicFormPage() {
             {error("avatar")}
           </Field>
         </Section>
-        <div className="flex justify-end gap-3 pt-6">
-          <Button type="button" variant="outline" disabled={isSubmitting} onClick={resetForm}>重置</Button>
-          <Button type="submit" disabled={isSubmitting}>
-            {isSubmitting && <LoaderCircle aria-hidden="true" className="motion-safe:animate-spin" />}
-            {isSubmitting ? "提交中…" : "提交表单"}
-          </Button>
-        </div>
       </form>
     </div>
   )

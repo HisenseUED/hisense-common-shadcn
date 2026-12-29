@@ -20,7 +20,7 @@ export function StatusPage({ type }: { type: keyof typeof statuses }) {
       </div>
       {rest.code && <p className="mt-6 text-sm font-medium tabular-nums text-muted-foreground">错误代码 {rest.code}</p>}
       <div className="mt-2 max-w-md">
-        <PageHeader title={title} description={description} />
+        <PageHeader placement="body" title={title} description={description} />
       </div>
       <div className="mt-6 flex flex-wrap justify-center gap-3">
         <Button nativeButton={false} render={<Link role="link" to="/" />}>返回仪表板</Button>

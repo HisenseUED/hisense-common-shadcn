@@ -48,9 +48,9 @@ user-invocable: false
 
 | 路径 | 职责 |
 |---|---|
-| `src/components/layout/` | 外壳：`AppShell`（sidebar-01、面包屑顶栏、内容区）、`AppSidebar`、`PageHeader` |
+| `src/components/layout/` | 外壳：`AppShell`（sidebar-01、页面顶栏、内容区）、`AppSidebar`、`PageChrome`、`PageHeader` |
 | `src/components/icon-button.tsx` | 纯图标按钮（自带 Tooltip），门禁要求所有纯图标按钮使用它 |
-| `src/config/` | 应用名 `app.ts`、菜单分组与面包屑 `navigation.ts` |
+| `src/config/` | 应用名 `app.ts`、菜单分组与兜底标题 `navigation.ts` |
 | `src/pages/` | 七类页型与各自的示例数据文件 |
 | `src/components/ui/` | 物化的 Base UI 基础件；`chart.tsx` 为本模板自有 |
 | `src/theme.css` | 物化的主题 |

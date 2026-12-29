@@ -45,8 +45,8 @@ user-invocable: false
 | `--destructive-foreground` | `var(--color-red-700)` | 危险色文字 |
 | `--info` | `var(--color-blue-500)` | 信息色 |
 | `--info-foreground` | `var(--color-blue-700)` | 信息色文字 |
-| `--success` | `var(--color-emerald-500)` | 成功色 |
-| `--success-foreground` | `var(--color-emerald-700)` | 成功色文字 |
+| `--success` | `var(--color-green-500)` | 成功色 |
+| `--success-foreground` | `var(--color-green-700)` | 成功色文字 |
 | `--warning` | `var(--color-amber-500)` | 警告色 |
 | `--warning-foreground` | `var(--color-amber-700)` | 警告色文字 |
 | `--positive`（2.0.0 新增） | `var(--color-red-600)` | 趋势“向好”的底色与描边（徽标用 10% 底、30% 描边） |
@@ -93,8 +93,8 @@ user-invocable: false
 | `--destructive-foreground` | `var(--color-red-400)` |
 | `--info` | `var(--color-blue-500)` |
 | `--info-foreground` | `var(--color-blue-400)` |
-| `--success` | `var(--color-emerald-500)` |
-| `--success-foreground` | `var(--color-emerald-400)` |
+| `--success` | `var(--color-green-500)` |
+| `--success-foreground` | `var(--color-green-400)` |
 | `--warning` | `var(--color-amber-500)` |
 | `--warning-foreground` | `var(--color-amber-400)` |
 | `--positive` | `var(--color-red-500)` |
@@ -122,12 +122,12 @@ user-invocable: false
 - 暗色下 `--primary` 未变浅（与亮色同值 `teal-600`），这与很多设计系统"暗色主色调亮"的做法不同，**不要自行"修正"成更亮的值**。
 - **主色对比度是已确认例外**：`teal-600` 上的白字对比度约 3.67:1，低于正文 4.5:1。维护者确认保留该主色（2.0.0）；对比度检查将其列为“已确认例外”，不判失败。主按钮文字保持 14px 中等字重，不在主色底上放小号或细体长文本。
 - **趋势色 `positive` / `negative` 表示好坏，不表示升降**：红色 = 向好，蓝色 = 向差，见 [design.md 6.1](../design.md#61-颜色)。不要用 `success` / `destructive` 表达趋势。
-- **已知不足**：亮色 `muted-foreground` 叠在 `muted` 上约 4.33:1，保留官方灰阶；`success`（emerald-500）在白底上约 2.46:1，图形需要 3:1 时改用 `success-foreground`（如健康度竖条）。
+- **已知不足**：亮色 `muted-foreground` 叠在 `muted` 上约 4.33:1，保留官方灰阶；`success`（green-500）在白底上低于 3:1，图形需要 3:1 时改用 `success-foreground`（如健康度竖条）。
 - **字体**：`--font-sans` 为 Geist Variable，中文回退到系统字体。
 
 ## 待补充（等待用户提供后回填）
 
-- [ ] 调色板层实际取值：`--color-white` / `--color-black` / `--color-neutral-*` / `--color-teal-*` / `--color-red-*` / `--color-blue-*` / `--color-emerald-*` / `--color-amber-*` / `--color-gray-*` —— 是 Tailwind v4 默认调色板直接引用，还是项目自定义了这些色阶？
+- [ ] 调色板层实际取值：`--color-white` / `--color-black` / `--color-neutral-*` / `--color-teal-*` / `--color-red-*` / `--color-blue-*` / `--color-green-*` / `--color-emerald-*` / `--color-amber-*` / `--color-gray-*` —— 是 Tailwind v4 默认调色板直接引用，还是项目自定义了这些色阶？
 - [ ] `--alpha()` 函数的来源与语法确认（Tailwind v4 新增的 CSS `color-mix` 风格函数，需确认版本要求）。
 - [ ] 字体家族、字号档位、行高、字重档位。
 - [ ] 间距档位。

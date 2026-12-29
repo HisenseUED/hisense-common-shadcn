@@ -73,8 +73,22 @@ export function SettingsPage() {
 
   return (
     <div className="space-y-6">
-      <PageHeader title="系统设置" description="管理个人资料、通知方式和账号安全。带 * 的为必填项，保存使用模拟数据。" />
+      <PageHeader
+        title="系统设置"
+        description="管理个人资料、通知方式和账号安全。带 * 的为必填项，保存使用模拟数据。"
+        actions={
+          <>
+            {!isDirty && <span className="hidden text-sm text-muted-foreground lg:inline">暂无未保存的更改</span>}
+            <Button type="button" variant="outline" disabled={!isDirty || isSubmitting} onClick={() => reset()}>放弃更改</Button>
+            <Button type="submit" form="settings-form" disabled={!isDirty || isSubmitting}>
+              {isSubmitting && <LoaderCircle aria-hidden="true" className="motion-safe:animate-spin" />}
+              {isSubmitting ? "保存中…" : "保存更改"}
+            </Button>
+          </>
+        }
+      />
       <form
+        id="settings-form"
         noValidate
         aria-busy={isSubmitting}
         onSubmit={handleSubmit(save, (invalid) => {
@@ -187,14 +201,6 @@ export function SettingsPage() {
             </Card>
           </TabsContent>
         </Tabs>
-        <div className="flex flex-wrap items-center gap-3">
-          <Button type="submit" disabled={!isDirty || isSubmitting}>
-            {isSubmitting && <LoaderCircle aria-hidden="true" className="motion-safe:animate-spin" />}
-            {isSubmitting ? "保存中…" : "保存更改"}
-          </Button>
-          <Button type="button" variant="outline" disabled={!isDirty || isSubmitting} onClick={() => reset()}>放弃更改</Button>
-          {!isDirty && <span className="text-sm text-muted-foreground">暂无未保存的更改</span>}
-        </div>
       </form>
     </div>
   )

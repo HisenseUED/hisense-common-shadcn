@@ -17,7 +17,7 @@ import { APP_NAME } from "@/config/app"
 import { isActive, navigation } from "@/config/navigation"
 
 export function AppSidebar() {
-  const { pathname, search } = useLocation()
+  const { pathname } = useLocation()
   const { setOpenMobile } = useSidebar()
 
   return (
@@ -42,7 +42,7 @@ export function AppSidebar() {
               <SidebarGroupContent>
                 <SidebarMenu>
                   {group.items.map((item) => {
-                    const active = isActive(item, pathname, search)
+                    const active = isActive(item, pathname)
                     return (
                       <SidebarMenuItem key={item.to}>
                         <SidebarMenuButton

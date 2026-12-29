@@ -4,33 +4,22 @@ import {
   ArrowUpDown,
   Box,
   ChevronDown,
-  CirclePlus,
   Clock,
-  Folder,
   Gauge,
-  ListFilter,
   Plus,
   RefreshCw,
-  Server,
   Settings,
 } from "lucide-react"
 import { useState } from "react"
 import { toast } from "sonner"
 import { IconButton } from "@/components/icon-button"
-import { MoreActions, NoResults, SearchField } from "@/components/layout/ExampleControls"
+import { MoreActions, NoResults } from "@/components/layout/ExampleControls"
+import { FilterToolbar } from "@/components/layout/FilterToolbar"
 import { PageHeader } from "@/components/layout/PageHeader"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuRadioGroup,
-  DropdownMenuRadioItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
 import { Empty, EmptyTitle } from "@/components/ui/empty"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { filters, projects, summary, type Filter, type Project } from "./data"
@@ -71,7 +60,7 @@ function ProjectGroup({ project, sort, onSort }: { project: Project; sort: Sort;
   return (
     <Card className="min-w-0 gap-0 py-0 shadow-none">
       <Collapsible defaultOpen>
-        <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3">
+        <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-1.5">
           <CollapsibleTrigger className="group -mx-1.5 inline-flex min-h-8 items-center gap-2 rounded-md px-1.5 text-sm font-medium outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
             <ChevronDown aria-hidden="true" className="size-4 shrink-0 transition-transform group-aria-expanded:rotate-180 motion-reduce:transition-none" />
             {组织}
@@ -87,11 +76,11 @@ function ProjectGroup({ project, sort, onSort }: { project: Project; sort: Sort;
         </div>
         <CollapsibleContent>
           {rows.length ? (
-            <Table aria-label={name} className="min-w-200 whitespace-nowrap [&_td]:px-5 [&_td]:py-4 [&_th]:px-5">
+            <Table aria-label={name} className="min-w-200 whitespace-nowrap [&_td]:px-5 [&_td]:py-2 [&_th]:px-5">
               <TableHeader className="border-t bg-muted/50">
                 <TableRow className="hover:bg-transparent">
                   <TableHead aria-sort={sort}>
-                    <Button variant="ghost" size="sm" className="-ml-2" onClick={onSort}>
+                    <Button variant="ghost" size="sm" className="-ml-2 text-sm" onClick={onSort}>
                       域名
                       <SortIcon />
                     </Button>
@@ -136,7 +125,7 @@ function ProjectGroup({ project, sort, onSort }: { project: Project; sort: Sort;
               </TableBody>
             </Table>
           ) : (
-            <Empty className="rounded-none border-t bg-muted/50">
+            <Empty className="rounded-none border-t bg-muted/50 py-4">
               <EmptyTitle>此项目暂无环境</EmptyTitle>
             </Empty>
           )}
@@ -151,7 +140,7 @@ export default function OperationsPage() {
   const [selected, setSelected] = useState<Partial<Record<Filter, string>>>({})
   const [sort, setSort] = useState<Sort>("none")
   const [updated, setUpdated] = useState(summary.updated)
-  const [issuesOnly, setIssuesOnly] = useState(false)
+  const [health, setHealth] = useState<string | null>(null)
   const term = query.trim().toLowerCase()
   const visible = projects.flatMap((project) => {
     if (!filters.every((key) => key === "环境" || !selected[key] || project[key] === selected[key])) return []
@@ -160,18 +149,30 @@ export default function OperationsPage() {
       (row) =>
         (matchesProject || row.domain.includes(term)) &&
         (!selected.环境 || row.环境 === selected.环境) &&
-        (!issuesOnly || row.health === "异常"),
+        (!health || row.health === health),
     )
-    if (!rows.length && (project.rows.length || !matchesProject || selected.环境 || issuesOnly)) return []
+    if (!rows.length && (project.rows.length || !matchesProject || selected.环境 || health)) return []
     if (sort !== "none") rows.sort((a, b) => (sort === "ascending" ? 1 : -1) * a.domain.localeCompare(b.domain))
     return [{ ...project, rows }]
   })
 
+  function resetPanelFilters() {
+    setSelected({})
+    setHealth(null)
+  }
+
   function reset() {
     setQuery("")
-    setSelected({})
-    setIssuesOnly(false)
+    resetPanelFilters()
   }
+
+  const filterFields = filters.map((key) => ({
+    id: `operations-${key}`,
+    label: key,
+    options: options[key],
+    value: selected[key] ?? null,
+    setValue: (value: string | null) => setSelected((current) => ({ ...current, [key]: value ?? undefined })),
+  }))
 
   return (
     <div className="grid min-w-0 gap-4">
@@ -184,8 +185,14 @@ export default function OperationsPage() {
               最近更新 {updated}
             </span>
             <IconButton
+              label="运维设置"
+              variant="outline"
+              onClick={() => toast("演示操作 · 运维设置")}
+            >
+              <Settings />
+            </IconButton>
+            <IconButton
               label="刷新"
-              size="icon-sm"
               variant="outline"
               onClick={() => {
                 setUpdated(new Date().toLocaleTimeString("zh-CN", { hour12: false }))
@@ -194,83 +201,30 @@ export default function OperationsPage() {
             >
               <RefreshCw />
             </IconButton>
-            <IconButton
-              label="运维设置"
-              variant="outline"
-              size="icon-sm"
-              onClick={() => toast("演示操作 · 运维设置")}
-            >
-              <Settings />
-            </IconButton>
           </>
         }
-      >
-        <div className="mt-2 flex flex-wrap gap-2">
-          <Badge variant="outline" className="rounded-sm">
-            <Folder />
-            {projects.length} 个项目
-          </Badge>
-          <Badge variant="outline" className="rounded-sm">
-            <Box />
-            {projects.reduce((sum, project) => sum + project.rows.length, 0)} 个环境
-          </Badge>
-          <Badge variant="outline" className="rounded-sm">
-            <Server />
-            {summary.servers} 台服务器
-          </Badge>
-          <Badge variant="outline" className="rounded-sm">
-            <span className="size-2 rounded-full bg-success" />
-            全局可用率 {summary.uptime}
-          </Badge>
-        </div>
-      </PageHeader>
-      <div className="flex flex-col gap-3 xl:flex-row">
-        <SearchField label="搜索项目或域名" value={query} onChange={setQuery} shortcut />
-        <div className="flex flex-wrap gap-2">
-          {filters.map((key) => (
-            <DropdownMenu key={key}>
-              <DropdownMenuTrigger
-                render={
-                  <Button variant="outline">
-                    <CirclePlus />
-                    {key}
-                    {selected[key] && ` · ${selected[key]}`}
-                  </Button>
-                }
-              />
-              <DropdownMenuContent>
-                <DropdownMenuRadioGroup
-                  value={selected[key] ?? ""}
-                  onValueChange={(value) => setSelected({ ...selected, [key]: value })}
-                >
-                  <DropdownMenuRadioItem value="">全部{key}</DropdownMenuRadioItem>
-                  {options[key].map((option) => (
-                    <DropdownMenuRadioItem key={option} value={option}>
-                      {option}
-                    </DropdownMenuRadioItem>
-                  ))}
-                </DropdownMenuRadioGroup>
-              </DropdownMenuContent>
-            </DropdownMenu>
-          ))}
-          <DropdownMenu>
-            <DropdownMenuTrigger
-              render={
-                <Button variant="outline">
-                  <ListFilter />
-                  {issuesOnly ? "仅异常" : "筛选"}
-                </Button>
-              }
-            />
-            <DropdownMenuContent align="end">
-              <DropdownMenuItem onClick={() => setIssuesOnly(!issuesOnly)}>
-                {issuesOnly ? "显示所有状态" : "仅看异常"}
-              </DropdownMenuItem>
-              <DropdownMenuItem onClick={reset}>重置筛选</DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
-        </div>
-      </div>
+      />
+      <dl aria-label="运维概览" className="grid grid-cols-2 gap-y-3 rounded-xl bg-muted/50 px-4 py-3 md:grid-cols-4">
+        {[
+          ["项目", projects.length],
+          ["环境", projects.reduce((sum, project) => sum + project.rows.length, 0)],
+          ["服务器", summary.servers],
+          ["全局可用率", summary.uptime],
+        ].map(([label, value]) => (
+          <div key={label} className="flex flex-col gap-1 px-2 md:border-l md:pl-5 md:first:border-0 md:first:pl-2">
+            <dt className="text-sm text-muted-foreground">{label}</dt>
+            <dd className="text-xl font-semibold tabular-nums">{value}</dd>
+          </div>
+        ))}
+      </dl>
+      <FilterToolbar
+        fields={[
+          ...filterFields,
+          { id: "operations-health", label: "健康状态", options: ["在线", "异常"], value: health, setValue: setHealth },
+        ]}
+        onReset={resetPanelFilters}
+        search={{ id: "operations-search", label: "搜索项目或域名", value: query, onChange: setQuery, shortcut: true }}
+      />
       {visible.map((project) => (
         <ProjectGroup
           key={project.name}

@@ -33,8 +33,8 @@ user-invocable: false
 
 | 需求 | 改这里 | 不要碰 |
 |---|---|---|
-| 新增传统页面 | 复制最接近的页型到 `src/pages/`，`main.tsx` 以 `lazy` 注册，`src/config/navigation.ts` 加菜单 | 在页面里自拼面包屑或菜单高亮；把示例数据写进 JSX |
-| 菜单分组、高亮与面包屑 | `src/config/navigation.ts`（子页面在所属菜单项的 `match` 登记） | `AppSidebar` / `AppShell` 内硬编码路径 |
+| 新增传统页面 | 复制最接近的页型到 `src/pages/`，`main.tsx` 以 `lazy` 注册，`src/config/navigation.ts` 加菜单 | 在页面里自拼顶栏或菜单高亮；把示例数据写进 JSX |
+| 菜单分组、高亮与顶栏兜底标题 | `src/config/navigation.ts`（子页面在所属菜单项的 `match` 登记） | `AppSidebar` / `AppShell` 内硬编码路径 |
 | 纯图标按钮 | `src/components/icon-button.tsx` 的 `IconButton` | 直接写 `<Button size="icon">`（门禁会拦截） |
 | 指标卡、趋势徽标、图表 | `src/pages/dashboard/`：数据在 `data.ts`，趋势好坏用 `improved` 字段；图表经 `components/ui/chart.tsx` | 按数值正负推断颜色；用调色板类；绕过 chart 组件直接写 recharts 颜色 |
 | 新的语义色或主题值（所有模板） | `packages/ui/src/immersive/theme.css`，再 `npm run sync:agent-ui` | 在模板里另写一份颜色变量 |

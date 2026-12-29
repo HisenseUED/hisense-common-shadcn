@@ -1,47 +1,49 @@
-import { Check, ChevronLeft, MoreHorizontal, SquarePen } from "lucide-react"
-import { useState } from "react"
+import { MoreHorizontal, SquarePen } from "lucide-react"
+import { useState, type ReactNode } from "react"
 import { Link, useNavigate, useParams } from "react-router-dom"
 import { toast } from "sonner"
 import { PageHeader } from "@/components/layout/PageHeader"
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog"
-import { Badge } from "@/components/ui/badge"
 import { IconButton } from "@/components/icon-button"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Separator } from "@/components/ui/separator"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
-import { findProject, formatDate, getActivities, getTasks, type Project } from "./projects"
+import { RecordTable, recordTableFrame } from "@/components/layout/RecordTable"
+import { TableCell, TableHead, TableRow } from "@/components/ui/table"
+import { formatDate, getActivities, getTasks, type Project, type ProjectStore } from "./projects"
+import { ProjectForm } from "./ProjectForm"
 import { StatusBadge } from "./StatusBadge"
 
-export function DetailPage() {
-  const project = findProject(useParams().id)
+export function DetailPage({ projects, saveProject }: ProjectStore) {
+  const { id } = useParams()
+  const project = projects.find((item) => item.id === id)
   if (!project) {
     return (
       <div className="space-y-3 py-16 text-center">
-        <div role="status" className="flex justify-center">
-          <PageHeader title="项目不存在" description="项目可能已被删除，或链接中的编号有误。" />
-        </div>
+        <PageHeader title="项目不存在" description="项目可能已被删除，或链接中的编号有误。" />
         <Button variant="outline" nativeButton={false} render={<Link role="link" to="/examples/list" />}>返回列表</Button>
       </div>
     )
   }
-  return <ProjectDetail project={project} />
+  return <ProjectDetail project={project} saveProject={saveProject} />
 }
 
-function ProjectDetail({ project }: { project: Project }) {
+function ProjectDetail({ project, saveProject }: { project: Project; saveProject: ProjectStore["saveProject"] }) {
+  const [editing, setEditing] = useState(false)
   const navigate = useNavigate()
   const [confirmArchive, setConfirmArchive] = useState(false)
   const tasks = getTasks(project)
   const done = tasks.filter((task) => task.done).length
-  const fields: [string, string][] = [
+  const fields: [string, ReactNode][] = [
     ["项目编号", project.id],
-    ["所属部门", project.department],
+    ["部门", project.department],
     ["负责人", project.owner],
-    ["联系人邮箱", project.email],
-    ["优先级", project.priority],
+    ["状态", <StatusBadge key="status" status={project.status} />],
     ["进度", `${project.progress}%`],
-    ["创建日期", project.created],
     ["最近更新", project.updated],
+    ["创建日期", project.created],
+    ["优先级", project.priority],
+    ["联系人邮箱", project.email],
   ]
 
   async function copyId() {
@@ -55,12 +57,12 @@ function ProjectDetail({ project }: { project: Project }) {
 
   return (
     <div className="space-y-6">
-      <Button variant="ghost" size="sm" className="-ml-3" nativeButton={false} render={<Link role="link" to="/examples/list" />}><ChevronLeft aria-hidden="true" />返回列表</Button>
       <PageHeader
         title={project.name}
-        actions={(
+        backTo="/examples/list"
+        backLabel="返回列表"
+        actions={
           <>
-            <Button variant="outline" nativeButton={false} render={<Link role="link" to={`/examples/form?project=${project.id}`} />}><SquarePen aria-hidden="true" />编辑</Button>
             <DropdownMenu>
               <DropdownMenuTrigger render={<IconButton type="button" variant="outline" label="更多操作"><MoreHorizontal aria-hidden="true" /></IconButton>} />
               <DropdownMenuContent align="end">
@@ -69,86 +71,73 @@ function ProjectDetail({ project }: { project: Project }) {
                 <DropdownMenuItem variant="destructive" onClick={() => setConfirmArchive(true)}>归档项目</DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
+            <Button variant="outline" onClick={() => setEditing(true)}><SquarePen aria-hidden="true" />编辑</Button>
           </>
-        )}
-      >
-        <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
-          <StatusBadge status={project.status} />
-          <span>{project.id}</span>
-          <span aria-hidden="true">·</span>
-          <span>{project.department}</span>
-          <span aria-hidden="true">·</span>
-          <span>负责人 {project.owner}</span>
+        }
+        description="查看项目基本信息、关联任务和操作记录。数据为模拟数据。"
+      />
+      <section className="space-y-4">
+        <h2 className="text-base font-medium">基本信息</h2>
+        <dl className="grid gap-x-6 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
+          {fields.map(([label, value]) => (
+            <div key={label}>
+              <dt className="text-sm text-muted-foreground">{label}</dt>
+              <dd className="mt-1 break-words text-sm font-medium">{value}</dd>
+            </div>
+          ))}
+          <div className="col-span-full">
+            <dt className="text-sm text-muted-foreground">项目说明</dt>
+            <dd className="mt-1 whitespace-pre-wrap break-words text-sm leading-6">{project.description || "—"}</dd>
+          </div>
+        </dl>
+      </section>
+      <Separator />
+      <section className="space-y-4">
+        <div className="flex items-center justify-between">
+          <h2 className="text-base font-medium">关联任务</h2>
+          <span className="text-sm text-muted-foreground">已完成 {done} / {tasks.length}</span>
         </div>
-      </PageHeader>
-      <div className="grid gap-6 lg:grid-cols-3">
-        <div className="space-y-6 lg:col-span-2">
-          <Card className="shadow-none">
-            <CardHeader><CardTitle>基本信息</CardTitle></CardHeader>
-            <CardContent>
-              <dl className="grid gap-x-6 gap-y-4 sm:grid-cols-2">
-                {fields.map(([label, value]) => (
-                  <div key={label}>
-                    <dt className="text-sm text-muted-foreground">{label}</dt>
-                    <dd className="mt-1 break-all text-sm font-medium">{value}</dd>
-                  </div>
-                ))}
-                <div className="sm:col-span-2">
-                  <dt className="text-sm text-muted-foreground">项目说明</dt>
-                  <dd className="mt-1 text-sm leading-6">{project.description}</dd>
-                </div>
-              </dl>
-            </CardContent>
-          </Card>
-          <Card className="shadow-none">
-            <CardHeader className="flex items-center justify-between">
-              <CardTitle>关联任务</CardTitle>
-              <span className="text-sm text-muted-foreground">已完成 {done} / {tasks.length}</span>
-            </CardHeader>
-            <CardContent className="px-0 pb-2">
-              <Table aria-label="关联任务">
-                <TableHeader>
-                  <TableRow className="hover:bg-transparent">
-                    <TableHead scope="col" className="pl-6">任务</TableHead>
-                    <TableHead scope="col" className="hidden sm:table-cell">负责人</TableHead>
-                    <TableHead scope="col">截止日期</TableHead>
-                    <TableHead scope="col" className="pr-6">状态</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {tasks.map((task) => (
-                    <TableRow key={task.id} className="motion-reduce:transition-none">
-                      <TableCell className="pl-6 font-medium">{task.title}</TableCell>
-                      <TableCell className="hidden sm:table-cell">{task.owner}</TableCell>
-                      <TableCell>{formatDate(task.due)}</TableCell>
-                      <TableCell className="pr-6">
-                        <Badge variant={task.done ? "secondary" : "outline"} className="gap-1 whitespace-nowrap">
-                          {task.done && <Check aria-hidden="true" className="size-3" />}
-                          {task.done ? "已完成" : "未开始"}
-                        </Badge>
-                      </TableCell>
-                    </TableRow>
-                  ))}
-                </TableBody>
-              </Table>
-            </CardContent>
-          </Card>
+        <div className={recordTableFrame}>
+          <RecordTable
+            aria-label="关联任务"
+            header={(
+              <>
+                <TableHead scope="col">任务</TableHead>
+                <TableHead scope="col">负责人</TableHead>
+                <TableHead scope="col">截止日期</TableHead>
+                <TableHead scope="col">状态</TableHead>
+              </>
+            )}
+          >
+            {tasks.map((task) => (
+              <TableRow key={task.id} className="motion-reduce:transition-none">
+                <TableCell className="font-medium">{task.title}</TableCell>
+                <TableCell>{task.owner}</TableCell>
+                <TableCell>{formatDate(task.due)}</TableCell>
+                <TableCell>
+                  <StatusBadge status={task.done ? "已完成" : "未开始"} />
+                </TableCell>
+              </TableRow>
+            ))}
+          </RecordTable>
         </div>
-        <Card className="h-fit shadow-none">
-          <CardHeader><CardTitle>操作记录</CardTitle></CardHeader>
-          <CardContent>
-            <ol className="relative space-y-6 border-l pl-6">
-              {getActivities(project).map((activity) => (
-                <li key={activity.id} className="relative -mx-2 -my-1 px-2 py-1 rounded-md transition-colors hover:bg-muted/50 motion-reduce:transition-none">
-                  <span aria-hidden="true" className="absolute -left-[21px] top-2.5 size-2.5 rounded-full bg-primary ring-4 ring-background" />
-                  <p className="text-sm"><span className="font-medium">{activity.actor}</span> {activity.action}</p>
-                  <time className="mt-1 block text-xs text-muted-foreground">{activity.time}</time>
-                </li>
-              ))}
-            </ol>
-          </CardContent>
-        </Card>
-      </div>
+      </section>
+      <Separator />
+      <section className="space-y-4">
+        <h2 className="text-base font-medium">操作记录</h2>
+        <ol className="relative space-y-6 border-l pl-6">
+          {getActivities(project).map((activity) => (
+            <li key={activity.id} className="relative -mx-2 -my-1 px-2 py-1 rounded-md transition-colors hover:bg-muted/50 motion-reduce:transition-none">
+              <span aria-hidden="true" className="absolute -left-[21px] top-2.5 size-2.5 rounded-full bg-primary ring-4 ring-background" />
+              <p className="text-sm"><span className="font-medium">{activity.actor}</span> {activity.action}</p>
+              <time className="mt-1 block text-xs text-muted-foreground">{activity.time}</time>
+            </li>
+          ))}
+        </ol>
+      </section>
+      {editing && (
+        <ProjectForm project={project} saveProject={saveProject} onSaved={() => setEditing(false)} onCancel={() => setEditing(false)} />
+      )}
       <AlertDialog open={confirmArchive} onOpenChange={setConfirmArchive}>
         <AlertDialogContent>
           <AlertDialogHeader>

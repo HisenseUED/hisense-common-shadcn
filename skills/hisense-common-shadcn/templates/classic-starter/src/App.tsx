@@ -1,6 +1,7 @@
-import { lazy } from "react"
+import { lazy, useState } from "react"
 import { Route, Routes } from "react-router-dom"
 import { AppShell } from "@/components/layout/AppShell"
+import { projects as initialProjects, saveProjectData, type ProjectStore } from "@/pages/examples/projects"
 
 // Each page loads on demand so heavy dependencies (recharts, forms) stay out of the first screen.
 const DashboardPage = lazy(() => import("@/pages/dashboard/DashboardPage").then((m) => ({ default: m.DashboardPage })))
@@ -9,23 +10,28 @@ const OperationsPage = lazy(() => import("@/pages/operations/OperationsPage"))
 const FilesPage = lazy(() => import("@/pages/files/FilesPage"))
 const ListPage = lazy(() => import("@/pages/examples/ListPage").then((m) => ({ default: m.ListPage })))
 const DetailPage = lazy(() => import("@/pages/examples/DetailPage").then((m) => ({ default: m.DetailPage })))
-const FormPage = lazy(() => import("@/pages/examples/FormPage").then((m) => ({ default: m.FormPage })))
 const BasicFormPage = lazy(() => import("@/pages/examples/BasicFormPage"))
 const ResultPage = lazy(() => import("@/pages/result/ResultPage"))
 const SettingsPage = lazy(() => import("@/pages/examples/SettingsPage").then((m) => ({ default: m.SettingsPage })))
 const StatusPage = lazy(() => import("@/pages/status/StatusPage").then((m) => ({ default: m.StatusPage })))
 
 export function App() {
+  const [projects, setProjects] = useState(initialProjects)
+  const saveProject: ProjectStore["saveProject"] = (fields, project) => {
+    const today = new Date().toLocaleDateString("sv-SE")
+    setProjects((current) => saveProjectData(current, fields, today, project))
+  }
+  const store = { projects, saveProject }
+
   return (
     <Routes>
       <Route element={<AppShell />}>
-        <Route index element={<DashboardPage />} />
+        <Route index element={<DashboardPage {...store} />} />
         <Route path="examples/training" element={<TrainingPage />} />
         <Route path="examples/operations" element={<OperationsPage />} />
         <Route path="examples/files" element={<FilesPage />} />
-        <Route path="examples/list" element={<ListPage />} />
-        <Route path="examples/projects/:id" element={<DetailPage />} />
-        <Route path="examples/form" element={<FormPage />} />
+        <Route path="examples/list" element={<ListPage {...store} />} />
+        <Route path="examples/projects/:id" element={<DetailPage {...store} />} />
         <Route path="examples/basic-form" element={<BasicFormPage />} />
         <Route path="examples/settings" element={<SettingsPage />} />
         <Route path="result/success" element={<ResultPage type="success" />} />

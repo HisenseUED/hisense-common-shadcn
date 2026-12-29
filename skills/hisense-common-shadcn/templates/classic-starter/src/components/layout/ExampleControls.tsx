@@ -1,4 +1,4 @@
-import { EllipsisVertical, Search, SearchX } from "lucide-react"
+import { EllipsisVertical, Search, SearchX, X } from "lucide-react"
 import { useEffect, useRef } from "react"
 import { toast } from "sonner"
 import { IconButton } from "@/components/icon-button"
@@ -18,11 +18,17 @@ export function SearchField({
   value,
   onChange,
   shortcut = false,
+  clearable = false,
+  placeholder = label,
+  id,
 }: {
   label: string
   value: string
   onChange: (value: string) => void
   shortcut?: boolean
+  clearable?: boolean
+  placeholder?: string
+  id?: string
 }) {
   const input = useRef<HTMLInputElement>(null)
   useEffect(() => {
@@ -43,13 +49,32 @@ export function SearchField({
       </InputGroupAddon>
       <InputGroupInput
         ref={input}
-        type="search"
+        id={id}
+        type={clearable ? "text" : "search"}
+        role="searchbox"
+        inputMode="search"
         aria-label={label}
-        placeholder={label}
+        placeholder={placeholder}
         value={value}
         onChange={(event) => onChange(event.target.value)}
       />
-      {shortcut && (
+      {clearable && value && (
+        <InputGroupAddon align="inline-end">
+          <IconButton
+            type="button"
+            variant="ghost"
+            size="icon-xs"
+            label="清除搜索"
+            onClick={() => {
+              onChange("")
+              input.current?.focus()
+            }}
+          >
+            <X aria-hidden="true" />
+          </IconButton>
+        </InputGroupAddon>
+      )}
+      {shortcut && !value && (
         <InputGroupAddon align="inline-end">
           <Kbd>⌘ K</Kbd>
         </InputGroupAddon>

@@ -1,20 +1,18 @@
-import { Clock, Folder, FolderPlus, Grid2X2, List, SlidersHorizontal, Star, Upload } from "lucide-react"
+import { ArrowDownWideNarrow, Clock, Folder, FolderPlus, Grid2X2, List, Star, Upload } from "lucide-react"
 import { useState } from "react"
 import { toast } from "sonner"
 import { IconButton } from "@/components/icon-button"
 import { clickableCard, stretchedAction } from "@/components/layout/CardInteraction"
-import { MoreActions, NoResults, SearchField } from "@/components/layout/ExampleControls"
+import { MoreActions, NoResults } from "@/components/layout/ExampleControls"
+import { FilterToolbar } from "@/components/layout/FilterToolbar"
 import { PageHeader } from "@/components/layout/PageHeader"
 import { Button } from "@/components/ui/button"
 import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import {
   DropdownMenu,
   DropdownMenuContent,
-  DropdownMenuGroup,
-  DropdownMenuLabel,
   DropdownMenuRadioGroup,
   DropdownMenuRadioItem,
-  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
@@ -167,22 +165,32 @@ function FileCollection({
 export default function FilesPage() {
   const [query, setQuery] = useState("")
   const [view, setView] = useState("grid")
-  const [filter, setFilter] = useState("全部")
+  const [type, setType] = useState<string | null>(null)
+  const [folder, setFolder] = useState<string | null>(null)
+  const [star, setStar] = useState<string | null>(null)
   const [sort, setSort] = useState("最近修改")
   const [stars, setStars] = useState(
     () => new Set<string>(files.filter((file) => file.starred).map((file) => file.name)),
   )
   const term = query.trim().toLowerCase()
   const matches = (name: string) => name.toLowerCase().includes(term)
-  const visibleFolders = filter === "全部" ? folders.filter((folder) => matches(folder.name)) : []
+  const visibleFolders = !type && !folder && !star ? folders.filter((item) => matches(item.name)) : []
   const visibleFiles = files.filter(
     (file) =>
       matches(file.name) &&
-      (filter === "全部" || (filter === "星标" ? stars.has(file.name) : file.type === filter || file.folder === filter)),
+      (!type || file.type === type) &&
+      (!folder || file.folder === folder) &&
+      (!star || stars.has(file.name) === (star === "已加星标")),
   )
   if (sort === "名称") {
     visibleFiles.sort((a, b) => a.name.localeCompare(b.name, "zh-CN"))
     visibleFolders.sort((a, b) => a.name.localeCompare(b.name, "zh-CN"))
+  }
+
+  function resetFilters() {
+    setType(null)
+    setFolder(null)
+    setStar(null)
   }
 
   function openFolder(name: string) {
@@ -191,7 +199,7 @@ export default function FilesPage() {
       return
     }
     setQuery("")
-    setFilter(name)
+    setFolder(name)
   }
 
   function toggle(name: string) {
@@ -219,41 +227,25 @@ export default function FilesPage() {
           </>
         }
       />
-      <div className="flex flex-col gap-3 sm:flex-row sm:justify-between">
-        <div className="w-full max-w-lg">
-          <SearchField label="搜索文件和文件夹" value={query} onChange={setQuery} />
-        </div>
+      <FilterToolbar
+        fields={[
+          { id: "file-type", label: "文件类型", options: Object.keys(types), value: type, setValue: setType },
+          { id: "file-folder", label: "文件夹", options: folders.map(({ name }) => name), value: folder, setValue: setFolder },
+          { id: "file-star", label: "星标", options: ["已加星标", "未加星标"], value: star, setValue: setStar },
+        ]}
+        onReset={resetFilters}
+        search={{ id: "file-search", label: "搜索文件和文件夹", value: query, onChange: setQuery }}
+      >
         <DropdownMenu>
-          <DropdownMenuTrigger
-            render={
-              <Button variant="outline" className="self-start">
-                <SlidersHorizontal />
-                筛选与排序{filter !== "全部" && ` · ${filter}`}
-              </Button>
-            }
-          />
-          <DropdownMenuContent align="end">
-            <DropdownMenuGroup>
-              <DropdownMenuLabel>筛选</DropdownMenuLabel>
-              <DropdownMenuRadioGroup value={filter} onValueChange={setFilter}>
-                {["全部", "星标", ...Object.keys(types), ...folders.map(({ name }) => name)].map((item) => (
-                  <DropdownMenuRadioItem key={item} value={item}>
-                    {item}
-                  </DropdownMenuRadioItem>
-                ))}
-              </DropdownMenuRadioGroup>
-            </DropdownMenuGroup>
-            <DropdownMenuSeparator />
-            <DropdownMenuGroup>
-              <DropdownMenuLabel>排序</DropdownMenuLabel>
-              <DropdownMenuRadioGroup value={sort} onValueChange={setSort}>
-                <DropdownMenuRadioItem value="最近修改">最近修改</DropdownMenuRadioItem>
-                <DropdownMenuRadioItem value="名称">名称</DropdownMenuRadioItem>
-              </DropdownMenuRadioGroup>
-            </DropdownMenuGroup>
+          <DropdownMenuTrigger render={<Button variant="outline"><ArrowDownWideNarrow aria-hidden="true" />排序</Button>} />
+          <DropdownMenuContent align="start">
+            <DropdownMenuRadioGroup aria-label="排序方式" value={sort} onValueChange={setSort}>
+              <DropdownMenuRadioItem value="最近修改">最近修改</DropdownMenuRadioItem>
+              <DropdownMenuRadioItem value="名称">名称</DropdownMenuRadioItem>
+            </DropdownMenuRadioGroup>
           </DropdownMenuContent>
         </DropdownMenu>
-      </div>
+      </FilterToolbar>
       {visibleFolders.length > 0 && <FolderGrid items={visibleFolders} open={openFolder} />}
       {visibleFiles.length > 0 && (
         <section className="min-w-0 space-y-2">
@@ -286,7 +278,7 @@ export default function FilesPage() {
         <NoResults
           reset={() => {
             setQuery("")
-            setFilter("全部")
+            resetFilters()
           }}
         />
       )}

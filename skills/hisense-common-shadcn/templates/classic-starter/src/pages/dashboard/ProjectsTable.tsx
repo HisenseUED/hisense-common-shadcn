@@ -1,4 +1,4 @@
-import { useId, useState } from "react"
+import { useState } from "react"
 import { ChevronDown, ChevronLeft, ChevronRight, ListFilter, Pencil } from "lucide-react"
 import { Link } from "react-router-dom"
 import { Badge } from "@/components/ui/badge"
@@ -9,14 +9,14 @@ import { Checkbox } from "@/components/ui/checkbox"
 import {
   DropdownMenu, DropdownMenuContent, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-import { Input } from "@/components/ui/input"
+import { SearchField } from "@/components/layout/ExampleControls"
 import { Pagination, PaginationContent, PaginationEllipsis, PaginationItem } from "@/components/ui/pagination"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { cn } from "@/lib/utils"
-import { healths, projects, statuses, type ProjectHealth } from "@/pages/examples/projects"
+import { ProjectForm } from "@/pages/examples/ProjectForm"
+import { healths, statuses, type Project, type ProjectHealth, type ProjectStore } from "@/pages/examples/projects"
 
 const pageSize = 10
-const recentProjects = [...projects].sort((a, b) => b.updated.localeCompare(a.updated))
 const currency = new Intl.NumberFormat("zh-CN", { maximumFractionDigits: 0 })
 const healthBars = { 正常: 18, 需关注: 11, 有风险: 7, 暂停: 4 } satisfies Record<ProjectHealth, number>
 
@@ -102,8 +102,9 @@ function ProjectPagination({
   )
 }
 
-export function ProjectsTable() {
-  const searchId = useId()
+export function ProjectsTable({ projects, saveProject }: ProjectStore) {
+  const [editing, setEditing] = useState<Project | null>(null)
+  const recentProjects = [...projects].sort((a, b) => b.updated.localeCompare(a.updated))
   const [query, setQuery] = useState("")
   const [stage, setStage] = useState("")
   const [health, setHealth] = useState("")
@@ -139,19 +140,10 @@ export function ProjectsTable() {
           <CardTitle>最近项目</CardTitle>
           <CardDescription>跟踪项目从草稿、进行中到完成的各个阶段。</CardDescription>
         </div>
-        <div className="flex min-w-0 max-w-full items-center gap-2">
-          <label htmlFor={searchId} className="sr-only">搜索项目</label>
-          <Input
-            id={searchId}
-            type="search"
-            className="w-44 min-w-0 md:w-52"
-            placeholder="搜索项目…"
-            value={query}
-            onChange={(event) => {
-              setQuery(event.target.value)
-              setPage(1)
-            }}
-          />
+      </CardHeader>
+
+      <CardContent className="space-y-4 px-0">
+        <div className="flex flex-wrap items-center gap-2 px-4">
           <ProjectFilter
             label="阶段"
             options={statuses}
@@ -170,10 +162,18 @@ export function ProjectsTable() {
               setPage(1)
             }}
           />
+          <div className="ml-auto flex w-64 max-w-full items-center">
+            <SearchField
+              label="搜索项目"
+              value={query}
+              clearable
+              onChange={(value) => {
+                setQuery(value)
+                setPage(1)
+              }}
+            />
+          </div>
         </div>
-      </CardHeader>
-
-      <CardContent className="space-y-4 px-0">
         <Table aria-label="最近项目" className="whitespace-nowrap [&_td]:px-4 [&_td]:py-4 [&_th]:px-4">
           <TableHeader className="border-t [&_th]:h-11 [&_th]:text-sm [&_th]:font-medium [&_th]:text-foreground">
             <TableRow className="border-border/50 hover:bg-transparent">
@@ -198,28 +198,28 @@ export function ProjectsTable() {
           </TableHeader>
 
           <TableBody>
-            {visible.map(({ id, name, status, priority, health: projectHealth, budget }) => (
+            {visible.map((project) => (
               <TableRow
-                key={id}
-                data-state={selected.has(id) ? "selected" : undefined}
+                key={project.id}
+                data-state={selected.has(project.id) ? "selected" : undefined}
                 className="border-border/50 motion-reduce:transition-none"
               >
                 <TableCell>
                   <Checkbox
-                    aria-label={`选择${name}`}
+                    aria-label={`选择${project.name}`}
                     className="shadow-none"
-                    checked={selected.has(id)}
-                    onCheckedChange={(checked) => updateSelection([id], checked === true)}
+                    checked={selected.has(project.id)}
+                    onCheckedChange={(checked) => updateSelection([project.id], checked === true)}
                   />
                 </TableCell>
-                <TableCell>{id}</TableCell>
-                <TableCell><Link className="font-medium hover:underline" to={`/examples/projects/${id}`}>{name}</Link></TableCell>
-                <TableCell><Badge variant="outline" className="rounded-full px-2.5 font-medium">{status}</Badge></TableCell>
-                <TableCell>{priority}</TableCell>
-                <TableCell><HealthIndicator health={projectHealth} /></TableCell>
-                <TableCell className="font-medium tabular-nums">¥{currency.format(budget)}</TableCell>
+                <TableCell>{project.id}</TableCell>
+                <TableCell><Link className="font-medium hover:underline" to={`/examples/projects/${project.id}`}>{project.name}</Link></TableCell>
+                <TableCell><Badge variant="outline" className="rounded-full px-2.5 font-medium">{project.status}</Badge></TableCell>
+                <TableCell>{project.priority}</TableCell>
+                <TableCell><HealthIndicator health={project.health} /></TableCell>
+                <TableCell className="font-medium tabular-nums">¥{currency.format(project.budget)}</TableCell>
                 <TableCell className="text-right">
-                  <IconButton variant="ghost" className="text-muted-foreground" label={`编辑${name}`} nativeButton={false} render={<Link role="link" to={`/examples/form?project=${id}`} state={{ returnTo: "/" }} />}><Pencil aria-hidden="true" /></IconButton>
+                  <IconButton variant="ghost" className="text-muted-foreground" label={`编辑${project.name}`} onClick={() => setEditing(project)}><Pencil aria-hidden="true" /></IconButton>
                 </TableCell>
               </TableRow>
             ))}
@@ -237,6 +237,9 @@ export function ProjectsTable() {
           <ProjectPagination page={page} pageCount={pageCount} onPageChange={setPage} />
         </div>
       </CardContent>
+      {editing && (
+        <ProjectForm project={editing} saveProject={saveProject} onSaved={() => setEditing(null)} onCancel={() => setEditing(null)} />
+      )}
     </Card>
   )
 }

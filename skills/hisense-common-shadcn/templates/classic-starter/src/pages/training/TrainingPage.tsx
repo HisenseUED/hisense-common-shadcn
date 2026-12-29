@@ -38,19 +38,19 @@ export default function TrainingPage() {
   return (
     <div className="grid min-w-0 gap-4">
       <PageHeader
-        title="培训看板"
+        title="数据看板"
         description="查看海信员工培训进度与今日课程。数据为模拟数据。"
         actions={
           <>
-            <Button size="sm" onClick={() => toast("演示操作 · 发布通知")}>
-              <Megaphone />
-              发布通知
-            </Button>
-            <Button size="sm" variant="outline" onClick={() => toast("演示操作 · 成绩册")}>
+            <Button variant="outline" onClick={() => toast("演示操作 · 成绩册")}>
               <BookOpenCheck />
               成绩册
             </Button>
-            <Button size="sm" variant="outline" onClick={() => toast("演示操作 · 布置作业")}>
+            <Button variant="outline" onClick={() => toast("演示操作 · 发布通知")}>
+              <Megaphone />
+              发布通知
+            </Button>
+            <Button onClick={() => toast("演示操作 · 布置作业")}>
               <Plus />
               布置作业
             </Button>
