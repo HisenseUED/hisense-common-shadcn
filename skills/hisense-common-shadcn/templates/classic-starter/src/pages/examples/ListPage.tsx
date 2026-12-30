@@ -1,5 +1,5 @@
 import { ArrowDown, ArrowUp, ArrowUpDown, ChevronDown, ChevronLeft, ChevronRight, Columns3, FolderKanban, MoreHorizontal, Plus, Search, Upload } from "lucide-react"
-import { useState } from "react"
+import { useId, useState } from "react"
 import { Link, useSearchParams } from "react-router-dom"
 import { toast } from "sonner"
 import { ListEmpty } from "@/components/layout/ExampleControls"
@@ -16,7 +16,7 @@ import { Pagination, PaginationContent, PaginationEllipsis, PaginationItem } fro
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Skeleton } from "@/components/ui/skeleton"
-import { RecordTable, recordTableFrame } from "@/components/layout/RecordTable"
+import { RecordActionHead, RecordTable, recordTableFrame } from "@/components/layout/RecordTable"
 import { TableCell, TableHead, TableRow } from "@/components/ui/table"
 import { cn } from "@/lib/utils"
 import { departments, formatDate, ownerOptions, type Project, type ProjectStore, statuses } from "./projects"
@@ -302,7 +302,7 @@ export function ListPage({ projects, saveProject }: ProjectStore) {
                   <TableHead scope="col" className="min-w-32">状态</TableHead>
                   {show("progress") && <SortHead column="progress" label="进度" className="min-w-40" sort={sort} onSort={toggleSort} />}
                   {show("updated") && <SortHead column="updated" label="最近更新" className="min-w-40" sort={sort} onSort={toggleSort} />}
-                  <TableHead scope="col" className={cn(frozenActions, "w-14 min-w-14")} aria-label="操作" />
+                  <RecordActionHead visibleButtons={1} className={cn(frozenActions, "w-14 min-w-14")} />
                 </>
               )}
             >
@@ -450,6 +450,7 @@ function ProjectRow({ project, show, checked, onCheck, onEdit, onArchive }: {
   onEdit: () => void
   onArchive: () => void
 }) {
+  const nameId = useId()
   const { id, name, department, owner, status, progress, updated } = project
   return (
     <TableRow
@@ -465,7 +466,7 @@ function ProjectRow({ project, show, checked, onCheck, onEdit, onArchive }: {
         <Checkbox className="shadow-none" aria-label={`选择${name}`} checked={checked} onCheckedChange={(value) => onCheck(value === true)} />
       </TableCell>
       <TableCell className={frozenProject}>
-        <Link to={`/examples/projects/${id}`} className="inline-block max-w-40 truncate align-middle font-medium hover:underline" title={name}>{name}</Link>
+        <Link id={nameId} to={`/examples/projects/${id}`} className="inline-block max-w-40 truncate align-middle font-medium hover:underline" title={name}>{name}</Link>
         <span className="ml-2 text-xs text-muted-foreground">{id}</span>
       </TableCell>
       {show("department") && <TableCell>{department}</TableCell>}
@@ -484,10 +485,10 @@ function ProjectRow({ project, show, checked, onCheck, onEdit, onArchive }: {
       {show("updated") && <TableCell>{formatDate(updated)}</TableCell>}
       <TableCell className={frozenActions}>
         <DropdownMenu>
-          <DropdownMenuTrigger render={<IconButton type="button" variant="ghost" size="icon-sm" label={`${name}的行操作`} tooltip="行操作"><MoreHorizontal aria-hidden="true" /></IconButton>} />
+          <DropdownMenuTrigger render={<IconButton type="button" variant="ghost" size="icon-sm" label="更多操作" aria-describedby={nameId}><MoreHorizontal aria-hidden="true" /></IconButton>} />
           <DropdownMenuContent align="end">
             <DropdownMenuItem render={<Link to={`/examples/projects/${id}`} />}>查看详情</DropdownMenuItem>
-            <DropdownMenuItem onClick={onEdit}>编辑项目</DropdownMenuItem>
+            <DropdownMenuItem onClick={onEdit}>编辑</DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem variant="destructive" onClick={onArchive}>归档</DropdownMenuItem>
           </DropdownMenuContent>

@@ -1,20 +1,17 @@
 import { Field as BaseField } from "@base-ui/react/field"
 import { zodResolver } from "@hookform/resolvers/zod"
-import { format } from "date-fns"
-import { zhCN } from "date-fns/locale"
-import { CalendarDays, Eye, EyeOff, LoaderCircle, Upload, X } from "lucide-react"
+import { Eye, EyeOff, LoaderCircle, Upload, X } from "lucide-react"
 import { useId, useRef, useState, type ReactNode } from "react"
-import type { DateRange } from "react-day-picker"
 import { Controller, useForm, useWatch } from "react-hook-form"
 import { useNavigate } from "react-router-dom"
 import { toast } from "sonner"
 import { z } from "zod/v4"
 import { IconButton } from "@/components/icon-button"
+import { DatePicker } from "@/components/layout/DatePicker"
 import { PageHeader } from "@/components/layout/PageHeader"
 import { RequiredMark } from "@/components/layout/RequiredMark"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { Calendar } from "@/components/ui/calendar"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Combobox, ComboboxContent, ComboboxEmpty, ComboboxInput, ComboboxItem, ComboboxList } from "@/components/ui/combobox"
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty"
@@ -22,7 +19,6 @@ import { Field, FieldDescription, FieldError, FieldLegend, FieldSet } from "@/co
 import { Input } from "@/components/ui/input"
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group"
 import { Label } from "@/components/ui/label"
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Slider } from "@/components/ui/slider"
@@ -83,17 +79,6 @@ function Section({ title, description, children }: { title: string; description:
       <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">{children}</div>
     </section>
   )
-}
-
-function dateText(date: Date) {
-  return format(date, "yyyy 年 M 月 d 日", { locale: zhCN })
-}
-
-function rangeText(range: DateRange | null) {
-  if (!range?.from) return "选择日期范围"
-  const start = format(range.from, "yyyy/M/d", { locale: zhCN })
-  const end = range.to ? format(range.to, "yyyy/M/d", { locale: zhCN }) : "请选择结束日期"
-  return `${start} — ${end}`
 }
 
 export default function BasicFormPage() {
@@ -336,16 +321,18 @@ export default function BasicFormPage() {
           <Field>
             <Label htmlFor="birthday">出生日期</Label>
             <Controller control={control} name="birthday" render={({ field }) => (
-              <Popover>
-                <PopoverTrigger render={<Button id="birthday" type="button" variant="outline" className="w-full justify-start font-normal" ref={field.ref} onBlur={field.onBlur} />}>
-                  <CalendarDays aria-hidden="true" />
-                  <span className={field.value ? undefined : "text-muted-foreground"}>{field.value ? dateText(field.value) : "选择出生日期"}</span>
-                </PopoverTrigger>
-                <PopoverContent align="start">
-                  <Calendar mode="single" locale={zhCN} captionLayout="dropdown" startMonth={new Date(1900, 0)} endMonth={new Date()} disabled={{ after: new Date() }}
-                    defaultMonth={field.value ?? undefined} selected={field.value ?? undefined} onSelect={(value) => field.onChange(value ?? null)} />
-                </PopoverContent>
-              </Popover>
+              <DatePicker
+                {...field}
+                id="birthday"
+                mode="single"
+                placeholder="选择出生日期"
+                calendarProps={{
+                  captionLayout: "dropdown",
+                  startMonth: new Date(1900, 0),
+                  endMonth: new Date(),
+                  disabled: { after: new Date() },
+                }}
+              />
             )} />
           </Field>
           <Field>
@@ -364,15 +351,7 @@ export default function BasicFormPage() {
           <Field>
             <Label htmlFor="range">日期范围</Label>
             <Controller control={control} name="range" render={({ field }) => (
-              <Popover>
-                <PopoverTrigger render={<Button id="range" type="button" variant="outline" className="w-full justify-start font-normal" ref={field.ref} onBlur={field.onBlur} />}>
-                  <CalendarDays aria-hidden="true" />
-                  <span className={field.value ? undefined : "text-muted-foreground"}>{rangeText(field.value)}</span>
-                </PopoverTrigger>
-                <PopoverContent align="start">
-                  <Calendar mode="range" locale={zhCN} defaultMonth={field.value?.from} selected={field.value ?? undefined} onSelect={(value) => field.onChange(value?.from ? value : null)} />
-                </PopoverContent>
-              </Popover>
+              <DatePicker {...field} id="range" mode="range" placeholder="选择日期范围" />
             )} />
           </Field>
         </Section>
@@ -425,12 +404,12 @@ export default function BasicFormPage() {
                   </div>
                   <FieldDescription id="tags-help">{duplicate ? "该标签已添加" : `最多添加 ${maxTags} 个标签`}</FieldDescription>
                   <div className="flex flex-wrap gap-2">
-                    {field.value.map((item) => (
+                    {field.value.map((item, index) => (
                       <div key={item} className="flex min-w-0 max-w-full items-center gap-1">
                         <Badge variant="secondary" className="min-w-0 shrink">
-                          <span className="truncate">{item}</span>
+                          <span id={`tag-${index}`} className="truncate">{item}</span>
                         </Badge>
-                        <IconButton label={`删除标签 ${item}`} type="button" size="icon-xs" variant="ghost"
+                        <IconButton label="删除标签" aria-describedby={`tag-${index}`} type="button" size="icon-xs" variant="ghost"
                           onClick={() => field.onChange(field.value.filter((value) => value !== item))}>
                           <X aria-hidden="true" />
                         </IconButton>

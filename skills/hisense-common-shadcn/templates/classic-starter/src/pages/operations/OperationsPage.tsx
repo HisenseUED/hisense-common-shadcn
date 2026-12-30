@@ -10,7 +10,7 @@ import {
   Server,
   Settings,
 } from "lucide-react"
-import { useState } from "react"
+import { useId, useState } from "react"
 import { toast } from "sonner"
 import { IconButton } from "@/components/icon-button"
 import { ListEmpty, MoreActions, NoResults } from "@/components/layout/ExampleControls"
@@ -56,6 +56,7 @@ const options = Object.fromEntries(
 type Sort = "ascending" | "descending" | "none"
 
 function ProjectGroup({ project, sort, onSort }: { project: Project; sort: Sort; onSort: () => void }) {
+  const nameId = useId()
   const { name, 组织, rows } = project
   const addEnvironment = () => toast(`演示操作 · 添加环境 · ${name}`)
   const SortIcon = sort === "none" ? ArrowUpDown : sort === "ascending" ? ArrowUp : ArrowDown
@@ -65,14 +66,14 @@ function ProjectGroup({ project, sort, onSort }: { project: Project; sort: Sort;
         <div className="flex flex-wrap items-center">
           <PanelTrigger className="min-w-0 justify-start gap-2 sm:flex-1">
             {组织}
-            <span className="text-muted-foreground">（{name}）</span>
+            <span id={nameId} className="text-muted-foreground">（{name}）</span>
           </PanelTrigger>
           <div className="flex w-full items-center justify-between gap-2 px-4 pb-2 sm:w-auto sm:pb-0">
-            <Button size="sm" variant="ghost" onClick={addEnvironment}>
+            <Button size="sm" variant="ghost" aria-describedby={nameId} onClick={addEnvironment}>
               <Plus />
               添加环境
             </Button>
-            <MoreActions name={name} actions={["查看日志", "项目设置", "同步状态"]} />
+            <MoreActions name={name} nameId={nameId} actions={["查看日志", "项目设置", "同步状态"]} />
           </div>
         </div>
         <CollapsibleContent>

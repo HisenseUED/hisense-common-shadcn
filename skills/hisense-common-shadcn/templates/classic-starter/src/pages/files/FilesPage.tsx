@@ -1,11 +1,11 @@
 import { ArrowDownWideNarrow, Clock, Folder, FolderOpen, FolderPlus, Grid2X2, List, Star, Upload } from "lucide-react"
-import { useState } from "react"
+import { useId, useState } from "react"
 import { Link, useParams } from "react-router-dom"
 import { toast } from "sonner"
 import { IconButton } from "@/components/icon-button"
 import { clickableCard, stretchedAction } from "@/components/layout/CardInteraction"
 import { ListEmpty, MoreActions, NoResults } from "@/components/layout/ExampleControls"
-import { RecordTable } from "@/components/layout/RecordTable"
+import { RecordActionHead, RecordTable } from "@/components/layout/RecordTable"
 import { FilterToolbar } from "@/components/layout/FilterToolbar"
 import { PageHeader } from "@/components/layout/PageHeader"
 import { Button } from "@/components/ui/button"
@@ -23,6 +23,7 @@ import { cn } from "@/lib/utils"
 import { files, folders, types, type FileEntry } from "./data"
 
 function FolderGrid({ items }: { items: typeof folders }) {
+  const folderId = useId()
   return (
     <section className="min-w-0 space-y-2">
       <div className="flex items-center justify-between">
@@ -30,7 +31,7 @@ function FolderGrid({ items }: { items: typeof folders }) {
         <span className="text-sm text-muted-foreground">{items.length} 个文件夹</span>
       </div>
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        {items.map((folder) => (
+        {items.map((folder, index) => (
           <Card key={folder.name} size="sm" className={clickableCard}>
             <CardHeader>
               <div className="flex items-center gap-2">
@@ -39,7 +40,7 @@ function FolderGrid({ items }: { items: typeof folders }) {
                 </div>
                 <div>
                   <CardTitle>
-                    <Link className={stretchedAction} to={`/examples/files/${encodeURIComponent(folder.name)}`}>
+                    <Link id={`${folderId}-${index}`} className={stretchedAction} to={`/examples/files/${encodeURIComponent(folder.name)}`}>
                       {folder.name}
                     </Link>
                   </CardTitle>
@@ -47,7 +48,7 @@ function FolderGrid({ items }: { items: typeof folders }) {
                 </div>
               </div>
               <CardAction className="relative z-10">
-                <MoreActions name={folder.name} actions={["重命名", "分享", "下载"]} />
+                <MoreActions name={folder.name} nameId={`${folderId}-${index}`} actions={["重命名", "分享", "下载"]} />
               </CardAction>
             </CardHeader>
             <CardContent className="flex justify-between gap-2 text-xs text-muted-foreground">
@@ -75,13 +76,16 @@ function FileCollection({
   stars: Set<string>
   toggle: (name: string) => void
 }) {
-  function star(name: string) {
+  const fileId = useId()
+
+  function star(name: string, nameId: string) {
     const active = stars.has(name)
     return (
       <IconButton
         variant="ghost"
         size="icon-sm"
-        label={`${active ? "取消星标" : "添加星标"} ${name}`}
+        label={active ? "取消星标" : "添加星标"}
+        aria-describedby={nameId}
         aria-pressed={active}
         onClick={() => toggle(name)}
       >
@@ -101,16 +105,17 @@ function FileCollection({
               <TableHead scope="col">修改人</TableHead>
               <TableHead scope="col">修改时间</TableHead>
               <TableHead scope="col">大小</TableHead>
-              <TableHead scope="col" aria-label="操作" />
+              <RecordActionHead visibleButtons={2} />
             </>
           )}
         >
-          {items.map((file) => {
+          {items.map((file, index) => {
+            const nameId = `${fileId}-${index}`
             const Icon = types[file.type]
             return (
               <TableRow key={file.name} className="motion-reduce:transition-none">
                 <TableCell>
-                  <span className="flex items-center gap-2 font-medium">
+                  <span id={nameId} className="flex items-center gap-2 font-medium">
                     <Icon className="size-5 text-muted-foreground" />
                     {file.name}
                   </span>
@@ -120,8 +125,8 @@ function FileCollection({
                 <TableCell>{file.size}</TableCell>
                 <TableCell>
                   <div className="flex gap-1">
-                    {star(file.name)}
-                    <MoreActions name={file.name} actions={["下载", "分享", "重命名"]} />
+                    {star(file.name, nameId)}
+                    <MoreActions name={file.name} nameId={nameId} actions={["下载", "分享", "重命名"]} />
                   </div>
                 </TableCell>
               </TableRow>
@@ -132,14 +137,15 @@ function FileCollection({
     )
   return (
     <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-      {items.map((file) => {
+      {items.map((file, index) => {
+        const nameId = `${fileId}-${index}`
         const Icon = types[file.type]
         return (
           <Card key={file.name} size="sm" className={clickableCard}>
             <CardContent>
               <div className="relative grid h-36 place-items-center rounded-lg bg-muted/50 text-muted-foreground">
                 <Icon className="size-12" />
-                <div className="absolute top-2 right-2 z-10 text-foreground">{star(file.name)}</div>
+                <div className="absolute top-2 right-2 z-10 text-foreground">{star(file.name, nameId)}</div>
                 <div className="absolute inset-x-3 bottom-3 flex justify-between text-xs">
                   <span>{file.type}</span>
                   {file.size}
@@ -148,7 +154,7 @@ function FileCollection({
             </CardContent>
             <CardHeader>
               <CardTitle className="break-all">
-                <button type="button" className={stretchedAction} onClick={() => toast(`演示操作 · 打开 ${file.name}`)}>
+                <button id={nameId} type="button" className={stretchedAction} onClick={() => toast(`演示操作 · 打开 ${file.name}`)}>
                   {file.name}
                 </button>
               </CardTitle>
@@ -156,7 +162,7 @@ function FileCollection({
                 由 {file.owner} 于 {file.modified} 修改
               </CardDescription>
               <CardAction className="relative z-10">
-                <MoreActions name={file.name} actions={["下载", "分享", "重命名"]} />
+                <MoreActions name={file.name} nameId={nameId} actions={["下载", "分享", "重命名"]} />
               </CardAction>
             </CardHeader>
           </Card>

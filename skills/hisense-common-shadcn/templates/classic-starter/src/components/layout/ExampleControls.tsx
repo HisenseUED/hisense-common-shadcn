@@ -48,6 +48,7 @@ export function SearchField({
         <Search />
       </InputGroupAddon>
       <InputGroupInput
+        className="text-sm"
         ref={input}
         id={id}
         type={clearable ? "text" : "search"}
@@ -83,12 +84,12 @@ export function SearchField({
   )
 }
 
-export function MoreActions({ name, actions }: { name: string; actions: string[] }) {
+export function MoreActions({ name, nameId, actions }: { name: string; nameId: string; actions: string[] }) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
         render={
-          <IconButton label={`${name}更多操作`} variant="ghost" size="icon-sm">
+          <IconButton label="更多操作" aria-describedby={nameId} variant="ghost" size="icon-sm">
             <EllipsisVertical />
           </IconButton>
         }

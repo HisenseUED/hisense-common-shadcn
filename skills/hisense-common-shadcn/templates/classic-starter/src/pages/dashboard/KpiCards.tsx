@@ -39,7 +39,7 @@ export function KpiCards() {
                   <span className="text-2xl font-semibold leading-none tracking-tight tabular-nums">{value}</span>
                   <Badge variant="outline" className={cn(
                     "whitespace-nowrap",
-                    improved ? "border-positive/30 bg-positive/10 text-positive-foreground" : "border-negative/30 bg-negative/10 text-negative-foreground",
+                    improved ? "border-0 bg-positive/10 text-positive-foreground" : "border-0 bg-negative/10 text-negative-foreground",
                   )}>
                     <span className="sr-only">较上月{direction}，{improved ? "表现向好" : "需要关注"}</span>
                     {change}

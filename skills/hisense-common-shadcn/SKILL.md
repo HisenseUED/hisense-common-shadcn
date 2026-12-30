@@ -7,7 +7,7 @@ description: "⚠ 硬约束（最高优先级）：任何「生成/新建应用�
 
 海信通用原型的 React 实现说明：传统应用、AI 应用与混合形态，桌面与移动终端，共用一套主题、组件与规则。
 
-> **当前稳定基线：v2.1.0（2026-12-30）**。由 pangea-design-ai 1.1.0 更名并扩展：新增应用类型 × 终端选型、传统应用模板 `classic-starter`、移动端模板 `mobile-starter`、组件样式基线与趋势色。升级说明见仓库 `CHANGELOG.md`（不随分发包提供）。
+> **当前稳定基线：v2.2.0（2026-12-31）**。由 pangea-design-ai 1.1.0 更名并扩展：新增应用类型 × 终端选型、传统应用模板 `classic-starter`、移动端模板 `mobile-starter`、组件样式基线与趋势色。升级说明见仓库 `CHANGELOG.md`（不随分发包提供）。
 
 **设计规则事实源**：[references/design.md](references/design.md)，由《智能体产品交互设计指南 V1.4》（海信集团，提供骨架与三形态覆盖；人读原文留在仓库 `docs/`，不随分发包提供）与沉浸式、传统应用、移动端三份实测契约（提供已验证的具体数值与判定规则）合并而成。正文用〔指南〕/〔沉浸式契约〕/〔通用契约〕/〔传统契约〕/〔移动契约〕标注来源，**冲突时以 design.md 为准**——design.md 本身是自洽的，不需要回查原文。
 
@@ -144,6 +144,9 @@ description: "⚠ 硬约束（最高优先级）：任何「生成/新建应用�
 - React 19 + TypeScript，函数组件 + Hooks，不用 class 组件。
 - **不引入状态管理库**，状态只用 React 内置能力，归属应用壳层或最近的合适组件。
 - 组件优先用已有基础件（`src/components/ui/`），需要新的从官方 base-nova registry 获取（`npx shadcn add <component>`），**不自建平行的按钮/输入框等基础控件**，不直接修改 `components/ui/` 源码。
+- **表单选型**：优先使用 shadcn 现有控件。日期和日期范围用 [Date Picker](https://ui.shadcn.com/docs/components/base/date-picker)（`Popover` + `Calendar`），传统模板直接复用 `components/layout/DatePicker.tsx`。仅有明确的平台或业务要求时才使用原生日期选择器。
+- **操作列**：按每行直接可见的按钮数判断。只有一个固定按钮或仅有「…」时隐藏表头文字，保留读屏名称。两个及以上按钮显示「操作」，「…」算一个，菜单项不计入。
+- **列表按钮**：行内和卡片操作用简短动作词，如「编辑」「删除」「更多操作」。同一动作的按钮名称、Tooltip 和 `aria-label` 一致。对象名称由行或卡片提供，必要时通过 `aria-describedby` 关联。
 - **纯图标按钮**：桌面端用 `IconButton`（传 `label`，自带 Tooltip），移动独立应用只要求 `aria-label`；见 [design.md 5.3](references/design.md#53-无障碍与包容性)。
 - **传统应用框架分割线**：主内容区左边框和顶栏下边框使用 `input` 色（亮色黑 10%，暗色白 8%），其余分割线沿用 `border`。
 - **传统应用卡片**默认只显示边框，只有整卡可点击时才在悬停时加 `shadow-md`、聚焦时显示焦点环，位置保持不变，浮层保留阴影；按钮状态和尺寸沿用官方默认；圆角默认用官方值；可选的全圆角模式在 `<html data-radius="full">` 开启，自定义单行元素写 `radius-full:rounded-full`（见 design.md 6.5）。

@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useId, useState } from "react"
 import { ChevronDown, ChevronLeft, ChevronRight, ListFilter, Pencil } from "lucide-react"
 import { Link } from "react-router-dom"
 import { Badge } from "@/components/ui/badge"
@@ -9,7 +9,7 @@ import { Checkbox } from "@/components/ui/checkbox"
 import {
   DropdownMenu, DropdownMenuContent, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-import { RecordTable } from "@/components/layout/RecordTable"
+import { RecordActionHead, RecordTable } from "@/components/layout/RecordTable"
 import { SearchField } from "@/components/layout/ExampleControls"
 import { Pagination, PaginationContent, PaginationEllipsis, PaginationItem } from "@/components/ui/pagination"
 import { TableCell, TableHead, TableRow } from "@/components/ui/table"
@@ -104,6 +104,7 @@ function ProjectPagination({
 }
 
 export function ProjectsTable({ projects, saveProject }: ProjectStore) {
+  const tableId = useId()
   const [editing, setEditing] = useState<Project | null>(null)
   const recentProjects = [...projects].sort((a, b) => b.updated.localeCompare(a.updated))
   const [query, setQuery] = useState("")
@@ -196,7 +197,7 @@ export function ProjectsTable({ projects, saveProject }: ProjectStore) {
               <TableHead scope="col">优先级</TableHead>
               <TableHead scope="col">健康度</TableHead>
               <TableHead scope="col">预算</TableHead>
-              <TableHead scope="col" aria-label="编辑" />
+              <RecordActionHead visibleButtons={1} label="编辑" />
             </>
           )}
         >
@@ -215,13 +216,13 @@ export function ProjectsTable({ projects, saveProject }: ProjectStore) {
                 />
               </TableCell>
               <TableCell>{project.id}</TableCell>
-              <TableCell><Link className="font-medium hover:underline" to={`/examples/projects/${project.id}`}>{project.name}</Link></TableCell>
+              <TableCell><Link id={`${tableId}-${project.id}`} className="font-medium hover:underline" to={`/examples/projects/${project.id}`}>{project.name}</Link></TableCell>
               <TableCell><Badge variant="outline" className="rounded-full px-2.5 font-medium">{project.status}</Badge></TableCell>
               <TableCell>{project.priority}</TableCell>
               <TableCell><HealthIndicator health={project.health} /></TableCell>
               <TableCell className="font-medium tabular-nums">¥{currency.format(project.budget)}</TableCell>
               <TableCell className="text-right">
-                <IconButton variant="ghost" size="icon-sm" className="text-muted-foreground" label={`编辑${project.name}`} tooltip="编辑" onClick={() => setEditing(project)}><Pencil aria-hidden="true" /></IconButton>
+                <IconButton variant="ghost" size="icon-sm" className="text-muted-foreground" label="编辑" aria-describedby={`${tableId}-${project.id}`} onClick={() => setEditing(project)}><Pencil aria-hidden="true" /></IconButton>
               </TableCell>
             </TableRow>
           ))}

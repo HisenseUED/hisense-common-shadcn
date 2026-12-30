@@ -37,7 +37,7 @@ pangea-design-skill 为 arco 做了 60+ 份组件 API 零漂移镜像，因为 a
 | Attachment | `attachment.tsx` | 用户上传附件卡片、智能体交付物附件 |
 | Badge | `badge.tsx` | 状态标签 |
 | Button | `button.tsx` | 全局按钮。官方 variant 无法表达选中后悬停、展开时均保持同色的状态，因此仅扩展 `variant="selected"`，用于筛选标签和分类按钮。 |
-| Calendar | `calendar.tsx` | 澄清表单的日期范围选择（配合 Popover） |
+| Calendar | `calendar.tsx` | 单日与日期范围选择（配合 Popover） |
 | Checkbox | `checkbox.tsx` | 澄清表单多选字段 |
 | Combobox | `combobox.tsx` | 可输入搜索的下拉选择（基础表单的技术框架） |
 | Collapsible | `collapsible.tsx` | 项目环境分组和常见问题的展开与收起 |
@@ -86,7 +86,7 @@ Base UI 的 `DropdownMenu` 带有通用的 `focus:**:text-accent-foreground`，*
 
 ### 表单控件不得退回浏览器原生
 
-澄清表单的日期范围**必须**用 `Popover` + `Calendar` 组合，不用原生 `<input type="date">`——原生控件跨平台视觉与交互不受控。见 [design.md 3.3.1](../design.md#331-向智能体索要结构化信息用表单而不是追问)。
+表单日期优先用 shadcn [Date Picker](https://ui.shadcn.com/docs/components/base/date-picker) 组合。传统模板的 `src/components/layout/DatePicker.tsx` 支持单日和范围。澄清表单的日期范围**必须**用 `Popover` + `Calendar` 组合，不用原生 `<input type="date">`——原生控件跨平台视觉与交互不受控。见 [design.md 3.3.1](../design.md#331-向智能体索要结构化信息用表单而不是追问)。
 
 ### 日期依赖需锁定精确版本
 
