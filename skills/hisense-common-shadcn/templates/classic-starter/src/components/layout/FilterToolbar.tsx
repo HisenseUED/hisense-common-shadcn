@@ -38,7 +38,6 @@ export function FilterToolbar({ tabs, fields, onReset, search, children }: {
       <div role="toolbar" aria-label="列表操作" className="flex flex-wrap items-center gap-2">
         <div className="flex max-w-full flex-wrap items-center gap-2">
           {tabs}
-          {children}
           <Button
             type="button"
             variant="outline"
@@ -53,6 +52,7 @@ export function FilterToolbar({ tabs, fields, onReset, search, children }: {
               筛选{activeFilterCount > 0 && ` ${activeFilterCount}`}
             </span>
           </Button>
+          {children}
         </div>
         <div role="search" aria-label="列表搜索" className="ml-auto flex w-64 max-w-full items-center">
           <SearchField {...search} clearable />

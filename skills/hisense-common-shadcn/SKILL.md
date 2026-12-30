@@ -7,7 +7,7 @@ description: "⚠ 硬约束（最高优先级）：任何「生成/新建应用�
 
 海信通用原型的 React 实现说明：传统应用、AI 应用与混合形态，桌面与移动终端，共用一套主题、组件与规则。
 
-> **当前稳定基线：v2.0.8（2026-12-29）**。由 pangea-design-ai 1.1.0 更名并扩展：新增应用类型 × 终端选型、传统应用模板 `classic-starter`、移动端模板 `mobile-starter`、组件样式基线与趋势色。升级说明见仓库 `CHANGELOG.md`（不随分发包提供）。
+> **当前稳定基线：v2.1.0（2026-12-30）**。由 pangea-design-ai 1.1.0 更名并扩展：新增应用类型 × 终端选型、传统应用模板 `classic-starter`、移动端模板 `mobile-starter`、组件样式基线与趋势色。升级说明见仓库 `CHANGELOG.md`（不随分发包提供）。
 
 **设计规则事实源**：[references/design.md](references/design.md)，由《智能体产品交互设计指南 V1.4》（海信集团，提供骨架与三形态覆盖；人读原文留在仓库 `docs/`，不随分发包提供）与沉浸式、传统应用、移动端三份实测契约（提供已验证的具体数值与判定规则）合并而成。正文用〔指南〕/〔沉浸式契约〕/〔通用契约〕/〔传统契约〕/〔移动契约〕标注来源，**冲突时以 design.md 为准**——design.md 本身是自洽的，不需要回查原文。
 
@@ -145,7 +145,8 @@ description: "⚠ 硬约束（最高优先级）：任何「生成/新建应用�
 - **不引入状态管理库**，状态只用 React 内置能力，归属应用壳层或最近的合适组件。
 - 组件优先用已有基础件（`src/components/ui/`），需要新的从官方 base-nova registry 获取（`npx shadcn add <component>`），**不自建平行的按钮/输入框等基础控件**，不直接修改 `components/ui/` 源码。
 - **纯图标按钮**：桌面端用 `IconButton`（传 `label`，自带 Tooltip），移动独立应用只要求 `aria-label`；见 [design.md 5.3](references/design.md#53-无障碍与包容性)。
-- **静态卡片与分区不用阴影**，整卡可点击时悬停加 `shadow-sm`、聚焦显示焦点环、位置不变，浮层保留阴影；hover、尺寸沿用官方默认；圆角默认用官方值；可选的全圆角模式在 `<html data-radius="full">` 开启，自定义单行元素写 `radius-full:rounded-full`（见 design.md 6.5）。
+- **传统应用框架分割线**：主内容区左边框和顶栏下边框使用 `input` 色（亮色黑 10%，暗色白 8%），其余分割线沿用 `border`。
+- **传统应用卡片**默认只显示边框，只有整卡可点击时才在悬停时加 `shadow-md`、聚焦时显示焦点环，位置保持不变，浮层保留阴影；按钮状态和尺寸沿用官方默认；圆角默认用官方值；可选的全圆角模式在 `<html data-radius="full">` 开启，自定义单行元素写 `radius-full:rounded-full`（见 design.md 6.5）。
 - 图标统一 `import { XxxIcon } from 'lucide-react'`，不用裸 SVG（除非 lucide 无对应图标，需先向用户确认）。
 - 颜色**只用语义 Token**（`background`/`foreground`/`muted`/`accent`/`primary`/`primary-bg`/`selected`/`sidebar-*`/`success`/`warning`/`info`/`destructive`/`positive`/`negative`/`chart-*`），**不写裸 hex/rgb**，不用 Tailwind 调色板类，不绕过主题文件。趋势色红（`positive`）= 向好、蓝（`negative`）= 向差。
 - 样式用 Tailwind utility class + `cn()` 合并条件类名；避免 CSS Module / styled-components。
@@ -183,7 +184,7 @@ description: "⚠ 硬约束（最高优先级）：任何「生成/新建应用�
 | [异常处理](references/design.md#52-异常处理) | 说清"发生了什么/影响了什么/下一步怎么做"，不得暗示未完成的任务已成功 |
 | [无障碍](references/design.md#53-无障碍与包容性) | WCAG AA；纯图标按钮桌面用 IconButton（含 Tooltip）、移动只要 aria-label；移动独立应用触控≥44px；流式用 aria-live；**现有实现覆盖偏薄需主动补齐** |
 | [视觉基础](references/design.md#六视觉基础) | 正文 15px/1.6、辅助 14px/20px、次要 12px、传统应用顶栏标题 16px/600、顶栏说明用问号 Tooltip、正文说明直接显示在标题下方、传统应用内容区不限最大宽度；Badge 32px、卡片 600px、侧栏 240px 等已成契约 |
-| [组件样式基线](references/design.md#65-组件样式基线) | 沿用官方默认；不覆盖 hover；控件胶囊形走主题；静态卡片无阴影、可点击卡片悬停加阴影、浮层有阴影；勾选框只去阴影 |
+| [组件样式基线](references/design.md#65-组件样式基线) | 沿用官方默认；控件胶囊形走主题；传统应用卡片默认无阴影，仅整卡可点击时悬停加 `shadow-md`、浮层有阴影；勾选框只去阴影 |
 | [图表](references/design.md#66-图表) | recharts + 官方 chart 组件；单系列 primary；控件必须真实生效；role="img" 加概述 |
 | [演示边界](references/design.md#54-演示边界) | 纯前端模拟，示例数据与操作如实标注，未接入入口不伪造流程 |
 
@@ -226,7 +227,7 @@ description: "⚠ 硬约束（最高优先级）：任何「生成/新建应用�
 | 沉浸式 Agent | [immersive-shell.md](references/patterns/immersive-shell.md) | 左菜单（可选）+ 中对话流 + 右产物面板 |
 | 助手式 Copilot | [copilot-shell.md](references/patterns/copilot-shell.md) | 左资源区 + 中主工作区 + 右对话辅助区（或浮窗/抽屉） |
 | 组合式智能工作台 | [composite-workbench.md](references/patterns/composite-workbench.md) | 混合形态：业务 GUI 与完整对话承接同一任务 |
-| 传统应用 | [classic-shell.md](references/patterns/classic-shell.md) | sidebar-01 外壳 + 仪表板、基础列表页（新建与编辑用对话框，超高时改用抽屉）、基础详情页（分割线分区、顶栏标题前返回、右侧操作）、表单、设置、结果页、异常页（登录用企业 SSO，不提供模板） |
+| 传统应用 | [classic-shell.md](references/patterns/classic-shell.md) | sidebar-01 外壳 + 仪表板、基础列表（新建与编辑用对话框，超高时改用抽屉）、文件列表、系统列表、常见问题（主题筛选与折叠问答）、基础详情（分割线分区、顶栏标题前返回、右侧操作）、表单、设置、结果页、异常页（登录用企业 SSO，不提供模板） |
 | 移动独立应用 | [mobile-shell.md](references/patterns/mobile-shell.md) | 402 基准缩放、触屏交互、逐层返回、移动 Composer、可选飞书宿主预览 |
 
 ### 机读索引

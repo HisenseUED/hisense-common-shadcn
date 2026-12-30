@@ -1,7 +1,8 @@
-import { ArrowDown, ArrowUp, ArrowUpDown, ChevronDown, ChevronLeft, ChevronRight, Columns3, MoreHorizontal, Plus, Upload } from "lucide-react"
+import { ArrowDown, ArrowUp, ArrowUpDown, ChevronDown, ChevronLeft, ChevronRight, Columns3, FolderKanban, MoreHorizontal, Plus, Search, Upload } from "lucide-react"
 import { useState } from "react"
 import { Link, useSearchParams } from "react-router-dom"
 import { toast } from "sonner"
+import { ListEmpty } from "@/components/layout/ExampleControls"
 import { DemoSettings } from "@/components/layout/DemoSettings"
 import { PageHeader } from "@/components/layout/PageHeader"
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog"
@@ -179,11 +180,13 @@ export function ListPage({ projects, saveProject }: ProjectStore) {
     })
   }
 
-  const tableShown = state !== "loading" && state !== "error" && state !== "empty" && rows.length > 0
+  const ready = state !== "loading" && state !== "error"
+  const showEmpty = ready && (state === "empty" || rows.length === 0)
+  const tableShown = ready && !showEmpty
   return (
     <div data-page-fill className="flex flex-col gap-4 md:min-h-0 md:flex-1">
       <PageHeader
-        title="基础列表页"
+        title="基础列表"
         description="按名称、编号、负责人、部门或状态查找项目，支持排序、导出和列设置。数据为模拟数据。"
         actions={(
           <>
@@ -244,7 +247,7 @@ export function ListPage({ projects, saveProject }: ProjectStore) {
           </DropdownMenuContent>
         </DropdownMenu>
       </FilterToolbar>
-      <section aria-label="项目列表" className={cn(recordTableFrame, "flex flex-col md:min-h-0 md:flex-1")}>
+      <section aria-label="项目列表" className={cn("flex flex-col md:min-h-0 md:flex-1", !showEmpty && recordTableFrame)}>
 
         {state === "loading" ? (
           <div className="space-y-4 p-5" role="status">
@@ -263,20 +266,20 @@ export function ListPage({ projects, saveProject }: ProjectStore) {
               toast.success("已重新加载项目")
             }}>重试</Button>
           </div>
-        ) : state === "empty" || rows.length === 0 ? (
-          <div className="space-y-3 px-4 py-12 text-center">
-            <div role="status">
-              <h2 className="font-semibold">没有找到项目</h2>
-              <p className="mt-1 text-sm text-muted-foreground">{filtered ? "调整搜索或筛选条件后再试。" : "还没有项目，点击顶栏的「新建项目」开始创建。"}</p>
-            </div>
-            {(filtered || state === "empty") && (
-              <Button variant="outline" onClick={() => {
+        ) : showEmpty ? (
+          filtered && state !== "empty" ? (
+            <ListEmpty icon={Search} title="没有找到项目" description="试试其他关键词，或清除搜索和筛选条件。">
+              <Button size="sm" variant="outline" onClick={() => {
                 resetFilters()
-                showState("")
                 document.getElementById("project-search")?.focus()
               }}>清除筛选</Button>
-            )}
-          </div>
+            </ListEmpty>
+          ) : (
+            <ListEmpty icon={FolderKanban} title="暂无项目" description="新建或导入项目后，可以在这里查看和管理项目。">
+              <Button size="sm" onClick={() => setEditor({})}><Plus aria-hidden="true" />新建项目</Button>
+              {state === "empty" && <Button size="sm" variant="outline" onClick={() => showState("")}>恢复示例数据</Button>}
+            </ListEmpty>
+          )
         ) : (
           <div className="min-h-0 flex-1 *:data-[slot=table-container]:h-full *:data-[slot=table-container]:overflow-auto">
             <RecordTable
@@ -299,7 +302,7 @@ export function ListPage({ projects, saveProject }: ProjectStore) {
                   <TableHead scope="col" className="min-w-32">状态</TableHead>
                   {show("progress") && <SortHead column="progress" label="进度" className="min-w-40" sort={sort} onSort={toggleSort} />}
                   {show("updated") && <SortHead column="updated" label="最近更新" className="min-w-40" sort={sort} onSort={toggleSort} />}
-                  <TableHead scope="col" className={cn(frozenActions, "w-14 min-w-14")}>操作</TableHead>
+                  <TableHead scope="col" className={cn(frozenActions, "w-14 min-w-14")} aria-label="操作" />
                 </>
               )}
             >

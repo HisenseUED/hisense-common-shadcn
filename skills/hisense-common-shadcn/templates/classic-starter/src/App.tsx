@@ -7,6 +7,7 @@ import { projects as initialProjects, saveProjectData, type ProjectStore } from 
 const DashboardPage = lazy(() => import("@/pages/dashboard/DashboardPage").then((m) => ({ default: m.DashboardPage })))
 const TrainingPage = lazy(() => import("@/pages/training/TrainingPage"))
 const OperationsPage = lazy(() => import("@/pages/operations/OperationsPage"))
+const FaqPage = lazy(() => import("@/pages/faq/FaqPage"))
 const FilesPage = lazy(() => import("@/pages/files/FilesPage"))
 const ListPage = lazy(() => import("@/pages/examples/ListPage").then((m) => ({ default: m.ListPage })))
 const DetailPage = lazy(() => import("@/pages/examples/DetailPage").then((m) => ({ default: m.DetailPage })))
@@ -29,7 +30,8 @@ export function App() {
         <Route index element={<DashboardPage {...store} />} />
         <Route path="examples/training" element={<TrainingPage />} />
         <Route path="examples/operations" element={<OperationsPage />} />
-        <Route path="examples/files" element={<FilesPage />} />
+        <Route path="examples/files/:folder?" element={<FilesPage />} />
+        <Route path="examples/faq" element={<FaqPage />} />
         <Route path="examples/list" element={<ListPage {...store} />} />
         <Route path="examples/projects/:id" element={<DetailPage {...store} />} />
         <Route path="examples/basic-form" element={<BasicFormPage />} />

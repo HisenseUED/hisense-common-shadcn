@@ -1,9 +1,11 @@
-import { ArrowDownWideNarrow, Clock, Folder, FolderPlus, Grid2X2, List, Star, Upload } from "lucide-react"
+import { ArrowDownWideNarrow, Clock, Folder, FolderOpen, FolderPlus, Grid2X2, List, Star, Upload } from "lucide-react"
 import { useState } from "react"
+import { Link, useParams } from "react-router-dom"
 import { toast } from "sonner"
 import { IconButton } from "@/components/icon-button"
 import { clickableCard, stretchedAction } from "@/components/layout/CardInteraction"
-import { MoreActions, NoResults } from "@/components/layout/ExampleControls"
+import { ListEmpty, MoreActions, NoResults } from "@/components/layout/ExampleControls"
+import { RecordTable } from "@/components/layout/RecordTable"
 import { FilterToolbar } from "@/components/layout/FilterToolbar"
 import { PageHeader } from "@/components/layout/PageHeader"
 import { Button } from "@/components/ui/button"
@@ -15,15 +17,16 @@ import {
   DropdownMenuRadioItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
+import { TableCell, TableHead, TableRow } from "@/components/ui/table"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
+import { cn } from "@/lib/utils"
 import { files, folders, types, type FileEntry } from "./data"
 
-function FolderGrid({ items, open }: { items: typeof folders; open: (name: string) => void }) {
+function FolderGrid({ items }: { items: typeof folders }) {
   return (
     <section className="min-w-0 space-y-2">
       <div className="flex items-center justify-between">
-        <h2 className="text-lg font-medium">文件夹</h2>
+        <h2 className="text-base font-medium">文件夹</h2>
         <span className="text-sm text-muted-foreground">{items.length} 个文件夹</span>
       </div>
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
@@ -35,10 +38,10 @@ function FolderGrid({ items, open }: { items: typeof folders; open: (name: strin
                   <Folder className="size-5" />
                 </div>
                 <div>
-                  <CardTitle className="group-data-[size=sm]/card:text-base">
-                    <button type="button" className={stretchedAction} onClick={() => open(folder.name)}>
+                  <CardTitle>
+                    <Link className={stretchedAction} to={`/examples/files/${encodeURIComponent(folder.name)}`}>
                       {folder.name}
-                    </button>
+                    </Link>
                   </CardTitle>
                   <CardDescription className="text-xs">{folder.count} 个文件</CardDescription>
                 </div>
@@ -88,42 +91,43 @@ function FileCollection({
   }
   if (!grid)
     return (
-      <Card className="min-w-0 py-0 shadow-none">
-        <Table aria-label="全部文件" className="whitespace-nowrap [&_td]:px-4 [&_td]:py-3 [&_th]:px-4">
-          <TableHeader>
-            <TableRow className="hover:bg-transparent">
-              <TableHead>名称</TableHead>
-              <TableHead>修改人</TableHead>
-              <TableHead>修改时间</TableHead>
-              <TableHead>大小</TableHead>
-              <TableHead>操作</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {items.map((file) => {
-              const Icon = types[file.type]
-              return (
-                <TableRow key={file.name} className="motion-reduce:transition-none">
-                  <TableCell>
-                    <span className="flex items-center gap-2 font-medium">
-                      <Icon className="size-5 text-muted-foreground" />
-                      {file.name}
-                    </span>
-                  </TableCell>
-                  <TableCell>{file.owner}</TableCell>
-                  <TableCell>{file.modified}</TableCell>
-                  <TableCell>{file.size}</TableCell>
-                  <TableCell>
-                    <div className="flex gap-1">
-                      {star(file.name)}
-                      <MoreActions name={file.name} actions={["下载", "分享", "重命名"]} />
-                    </div>
-                  </TableCell>
-                </TableRow>
-              )
-            })}
-          </TableBody>
-        </Table>
+      <Card className="min-w-0 py-0">
+        <RecordTable
+          aria-label="全部文件"
+          className="whitespace-nowrap [&_td]:px-4 [&_th]:px-4"
+          header={(
+            <>
+              <TableHead scope="col">名称</TableHead>
+              <TableHead scope="col">修改人</TableHead>
+              <TableHead scope="col">修改时间</TableHead>
+              <TableHead scope="col">大小</TableHead>
+              <TableHead scope="col" aria-label="操作" />
+            </>
+          )}
+        >
+          {items.map((file) => {
+            const Icon = types[file.type]
+            return (
+              <TableRow key={file.name} className="motion-reduce:transition-none">
+                <TableCell>
+                  <span className="flex items-center gap-2 font-medium">
+                    <Icon className="size-5 text-muted-foreground" />
+                    {file.name}
+                  </span>
+                </TableCell>
+                <TableCell>{file.owner}</TableCell>
+                <TableCell>{file.modified}</TableCell>
+                <TableCell>{file.size}</TableCell>
+                <TableCell>
+                  <div className="flex gap-1">
+                    {star(file.name)}
+                    <MoreActions name={file.name} actions={["下载", "分享", "重命名"]} />
+                  </div>
+                </TableCell>
+              </TableRow>
+            )
+          })}
+        </RecordTable>
       </Card>
     )
   return (
@@ -143,12 +147,12 @@ function FileCollection({
               </div>
             </CardContent>
             <CardHeader>
-              <CardTitle className="break-all group-data-[size=sm]/card:text-base">
+              <CardTitle className="break-all">
                 <button type="button" className={stretchedAction} onClick={() => toast(`演示操作 · 打开 ${file.name}`)}>
                   {file.name}
                 </button>
               </CardTitle>
-              <CardDescription>
+              <CardDescription className="text-xs">
                 由 {file.owner} 于 {file.modified} 修改
               </CardDescription>
               <CardAction className="relative z-10">
@@ -163,28 +167,76 @@ function FileCollection({
 }
 
 export default function FilesPage() {
-  const [query, setQuery] = useState("")
+  const { folder: folderName } = useParams()
   const [view, setView] = useState("grid")
-  const [type, setType] = useState<string | null>(null)
-  const [folder, setFolder] = useState<string | null>(null)
-  const [star, setStar] = useState<string | null>(null)
   const [sort, setSort] = useState("最近修改")
   const [stars, setStars] = useState(
     () => new Set<string>(files.filter((file) => file.starred).map((file) => file.name)),
   )
+
+  function toggle(name: string) {
+    setStars((previous) => {
+      const next = new Set(previous)
+      if (next.has(name)) next.delete(name)
+      else next.add(name)
+      return next
+    })
+  }
+
+  if (folderName && !folders.some((item) => item.name === folderName)) {
+    return (
+      <>
+        <PageHeader title="文件夹不存在" backTo="/examples/files" backLabel="返回文件列表" />
+        <ListEmpty icon={FolderOpen} title="未找到此文件夹" description="请返回文件列表，选择其他文件夹。" />
+      </>
+    )
+  }
+
+  return (
+    <FileBrowser
+      key={folderName}
+      folderName={folderName}
+      view={view}
+      setView={setView}
+      sort={sort}
+      setSort={setSort}
+      stars={stars}
+      toggle={toggle}
+    />
+  )
+}
+
+function FileBrowser({ folderName, view, setView, sort, setSort, stars, toggle }: {
+  folderName?: string
+  view: string
+  setView: (view: string) => void
+  sort: string
+  setSort: (sort: string) => void
+  stars: Set<string>
+  toggle: (name: string) => void
+}) {
+  const [query, setQuery] = useState("")
+  const [type, setType] = useState<string | null>(null)
+  const [folder, setFolder] = useState<string | null>(null)
+  const [star, setStar] = useState<string | null>(null)
+  const currentFolder = folderName ?? folder
+  const scopedFiles = currentFolder ? files.filter((file) => file.folder === currentFolder) : files
   const term = query.trim().toLowerCase()
   const matches = (name: string) => name.toLowerCase().includes(term)
-  const visibleFolders = !type && !folder && !star ? folders.filter((item) => matches(item.name)) : []
-  const visibleFiles = files.filter(
+  const visibleFolders = !type && !currentFolder && !star ? folders.filter((item) => matches(item.name)) : []
+  const visibleFiles = scopedFiles.filter(
     (file) =>
       matches(file.name) &&
       (!type || file.type === type) &&
-      (!folder || file.folder === folder) &&
       (!star || stars.has(file.name) === (star === "已加星标")),
   )
   if (sort === "名称") {
     visibleFiles.sort((a, b) => a.name.localeCompare(b.name, "zh-CN"))
     visibleFolders.sort((a, b) => a.name.localeCompare(b.name, "zh-CN"))
+  }
+
+  function upload() {
+    toast("演示操作 · 上传")
   }
 
   function resetFilters() {
@@ -193,26 +245,12 @@ export default function FilesPage() {
     setStar(null)
   }
 
-  function openFolder(name: string) {
-    if (!files.some((file) => file.folder === name)) {
-      toast("演示操作 · 打开文件夹")
-      return
-    }
-    setQuery("")
-    setFolder(name)
-  }
-
-  function toggle(name: string) {
-    const next = new Set(stars)
-    if (next.has(name)) next.delete(name)
-    else next.add(name)
-    setStars(next)
-  }
-
   return (
     <div className="grid min-w-0 gap-4">
       <PageHeader
-        title="文件管理"
+        title={folderName ?? "文件列表"}
+        backTo={folderName ? "/examples/files" : undefined}
+        backLabel="返回文件列表"
         description="整理和查找海信项目资料。数据为模拟数据。"
         actions={
           <>
@@ -220,7 +258,7 @@ export default function FilesPage() {
               <FolderPlus />
               新建文件夹
             </Button>
-            <Button onClick={() => toast("演示操作 · 上传")}>
+            <Button onClick={upload}>
               <Upload />
               上传
             </Button>
@@ -230,11 +268,11 @@ export default function FilesPage() {
       <FilterToolbar
         fields={[
           { id: "file-type", label: "文件类型", options: Object.keys(types), value: type, setValue: setType },
-          { id: "file-folder", label: "文件夹", options: folders.map(({ name }) => name), value: folder, setValue: setFolder },
+          ...(!folderName ? [{ id: "file-folder", label: "文件夹", options: folders.map(({ name }) => name), value: folder, setValue: setFolder }] : []),
           { id: "file-star", label: "星标", options: ["已加星标", "未加星标"], value: star, setValue: setStar },
         ]}
         onReset={resetFilters}
-        search={{ id: "file-search", label: "搜索文件和文件夹", value: query, onChange: setQuery }}
+        search={{ id: "file-search", label: folderName ? "搜索文件" : "搜索文件和文件夹", value: query, onChange: setQuery }}
       >
         <DropdownMenu>
           <DropdownMenuTrigger render={<Button variant="outline"><ArrowDownWideNarrow aria-hidden="true" />排序</Button>} />
@@ -246,11 +284,11 @@ export default function FilesPage() {
           </DropdownMenuContent>
         </DropdownMenu>
       </FilterToolbar>
-      {visibleFolders.length > 0 && <FolderGrid items={visibleFolders} open={openFolder} />}
+      {visibleFolders.length > 0 && <FolderGrid items={visibleFolders} />}
       {visibleFiles.length > 0 && (
-        <section className="min-w-0 space-y-2">
+        <section className={cn("min-w-0 space-y-2", visibleFolders.length > 0 && "mt-2")}>
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-lg font-medium">全部文件</h2>
+            <h2 className="text-base font-medium">全部文件</h2>
             <ToggleGroup
               aria-label="文件视图"
               variant="outline"
@@ -274,7 +312,11 @@ export default function FilesPage() {
           <FileCollection items={visibleFiles} grid={view === "grid"} stars={stars} toggle={toggle} />
         </section>
       )}
-      {!visibleFiles.length && !visibleFolders.length && (
+      {folderName && !scopedFiles.length ? (
+        <ListEmpty icon={FolderOpen} title="此文件夹暂无文件" description="上传文件后，可以在这里查看和管理文件。">
+          <Button size="sm" onClick={upload}><Upload aria-hidden="true" />上传</Button>
+        </ListEmpty>
+      ) : !visibleFiles.length && !visibleFolders.length && (
         <NoResults
           reset={() => {
             setQuery("")

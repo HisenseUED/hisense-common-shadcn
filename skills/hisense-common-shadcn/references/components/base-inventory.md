@@ -40,7 +40,7 @@ pangea-design-skill 为 arco 做了 60+ 份组件 API 零漂移镜像，因为 a
 | Calendar | `calendar.tsx` | 澄清表单的日期范围选择（配合 Popover） |
 | Checkbox | `checkbox.tsx` | 澄清表单多选字段 |
 | Combobox | `combobox.tsx` | 可输入搜索的下拉选择（基础表单的技术框架） |
-| Collapsible | `collapsible.tsx` | 项目环境分组的展开与收起 |
+| Collapsible | `collapsible.tsx` | 项目环境分组和常见问题的展开与收起 |
 | Dialog | `dialog.tsx` | 重命名对话框、点踩反馈弹窗 |
 | DropdownMenu | `dropdown-menu.tsx` | 输入区添加菜单、消息更多操作、侧栏对话更多菜单 |
 | Empty | `empty.tsx` | 空项目与搜索无结果提示 |

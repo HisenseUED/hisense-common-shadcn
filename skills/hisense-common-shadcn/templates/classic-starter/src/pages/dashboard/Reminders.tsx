@@ -13,7 +13,7 @@ const goalPercent = Math.round((delivered / goal) * 100)
 export function Reminders() {
   return (
     <section className="grid grid-cols-1 gap-4 xl:grid-cols-12" aria-label="会议与交付目标">
-      <Card className="shadow-none xl:col-span-8">
+      <Card className="xl:col-span-8">
         <CardHeader className="flex items-center justify-between gap-2 px-4">
           <CardTitle>今日会议</CardTitle>
           <Button size="sm" variant="outline" nativeButton={false} render={<Link role="link" to="/status/coming-soon" />}><CalendarDays aria-hidden="true" />查看日程</Button>
@@ -43,7 +43,7 @@ export function Reminders() {
         </CardContent>
       </Card>
 
-      <Card className="shadow-none xl:col-span-4">
+      <Card className="xl:col-span-4">
         <CardHeader className="px-4"><CardTitle>本月交付目标</CardTitle></CardHeader>
         <CardContent className="space-y-1 px-4">
           <div className="flex items-end justify-between gap-3 tabular-nums">

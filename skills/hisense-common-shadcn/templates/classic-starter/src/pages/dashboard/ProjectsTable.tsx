@@ -9,9 +9,10 @@ import { Checkbox } from "@/components/ui/checkbox"
 import {
   DropdownMenu, DropdownMenuContent, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
+import { RecordTable } from "@/components/layout/RecordTable"
 import { SearchField } from "@/components/layout/ExampleControls"
 import { Pagination, PaginationContent, PaginationEllipsis, PaginationItem } from "@/components/ui/pagination"
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
+import { TableCell, TableHead, TableRow } from "@/components/ui/table"
 import { cn } from "@/lib/utils"
 import { ProjectForm } from "@/pages/examples/ProjectForm"
 import { healths, statuses, type Project, type ProjectHealth, type ProjectStore } from "@/pages/examples/projects"
@@ -53,7 +54,7 @@ function HealthIndicator({ health }: { health: ProjectHealth }) {
       <span className="sr-only">{health}</span>
       {Array.from({ length: 18 }, (_, index) => (
         <span key={index} aria-hidden="true" className={cn(
-          "h-5 w-1 rounded-full", index < healthBars[health] ? "bg-success-foreground" : "bg-success-foreground/15",
+          "h-4 w-1 rounded-full", index < healthBars[health] ? "bg-success-foreground" : "bg-success-foreground/15",
         )} />
       ))}
     </div>
@@ -134,7 +135,7 @@ export function ProjectsTable({ projects, saveProject }: ProjectStore) {
   }
 
   return (
-    <Card className="min-w-0 shadow-none">
+    <Card className="min-w-0">
       <CardHeader className="flex flex-wrap items-start justify-between gap-3 px-4">
         <div className="space-y-1.5">
           <CardTitle>最近项目</CardTitle>
@@ -174,9 +175,11 @@ export function ProjectsTable({ projects, saveProject }: ProjectStore) {
             />
           </div>
         </div>
-        <Table aria-label="最近项目" className="whitespace-nowrap [&_td]:px-4 [&_td]:py-4 [&_th]:px-4">
-          <TableHeader className="border-t [&_th]:h-11 [&_th]:text-sm [&_th]:font-medium [&_th]:text-foreground">
-            <TableRow className="border-border/50 hover:bg-transparent">
+        <RecordTable
+          aria-label="最近项目"
+          className="border-t whitespace-nowrap [&_td]:px-4 [&_th]:px-4"
+          header={(
+            <>
               <TableHead scope="col" className="w-10">
                 <Checkbox
                   aria-label="全选本页项目"
@@ -193,43 +196,41 @@ export function ProjectsTable({ projects, saveProject }: ProjectStore) {
               <TableHead scope="col">优先级</TableHead>
               <TableHead scope="col">健康度</TableHead>
               <TableHead scope="col">预算</TableHead>
-              <TableHead scope="col" className="text-right">编辑</TableHead>
+              <TableHead scope="col" aria-label="编辑" />
+            </>
+          )}
+        >
+          {visible.map((project) => (
+            <TableRow
+              key={project.id}
+              data-state={selected.has(project.id) ? "selected" : undefined}
+              className="motion-reduce:transition-none"
+            >
+              <TableCell>
+                <Checkbox
+                  aria-label={`选择${project.name}`}
+                  className="shadow-none"
+                  checked={selected.has(project.id)}
+                  onCheckedChange={(checked) => updateSelection([project.id], checked === true)}
+                />
+              </TableCell>
+              <TableCell>{project.id}</TableCell>
+              <TableCell><Link className="font-medium hover:underline" to={`/examples/projects/${project.id}`}>{project.name}</Link></TableCell>
+              <TableCell><Badge variant="outline" className="rounded-full px-2.5 font-medium">{project.status}</Badge></TableCell>
+              <TableCell>{project.priority}</TableCell>
+              <TableCell><HealthIndicator health={project.health} /></TableCell>
+              <TableCell className="font-medium tabular-nums">¥{currency.format(project.budget)}</TableCell>
+              <TableCell className="text-right">
+                <IconButton variant="ghost" size="icon-sm" className="text-muted-foreground" label={`编辑${project.name}`} tooltip="编辑" onClick={() => setEditing(project)}><Pencil aria-hidden="true" /></IconButton>
+              </TableCell>
             </TableRow>
-          </TableHeader>
-
-          <TableBody>
-            {visible.map((project) => (
-              <TableRow
-                key={project.id}
-                data-state={selected.has(project.id) ? "selected" : undefined}
-                className="border-border/50 motion-reduce:transition-none"
-              >
-                <TableCell>
-                  <Checkbox
-                    aria-label={`选择${project.name}`}
-                    className="shadow-none"
-                    checked={selected.has(project.id)}
-                    onCheckedChange={(checked) => updateSelection([project.id], checked === true)}
-                  />
-                </TableCell>
-                <TableCell>{project.id}</TableCell>
-                <TableCell><Link className="font-medium hover:underline" to={`/examples/projects/${project.id}`}>{project.name}</Link></TableCell>
-                <TableCell><Badge variant="outline" className="rounded-full px-2.5 font-medium">{project.status}</Badge></TableCell>
-                <TableCell>{project.priority}</TableCell>
-                <TableCell><HealthIndicator health={project.health} /></TableCell>
-                <TableCell className="font-medium tabular-nums">¥{currency.format(project.budget)}</TableCell>
-                <TableCell className="text-right">
-                  <IconButton variant="ghost" className="text-muted-foreground" label={`编辑${project.name}`} onClick={() => setEditing(project)}><Pencil aria-hidden="true" /></IconButton>
-                </TableCell>
-              </TableRow>
-            ))}
-            {visible.length === 0 && (
-              <TableRow className="hover:bg-transparent">
-                <TableCell colSpan={8} className="h-24 text-center">没有匹配的项目</TableCell>
-              </TableRow>
-            )}
-          </TableBody>
-        </Table>
+          ))}
+          {visible.length === 0 && (
+            <TableRow className="hover:bg-transparent">
+              <TableCell colSpan={8} className="text-center">没有匹配的项目</TableCell>
+            </TableRow>
+          )}
+        </RecordTable>
         <div className="flex flex-wrap items-center justify-between gap-2 px-4">
           <p className="text-sm text-muted-foreground" role="status">
             显示 {visible.length} 条，共 {filtered.length} 个项目

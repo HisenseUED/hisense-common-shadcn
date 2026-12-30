@@ -21,7 +21,7 @@ export function TaskFlow() {
   const chartSummary = data.map(({ month, completed }) => `${month}${completed}项`).join("、")
 
   return (
-    <Card className="shadow-none">
+    <Card>
       <CardHeader className="flex items-center justify-between gap-2 px-4">
         <CardTitle>任务完成趋势</CardTitle>
         <Select value={String(months)} items={taskRanges.map((range) => ({ value: String(range), label: `近 ${range} 个月` }))} onValueChange={(value) => { if (value) setMonths(Number(value)) }}>

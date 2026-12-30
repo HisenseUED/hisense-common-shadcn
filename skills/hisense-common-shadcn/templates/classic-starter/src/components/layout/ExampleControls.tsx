@@ -1,5 +1,5 @@
-import { EllipsisVertical, Search, SearchX, X } from "lucide-react"
-import { useEffect, useRef } from "react"
+import { EllipsisVertical, Search, X, type LucideIcon } from "lucide-react"
+import { useEffect, useRef, type ReactNode } from "react"
 import { toast } from "sonner"
 import { IconButton } from "@/components/icon-button"
 import { Button } from "@/components/ui/button"
@@ -9,7 +9,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-import { Empty, EmptyContent, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty"
+import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty"
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group"
 import { Kbd } from "@/components/ui/kbd"
 
@@ -104,20 +104,29 @@ export function MoreActions({ name, actions }: { name: string; actions: string[]
   )
 }
 
+export function ListEmpty({ icon: Icon, title, description, children, className = "border" }: {
+  icon: LucideIcon
+  title: string
+  description: string
+  children?: ReactNode
+  className?: string
+}) {
+  return (
+    <Empty className={className}>
+      <EmptyHeader role="status">
+        <EmptyMedia variant="icon"><Icon aria-hidden="true" /></EmptyMedia>
+        <EmptyTitle>{title}</EmptyTitle>
+        <EmptyDescription>{description}</EmptyDescription>
+      </EmptyHeader>
+      {children && <EmptyContent className="flex-row flex-wrap justify-center">{children}</EmptyContent>}
+    </Empty>
+  )
+}
+
 export function NoResults({ reset }: { reset: () => void }) {
   return (
-    <Empty>
-      <EmptyHeader>
-        <EmptyMedia variant="icon">
-          <SearchX />
-        </EmptyMedia>
-        <EmptyTitle>没有匹配的结果</EmptyTitle>
-      </EmptyHeader>
-      <EmptyContent>
-        <Button variant="outline" onClick={reset}>
-          重置搜索和筛选
-        </Button>
-      </EmptyContent>
-    </Empty>
+    <ListEmpty icon={Search} title="没有匹配的结果" description="试试其他关键词，或清除搜索和筛选条件。">
+      <Button size="sm" variant="outline" onClick={reset}>重置搜索和筛选</Button>
+    </ListEmpty>
   )
 }

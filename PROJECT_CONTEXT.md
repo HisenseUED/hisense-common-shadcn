@@ -1,6 +1,6 @@
 # 项目上下文台账（PROJECT_CONTEXT）
 
-> 本文件是跨会话、跨软件、跨电脑的单一事实源。只记录对后续工作仍有用的当前事实、关键决策、文件地图和待办。最后更新：**2026-12-29**。
+> 本文件是跨会话、跨软件、跨电脑的单一事实源。只记录对后续工作仍有用的当前事实、关键决策、文件地图和待办。最后更新：**2026-12-30**。
 
 ## 1. 项目定位
 
@@ -12,7 +12,7 @@
 - 使用者：PM 用 mock 数据制作高保真 demo；开发者在同一底座上继续接入真实业务。
 - 形态：沉浸式 Agent 和助手式 Copilot 各有独立模板；嵌入式按场景设计，不固化模板。2.0.0 新增传统应用 `classic-starter` 与移动端 `mobile-starter`（规则见 `patterns/classic-shell.md`、`patterns/mobile-shell.md`）。
 - 设计规则事实源：`skills/hisense-common-shadcn/references/design.md`。
-- 当前稳定版本：**v2.0.8（2026-12-29）**。
+- 当前稳定版本：**v2.1.0（2026-12-30）**。
 - 组合支持：组合式智能工作台是产品组织模式，页面／任务仍选择三种基础形态；已完成设计契约与公共 Section 的 input／onSend／sending；保留 legacy 默认行为。分析与采购两类前端样例直接消费公共组件，不新增第三套模板或整套任务迁移器；既有构建体积告警仍存在。
 
 ## 2. 当前状态
@@ -36,7 +36,7 @@
 - 沉浸式新对话会先按 trigger 匹配已有场景，keyword 使用最长命中优先，regex 只在 keyword 未命中时兜底；命中后保留用户真实输入和附件。
 - 审批状态由场景末轮 `awaitingApproval` 派生，不在会话 meta 重复手写；审批结果支持 `productBlock`。
 - `check-scripts.mjs` 校验审批末轮、确认卡、approved/rejected 双分支、孤立 outcomes 和 trigger 冲突。
-- 根级门禁包含 package 类型检查、模板漂移、组件文档和两套模板 gate。
+- 根级门禁包含 package 类型检查、模板漂移、组件文档和四套模板 gate。
 - v1.1.0 根级 `npm run gate`、`git diff --check` 与 ZIP 解压到仓库外后的双模板独立 `npm ci && npm run gate` 均已通过；同步漂移为 0，组件文档 41 份通过，25 项组合浏览器测试通过，无新增 lint warning。双模板仍有初始 chunk >500 kB 告警，未提高阈值；依赖审计提示未通过强制升级处理。
 
 ### Website
@@ -48,9 +48,9 @@
 
 ### 发布物
 
-- 当前归档：`releases/pangea-design-ai-v1.1.0.zip`（285 entries，690,989 bytes；SHA-256 `63f98a11505e7ef34dc46a7a7edac27e721eba25d784361ef48de362d27cb27b`）。
-- 历史归档继续保留：`pangea-design-ai-v1.0.0.zip`、`pangea-design-ai-v0.3.0.zip`、`pangea-design-ai-v0.2.0.zip`、`pangea-design-ai-v0.1.0.zip`、`agent-ux-react-v0.1.0.zip`。
-- ZIP 排除 `node_modules`、`dist`、`.DS_Store` 和模板 `.workbuddy`；发布前校验归档根目录、版本号、关键组件、CRC 与双模板独立安装。
+- 当前归档：`releases/hisense-common-shadcn-v2.1.0.zip`，包含技能说明、设计规范与四套模板。
+- 历史版本保留在本地 `releases/` 目录，旧仓库归档按原版本管理。
+- ZIP 排除 `node_modules`、`dist`、`.DS_Store` 和模板 `.workbuddy`；发布前校验归档根目录、版本号、关键组件、CRC 与四套模板独立安装。
 - 不自动执行 `git commit` 或 `git push`。
 
 ## 3. 不可破坏的关键决策
@@ -128,14 +128,14 @@ git diff --check
 
 版本发布：
 
-1. 同步根、`packages/ui` 和两套 active 模板的版本。
+1. 同步根、`packages/ui` 和四套 active 模板的版本。
 2. 用 `npm install --package-lock-only` 重算 lockfile。
 3. 整理 CHANGELOG、README、SKILL.md 和本台账。
 4. 从 `skills/hisense-common-shadcn/` 打包 ZIP，保留历史归档。
 5. 验证 ZIP 完整性与根级 gate；不自动提交或推送。
 
 ## 6. 当前待办
-- [ ] **2.0.0 统一基线**（v2.0.0 已发布 2026-12-21；阶段：P0 留存 v3 ✅ → P1 快照导入与更名 ✅ → P2 基准文档 ✅ → P3 classic-starter ✅ → P4 mobile-starter ✅ → P5 skill 规则 ✅（两维选型、放宽第三道门、内部包名）→ P6 下游迁移（HiMate 只留业务规则、SRM 改调用名、experience-designer 方向 B 改引用、发布 2.0.0）→ P7 删除 `pangea-design-ai` 别名、发布 2.1.0）。决策：Tailwind v4 + Base UI；primary teal-600 与 Geist 保持，白字 3.67:1 为已确认例外；趋势色红 = 向好、蓝 = 向差；移动端纳入通用基准；P1 只导入快照不导入历史（原历史含个人信息，保留在原仓库）。
+- [ ] **2.0.0 统一基线**（v2.0.0 已发布 2026-12-21；阶段：P0 留存 v3 ✅ → P1 快照导入与更名 ✅ → P2 基准文档 ✅ → P3 classic-starter ✅ → P4 mobile-starter ✅ → P5 skill 规则 ✅（两维选型、放宽第三道门、内部包名）→ P6 下游迁移（HiMate 只留业务规则、SRM 改调用名、experience-designer 方向 B 改引用、发布 2.0.0）→ P7 旧名兼容入口暂时保留，待下游迁移完成后再评估移除）。决策：Tailwind v4 + Base UI；primary teal-600 与 Geist 保持，白字 3.67:1 为已确认例外；趋势色红 = 向好、蓝 = 向差；移动端纳入通用基准；P1 只导入快照不导入历史（原历史含个人信息，保留在原仓库）。
 
 - [x] 组合模式第二阶段基线：在 `tests/composite-workbench/` 独立样例完成三类链路及故障／窄屏验证，当时 16 项浏览器测试通过，使用局部适配器，未改 AskHR 或 canonical／模板。此为历史基线，现已由第三阶段公共接口与 25 项验证接替；详见该目录 `REPORT.md`。
 - [x] 组合模式第三阶段：公共受控输入、宿主发送与资源边界已落地，验证工程删除局部 TaskSection，分析与采购两类场景直接复用公共 Section。最终 25 项浏览器测试、根 gate、41 份组件文档、零漂移和双模板仓库外独立 gate 均通过。按用户要求不做组合式 starter。

@@ -1,4 +1,4 @@
-import { CircleCheck, CircleX, ClipboardList, Clock, FileQuestion, FileText, FolderOpen, GraduationCap, LayoutDashboard, List, Server, Settings, ShieldX, type LucideIcon } from "lucide-react"
+import { CircleCheck, CircleQuestionMark, CircleX, ClipboardList, Clock, FileQuestion, FileText, FolderOpen, GraduationCap, LayoutDashboard, List, Server, Settings, ShieldX, type LucideIcon } from "lucide-react"
 import { matchPath } from "react-router-dom"
 
 export type NavItem = {
@@ -22,9 +22,10 @@ export const navigation: NavGroup[] = [
   {
     label: "列表页",
     items: [
-      { to: "/examples/list", label: "基础列表页", icon: List },
-      { to: "/examples/files", label: "文件管理", icon: FolderOpen },
-      { to: "/examples/operations", label: "系统运维", icon: Server },
+      { to: "/examples/list", label: "基础列表", icon: List },
+      { to: "/examples/files", label: "文件列表", icon: FolderOpen, match: ["/examples/files/:folder"] },
+      { to: "/examples/operations", label: "系统列表", icon: Server },
+      { to: "/examples/faq", label: "常见问题", icon: CircleQuestionMark },
     ],
   },
   {
@@ -37,7 +38,7 @@ export const navigation: NavGroup[] = [
   {
     label: "详情页",
     items: [
-      { to: "/examples/projects/P-104", label: "基础详情页", icon: FileText, match: ["/examples/projects/:id"] },
+      { to: "/examples/projects/P-104", label: "基础详情", icon: FileText, match: ["/examples/projects/:id"] },
     ],
   },
   {

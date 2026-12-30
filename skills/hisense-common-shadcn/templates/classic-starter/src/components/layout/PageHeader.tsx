@@ -47,9 +47,9 @@ export function PageHeader({
         <>
           <h1 id={titleId} className="min-w-0 truncate text-base font-semibold">{title}</h1>
           {description && (
-            <IconButton type="button" variant="ghost" label="页面说明" aria-description={description}
+            <IconButton type="button" variant="ghost" size="icon-sm" label="页面说明" aria-description={description}
               tooltip={description} side="bottom" className="text-muted-foreground">
-              <CircleQuestionMark aria-hidden="true" />
+              <CircleQuestionMark className="size-3.5" aria-hidden="true" />
             </IconButton>
           )}
         </>,

@@ -90,13 +90,13 @@ export default function TrainingPage() {
                   {change}
                 </Badge>
               </div>
-              <p className="text-right text-xs text-muted-foreground">{note}</p>
+              <p className="text-left text-xs text-muted-foreground">{note}</p>
             </CardContent>
           </Card>
         ))}
       </MetricGrid>
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-12">
-        <Card className="@container gap-2 shadow-none xl:col-span-5">
+        <Card className="@container gap-2 xl:col-span-5">
           <SectionHeader title="今日课程表" action="查看课表" />
           <CardContent className="divide-y">
             {courses.map(({ time, course, room, status }) => (
@@ -119,7 +119,7 @@ export default function TrainingPage() {
             ))}
           </CardContent>
         </Card>
-        <Card className="min-w-0 gap-2 shadow-none xl:col-span-7">
+        <Card className="min-w-0 gap-2 xl:col-span-7">
           <SectionHeader title="作业状态" action="查看报告" />
           <CardContent>
             <AssignmentChart />
@@ -127,13 +127,13 @@ export default function TrainingPage() {
         </Card>
       </div>
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-12">
-        <Card className="min-w-0 gap-2 shadow-none xl:col-span-8">
+        <Card className="min-w-0 gap-2 xl:col-span-8">
           <SectionHeader title="学习表现" action="查看分析" />
           <CardContent>
             <PerformanceChart />
           </CardContent>
         </Card>
-        <Card className="shadow-none xl:col-span-4">
+        <Card className="xl:col-span-4">
           <SectionHeader title="近期活动" action="查看日历" />
           <CardContent className="space-y-4">
             {events.map(({ day, title, time, type }) => (

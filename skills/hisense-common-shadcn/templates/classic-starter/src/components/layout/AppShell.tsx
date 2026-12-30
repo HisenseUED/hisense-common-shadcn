@@ -30,8 +30,8 @@ export function AppShell() {
       <DemoSettingsProvider>
         <PageChromeProvider>
           <AppSidebar />
-          <SidebarInset className="min-w-0 md:peer-data-[variant=inset]:m-0 md:peer-data-[variant=inset]:peer-data-[state=collapsed]:ml-0 md:peer-data-[variant=inset]:peer-data-[state=collapsed]:rounded-l-none md:peer-data-[variant=inset]:peer-data-[state=collapsed]:border-l-0 md:peer-data-[variant=inset]:rounded-l-lg md:peer-data-[variant=inset]:rounded-r-none md:peer-data-[variant=inset]:border md:peer-data-[variant=inset]:border-r-0 md:peer-data-[variant=inset]:shadow-none md:peer-data-[variant=inset]:h-svh md:peer-data-[variant=inset]:overflow-hidden">
-            <header className="sticky top-0 z-10 flex h-auto min-h-12 shrink-0 flex-wrap items-center gap-x-2 gap-y-1 border-b bg-background px-4 py-2 sm:h-12 sm:flex-nowrap sm:py-0">
+          <SidebarInset className="min-w-0 md:peer-data-[variant=inset]:m-0 md:peer-data-[variant=inset]:peer-data-[state=collapsed]:ml-0 md:peer-data-[variant=inset]:peer-data-[state=collapsed]:rounded-l-none md:peer-data-[variant=inset]:peer-data-[state=collapsed]:border-l-0 md:peer-data-[variant=inset]:rounded-l-lg md:peer-data-[variant=inset]:rounded-r-none md:peer-data-[variant=inset]:border md:border-l-input md:peer-data-[variant=inset]:border-r-0 md:peer-data-[variant=inset]:shadow-none md:peer-data-[variant=inset]:h-svh md:peer-data-[variant=inset]:overflow-hidden">
+            <header className="sticky top-0 z-10 flex h-auto min-h-12 shrink-0 flex-wrap items-center gap-x-2 gap-y-1 border-b border-b-input bg-background px-4 py-2 sm:h-12 sm:flex-nowrap sm:py-0">
               <PageChromeSlots secondary={<DemoSettingsTrigger />}>
                 <SidebarToggle />
                 <Separator orientation="vertical" className="mr-2 data-vertical:h-4 data-vertical:self-center" />

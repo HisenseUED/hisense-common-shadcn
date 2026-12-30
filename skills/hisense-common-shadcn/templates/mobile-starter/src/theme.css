@@ -29,6 +29,7 @@
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
+  --color-primary-8: var(--primary-8);
   --color-primary-bg: var(--primary-bg);
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
@@ -91,6 +92,7 @@
   --popover: var(--color-white);
   --popover-foreground: var(--color-neutral-800);
   --primary: var(--color-teal-600);
+  --primary-8: rgb(0 117 123);
   --primary-bg: --alpha(var(--color-teal-600) / 8%);
   --primary-foreground: var(--color-white);
   --secondary: --alpha(var(--color-black) / 4%);
@@ -142,6 +144,7 @@
   --popover: var(--color-neutral-900);
   --popover-foreground: var(--color-neutral-100);
   --primary: var(--color-teal-600);
+  --primary-8: rgb(124 221 209);
   --primary-bg: --alpha(var(--color-teal-600) / 15%);
   --primary-foreground: var(--color-white);
   --secondary: --alpha(var(--color-white) / 4%);
